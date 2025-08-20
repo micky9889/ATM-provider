@@ -1,0 +1,45 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>JMS_PASS</name>
+			<value></value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1722418300400</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>JMS_URL</name>
+			<value>tcp://10.1.0.57:7222</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1722418354816</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>JMS_USER</name>
+			<value>admin</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1722418300411</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>Q_QueueFactory</name>
+			<value>TTHD_QueueFactory</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1571018095150</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>Q_TibcoFactory</name>
+			<value>TTHD_TopicFactory</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1571018095225</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

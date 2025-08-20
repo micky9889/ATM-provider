@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx16="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/OTP/MSG210000_OUT.xsd" xmlns:pfx15="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/OTP/MSG210000_IN.xsd" xmlns:ns="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:pfx14="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/QR ATM/HEADER_IN.xsd" xmlns:pfx13="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/RTIBTF/MSG610000_OUT.xsd" xmlns:pfx12="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOA/MSG560000_OUT.xsd" xmlns:pfx11="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/OTP/MSG200000_OUT.xsd" xmlns:pfx10="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOA/MSG560000_IN.xsd" xmlns:pfx19="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/SOA/SOAResponse.xsd" xmlns:pfx18="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/SOA/SOAInquiry.xsd" xmlns:pfx17="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/QR ATM/HEADER_OUT.xsd" xmlns:pfx5="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/RTIBTF/MSG600000_IN.xsd" xmlns:pfx4="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOAInquiry.xsd" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:pfx3="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOA/MSG150000_OUT.xsd" xmlns:pfx2="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/HEADER_IN.xsd" xmlns:pfx9="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/RTIBTF/MSG610000_IN.xsd" xmlns:pfx8="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/HEADER_OUT.xsd" xmlns:pfx7="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/RTIBTF/MSG600000_OUT.xsd" xmlns:pfx6="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOAResponse.xsd" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOA/MSG150000_IN.xsd" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns1="http://www.tibco.com/pe/DeployedVarsType" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:pfx20="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/HEADER_IN.xsd" xmlns:pfx21="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/HEADER_OUT.xsd">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOA/MSG150000_IN.xsd" schemaLocation="/SharedResources/Schema/SOA/MSG150000_IN.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOAInquiry.xsd" schemaLocation="/SharedResources/Schema/SOAInquiry.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/HEADER_IN.xsd" schemaLocation="/SharedResources/Schema/HEADER_IN.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/RTIBTF/MSG600000_IN.xsd" schemaLocation="/SharedResources/Schema/RTIBTF/MSG600000_IN.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOAResponse.xsd" schemaLocation="/SharedResources/Schema/SOAResponse.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/HEADER_OUT.xsd" schemaLocation="/SharedResources/Schema/HEADER_OUT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/RTIBTF/MSG600000_OUT.xsd" schemaLocation="/SharedResources/Schema/RTIBTF/MSG600000_OUT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/RTIBTF/MSG610000_IN.xsd" schemaLocation="/SharedResources/Schema/RTIBTF/MSG610000_IN.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOA/MSG560000_IN.xsd" schemaLocation="/SharedResources/Schema/SOA/MSG560000_IN.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOA/MSG560000_OUT.xsd" schemaLocation="/SharedResources/Schema/SOA/MSG560000_OUT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/RTIBTF/MSG610000_OUT.xsd" schemaLocation="/SharedResources/Schema/RTIBTF/MSG610000_OUT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOA/MSG150000_OUT.xsd" schemaLocation="/SharedResources/Schema/SOA/MSG150000_OUT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/OTP/MSG200000_OUT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/QR ATM/HEADER_IN.xsd" schemaLocation="/ShareResource/Schema/Common/QR ATM/HEADER_IN.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/OTP/MSG210000_IN.xsd" schemaLocation="/ShareResource/Schema/OTP/MSG210000_IN.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/QR ATM/HEADER_OUT.xsd" schemaLocation="/ShareResource/Schema/Common/QR ATM/HEADER_OUT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/OTP/MSG210000_OUT.xsd" schemaLocation="/ShareResource/Schema/OTP/MSG210000_OUT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/SOA/SOAInquiry.xsd" schemaLocation="/ShareResource/Schema/SOA/SOAInquiry.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/SOA/SOAResponse.xsd" schemaLocation="/ShareResource/Schema/SOA/SOAResponse.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/HEADER_IN.xsd" schemaLocation="/ShareResource/Schema/HEADER_IN.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/HEADER_OUT.xsd" schemaLocation="/ShareResource/Schema/HEADER_OUT.xsd"/>
+    <pd:name>Function/OTP/VerifyOTP_SMS_Sign.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="pfx18:Request"/>
+    <pd:startX>27</pd:startX>
+    <pd:startY>428</pd:startY>
+    <pd:returnBindings>
+        <Response>
+            <XmlRes>
+                <xsl:value-of select="$Render-XML-1-1-res/xmlString"/>
+            </XmlRes>
+            <SourceApp>
+                <xsl:value-of select="$Parse-XML-2/MSG/HEADER/SOURCEID"/>
+            </SourceApp>
+            <ErrorCode>
+                <xsl:value-of select="$processVariable/Res/errorCode"/>
+            </ErrorCode>
+            <ErrorDesc>
+                <xsl:value-of select="$processVariable/Res/errorDesc"/>
+            </ErrorDesc>
+        </Response>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType ref="pfx19:Response"/>
+    <pd:endX>1380</pd:endX>
+    <pd:endY>439</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <processVariable>
+            <xsd:element name="Res">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="errorCode" type="xsd:string"/>
+                        <xsd:element name="errorDesc" type="xsd:string"/>
+                        <xsd:element ref="pfx16:DATA" minOccurs="0"/>
+                        <xsd:element name="signature" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </processVariable>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1574155377044</pd:targetNamespace>
+    <pd:activity name="11 JMS Queue Requestor">
+        <pd:type>com.tibco.plugin.jms.JMSQueueRequestReplyActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueRequestReplyActivity</pd:resourceType>
+        <pd:x>575</pd:x>
+        <pd:y>438</pd:y>
+        <config>
+            <PermittedMessageType>Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>lvb.pmgw.210000</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>PERSISTENT</JMSDeliveryMode>
+                <JMSExpiration>0</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/ShareResource/Jms Connection/JMS_PMGW_Connection.sharedjmscon</ConnectionReference>
+        </config>
+        <pd:inputBindings>
+            <ns:ActivityInput>
+                <Body>
+                    <xsl:value-of select="$Render-XML-1/xmlString"/>
+                </Body>
+            </ns:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="10 Render-XML-1">
+        <pd:type>com.tibco.plugin.xml.XMLRendererActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLRendererActivity</pd:resourceType>
+        <pd:x>427</pd:x>
+        <pd:y>423</pd:y>
+        <config>
+            <renderAsText>text</renderAsText>
+            <validateInput>false</validateInput>
+            <term>
+                <xsd:element name="MSG">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element ref="pfx20:HEADER"/>
+                            <xsd:element ref="pfx15:DATA"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </term>
+        </config>
+        <pd:inputBindings>
+            <MSG>
+                <HEADER>
+                    <MSGCODE>
+                        <xsl:value-of select="$Parse-XML-2/MSG/HEADER/MSGCODE"/>
+                    </MSGCODE>
+                    <LANGUAGE>
+                        <xsl:value-of select="$Parse-XML-2/MSG/HEADER/LANGUAGE"/>
+                    </LANGUAGE>
+                    <SOURCEID>
+                        <xsl:value-of select="'ATM'"/>
+                    </SOURCEID>
+                    <REQUESTID>
+                        <xsl:value-of select="$Parse-XML-2/MSG/HEADER/REQUESTID"/>
+                    </REQUESTID>
+                    <TRANSDATE>
+                        <xsl:value-of select="$Parse-XML-2/MSG/HEADER/TRANSDATE"/>
+                    </TRANSDATE>
+                    <SIGNATURE>
+                        <xsl:value-of select="$Sign/root/Signature"/>
+                    </SIGNATURE>
+                </HEADER>
+                <xsl:copy-of select="$Parse-XML-2/MSG/DATA"/>
+            </MSG>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="12 Parse-XML-1">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>764</pd:x>
+        <pd:y>435</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term>
+                <xsd:element name="MSG">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element ref="pfx21:HEADER"/>
+                            <xsd:element ref="pfx16:DATA"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </term>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$JMS-Queue-Requestor/ns:ActivityOutput/DynamicProperties/property[3]/value"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="01 Parse-XML-2">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>161</pd:x>
+        <pd:y>423</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term>
+                <xsd:element name="MSG">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element ref="pfx20:HEADER"/>
+                            <xsd:element ref="pfx15:DATA"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </term>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$Start/Request/XmlReq"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render-XML-1-1-res">
+        <pd:type>com.tibco.plugin.xml.XMLRendererActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLRendererActivity</pd:resourceType>
+        <pd:x>1272</pd:x>
+        <pd:y>435</pd:y>
+        <config>
+            <renderAsText>text</renderAsText>
+            <validateInput>false</validateInput>
+            <term>
+                <xsd:element name="MSG">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element ref="pfx21:HEADER"/>
+                            <xsd:element ref="pfx16:DATA"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </term>
+        </config>
+        <pd:inputBindings>
+            <MSG>
+                <HEADER>
+                    <MSGCODE>
+                        <xsl:value-of select="$Parse-XML-2/MSG/HEADER/MSGCODE"/>
+                    </MSGCODE>
+                    <SOURCEID>
+                        <xsl:value-of select="$Parse-XML-2/MSG/HEADER/SOURCEID"/>
+                    </SOURCEID>
+                    <REQUESTID>
+                        <xsl:value-of select="$Parse-XML-2/MSG/HEADER/REQUESTID"/>
+                    </REQUESTID>
+                    <TRANSDATE>
+                        <xsl:value-of select="$Parse-XML-2/MSG/HEADER/TRANSDATE"/>
+                    </TRANSDATE>
+                    <ERRORCODE>
+                        <xsl:value-of select="if ($processVariable/Res/errorCode!='00') then '06' else $processVariable/Res/errorCode"/>
+                    </ERRORCODE>
+                    <ERRORDESC>
+                        <xsl:value-of select="$processVariable/Res/errorDesc"/>
+                    </ERRORDESC>
+                    <SIGNATURE>
+                        <xsl:value-of select="$Sign-Output/root/Signature"/>
+                    </SIGNATURE>
+                </HEADER>
+                <xsl:copy-of select="$processVariable/Res/DATA"/>
+            </MSG>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>963</pd:x>
+        <pd:y>437</pd:y>
+        <config>
+            <variableName>processVariable</variableName>
+        </config>
+        <pd:inputBindings>
+            <Res>
+                <errorCode>
+                    <xsl:value-of select="if ($Parse-XML-1/MSG/HEADER/ERRORCODE='0' or $Parse-XML-1/MSG/HEADER/ERRORCODE='000') then '00' else $Parse-XML-1/MSG/HEADER/ERRORCODE"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="$Parse-XML-1/MSG/HEADER/ERRORDESC"/>
+                </errorDesc>
+                <DATA>
+                    <xsl:value-of select="$Parse-XML-1/MSG/DATA"/>
+                </DATA>
+            </Res>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>154</pd:x>
+        <pd:y>711</pd:y>
+        <config>
+            <variableName>processVariable</variableName>
+        </config>
+        <pd:inputBindings>
+            <Res>
+                <errorCode>
+                    <xsl:value-of select="'01'"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="'Error at 01 Parse-XML-2 in VerifyOTP - QRATM'"/>
+                </errorDesc>
+            </Res>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1-1-1-1-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>427</pd:x>
+        <pd:y>663</pd:y>
+        <config>
+            <variableName>processVariable</variableName>
+        </config>
+        <pd:inputBindings>
+            <Res>
+                <errorCode>
+                    <xsl:value-of select="'02'"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="'Error at 10 Render-XML-1 in VerifyOTP - QRATM'"/>
+                </errorDesc>
+            </Res>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1-1-1-1-1-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>573</pd:x>
+        <pd:y>617</pd:y>
+        <config>
+            <variableName>processVariable</variableName>
+        </config>
+        <pd:inputBindings>
+            <Res>
+                <errorCode>
+                    <xsl:value-of select="'04'"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="'Error at 11 JMS Queue Requestor in VerifyOTP - QRATM'"/>
+                </errorDesc>
+            </Res>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1-1-1-1-1-1-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>767</pd:x>
+        <pd:y>574</pd:y>
+        <config>
+            <variableName>processVariable</variableName>
+        </config>
+        <pd:inputBindings>
+            <Res>
+                <errorCode>
+                    <xsl:value-of select="'01'"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="'Error at 12 Parse-XML-1 in VerifyOTP - QRATM'"/>
+                </errorDesc>
+            </Res>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Sign">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>306</pd:x>
+        <pd:y>425</pd:y>
+        <config>
+            <processName>/Function/SignAndVerify/Sign_Verify (Not for GRG).process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ACTION>
+                    <xsl:value-of select="'SIGN'"/>
+                </ACTION>
+                <DATA>
+                    <xsl:value-of select="tib:concat-sequence(tib:tokenize-allow-empty($Parse-XML-2/MSG/DATA))"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Sign Output">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>1129</pd:x>
+        <pd:y>440</pd:y>
+        <config>
+            <processName>/Function/SignAndVerify/Sign_Verify.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ACTION>
+                    <xsl:value-of select="'SIGN'"/>
+                </ACTION>
+                <DATA>
+                    <xsl:value-of select="''"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>01 Parse-XML-2</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>11 JMS Queue Requestor</pd:from>
+        <pd:to>12 Parse-XML-1</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>10 Render-XML-1</pd:from>
+        <pd:to>11 JMS Queue Requestor</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-XML-1-1-res</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>Sign Output</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>01 Parse-XML-2</pd:from>
+        <pd:to>Assign-1</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1</pd:from>
+        <pd:to>Sign Output</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>10 Render-XML-1</pd:from>
+        <pd:to>Assign-1-1-1-1-1</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1-1-1-1-1</pd:from>
+        <pd:to>Sign Output</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>11 JMS Queue Requestor</pd:from>
+        <pd:to>Assign-1-1-1-1-1-1</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1-1-1-1-1-1</pd:from>
+        <pd:to>Sign Output</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>12 Parse-XML-1</pd:from>
+        <pd:to>Assign-1-1-1-1-1-1-1</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1-1-1-1-1-1-1</pd:from>
+        <pd:to>Sign Output</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>12 Parse-XML-1</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>01 Parse-XML-2</pd:from>
+        <pd:to>Sign</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Sign</pd:from>
+        <pd:to>10 Render-XML-1</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Sign Output</pd:from>
+        <pd:to>Render-XML-1-1-res</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

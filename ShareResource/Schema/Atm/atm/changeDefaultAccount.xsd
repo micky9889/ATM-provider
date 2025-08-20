@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/changeDefaultAccount/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/changeDefaultAccount/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="changeDefaultAccountRequest" type="agc:changeDefaultAccountRequestType"/>
+  <xsd:element name="changeDefaultAccountResponse" type="agg:transactionResponseType"/>
+  <xsd:complexType name="changeDefaultAccountRequestType">
+    <xsd:sequence>
+      <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Возможные варианты идентификации
+                        карты: (номер карты) или (маскированный номер карты и идентификатор держателя карты) или
+                        (маскированный номер карты и номер мобильного телефона).</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                        allowed: (card number) or (masked card number and cardholder identifier) or (masked card
+                        number and mobile phone number).</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="accountNumber" type="agg:accountNumberType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Номер счета.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Account number.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="cardAcceptorParameters" type="agg:cardAcceptorParametersType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры терминала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Terminal parameters.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

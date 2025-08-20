@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Repository:repository xmlns:Repository="http://www.tibco.com/xmlns/repo/types/2002">
+    <enterpriseArchive>
+        <sharedArchive name="Shared Archive">
+            <resourceType>shared.archive.resource</resourceType>
+            <authorProperty>Administrator</authorProperty>
+        </sharedArchive>
+        <processArchive name="LandTax">
+            <resourceType>process.archive.resource</resourceType>
+            <authorProperty>Administrator</authorProperty>
+            <processProperty>/MainProcess/atmProcess.process</processProperty>
+        </processArchive>
+        <versionProperty>46</versionProperty>
+        <authorProperty>Administrator</authorProperty>
+        <addServiceSettableGvars>true</addServiceSettableGvars>
+        <name>ATM_PROVIDER</name>
+        <designer>
+            <lockedProperties/>
+            <fixedChildren/>
+            <resourceDescriptions/>
+        </designer>
+        <fileLocationProperty>D:\Mick\Deploy Tibco_LVB\ATM_Provider.ear</fileLocationProperty>
+    </enterpriseArchive>
+</Repository:repository>

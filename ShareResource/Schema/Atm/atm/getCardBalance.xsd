@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getCardBalance/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/getCardBalance/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="getCardBalanceRequest" type="agc:getCardBalanceRequestType"/>
+  <xsd:element name="getCardBalanceResponse" type="agc:getCardBalanceResponseType"/>
+  <xsd:complexType name="getCardBalanceRequestType">
+    <xsd:sequence>
+      <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Возможные варианты идентификации
+                        карты: (номер карты) или (идентификатор карты) или (штрих-код) или (номер счета) или
+                        (маскированный номер карты и идентификатор держателя карты) или (маскированный номер карты и
+                        номер мобильного телефона).</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                        allowed: (card number) or (card identifier) or (barcode) or (account number) or (masked card
+                        number and cardholder identifier) or (masked card number and mobile phone number).</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="accountNumber" type="agg:accountNumberType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Номер счета.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Account number.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="accountType" type="agg:accountTypeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Тип счета.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Account type.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="cardAcceptorParameters" type="agg:cardAcceptorParametersType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры терминала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Terminal parameters.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getCardBalanceResponseType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры карты (номер и срок действия).</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card parameters (card number and expiry date).</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="balance" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Баланс.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card balance.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="currency" type="agg:currencyN3CodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Валюта.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Currency.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="availableExceedLimit" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Кредитный лимит.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Credit limit amount.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="availableExceedLimitCurrency" type="agg:currencyN3CodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Валюта кредитного лимита.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Credit limit currency</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="ownFunds" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Собственные средства.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Own funds amount.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="ownFundsCurrency" type="agg:currencyN3CodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Валюта собственных средств.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Own funds currency.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="totalAmountDue" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Общая сумма задолженности.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Total amount due.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="minimumAmountDue" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Минимальная сумма платежа.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Minimum amount due.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="dueDate" type="xsd:date">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Дата платежа.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Due date.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

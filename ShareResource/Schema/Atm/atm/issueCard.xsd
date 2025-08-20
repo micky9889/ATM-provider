@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:iss="http://sv.bpc.in/SVAP/iss"
+	 xmlns:gen="http://www.bpc.ru/apigate/command/generateCVC2/"
+	 xmlns:agg="http://www.bpc.ru/apigate/general/"
+	 xmlns:agc="http://www.bpc.ru/apigate/command/issueCard/"
+	 targetNamespace="http://www.bpc.ru/apigate/command/issueCard/"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+	<xsd:import namespace="http://sv.bpc.in/SVAP/iss" schemaLocation="soap_30.xsd"/>
+	<xsd:import namespace="http://www.bpc.ru/apigate/command/generateCVC2/" schemaLocation="generateCVC2.xsd"/>
+	<xsd:element name="issueCardRequest" type="agc:issueCardRequestType"/>
+	<xsd:element name="issueCardResponse" type="agc:issueCardResponseType"/>
+	<xsd:complexType name="issueCardRequestType">
+		<xsd:sequence>
+			<xsd:element name="productName" type="agg:string255">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Название продукта.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Product name.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="parameters" type="agc:parameterListType" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Список параметров.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Parameters list.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="issueCardResponseType">
+		<xsd:sequence>
+			<xsd:element name="overallStatus" type="agc:overallStatusType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Итоговый статус выполнения.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Overall execution status.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="sendIssueApplicationStage" type="agc:sendIssueApplicationStageInfoType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Информация о выполнении этапа отправки заявления на выпуск карты в
+                        SVBO.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Information about the stage of sending a card issuance application
+                        to SVBO.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="unloadCardDataStage" type="agc:simpleStageInfoType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Информация о выполнении этапа выгрузки данных карты и счета из
+                        SVBO.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Information about the stage of unloading card and account data from
+                        SVBO.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="uploadCardDataStage" type="agc:simpleStageInfoType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Информация о выполнении этапа загрузкт данных карты и счета в
+                        SVFE.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Information about the stage of uploading card and account data to
+                        SVFE.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="generateCVC2Stage" type="agc:generateCVC2StageInfoType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Информация о выполнении этапа генерации CVC2.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Information about the stage of CVC2 generation.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="parameterListType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="ru">Список параметров.</xsd:documentation>
+			<xsd:documentation xml:lang="en">Parameters list.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="parameter" type="agc:parameterType" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="parameterType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="ru">Параметр.</xsd:documentation>
+			<xsd:documentation xml:lang="en">Parameter.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="name" type="agg:string255">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Наименование параметра.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Parameter name.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="value" type="agg:string255">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Значение параметра.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Parameter value.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="sendIssueApplicationStageInfoType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="ru">Информация о выполнении этапа отправки заявления на выпуск карты в SVBO.</xsd:documentation>
+			<xsd:documentation xml:lang="en">Information about the stage of sending a card issuance application to
+                SVBO.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="result" type="agc:stageResultType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Результат выполнения этапа.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Stage execution result.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="backendData" type="iss:applicationType" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Детали обработки заявления в SVBO.</xsd:documentation>
+					<xsd:documentation xml:lang="en">SVBO application processing details.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="generateCVC2StageInfoType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="ru">Информация о выполнении этапа генерации CVC2.</xsd:documentation>
+			<xsd:documentation xml:lang="en">Information about the stage of CVC2 generation.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="result" type="agc:stageResultType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Результат выполнения этапа.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Stage execution result.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="backendData" type="gen:generateCVC2ResponseType" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Детали обработки запроса в SVFE.</xsd:documentation>
+					<xsd:documentation xml:lang="en">SVFE processing details.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="simpleStageInfoType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="ru">Простой результат этапа.</xsd:documentation>
+			<xsd:documentation xml:lang="en">Stage execution simple result.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="result" type="agc:stageResultType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Результат выполнения этапа.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Stage execution result.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="stageResultType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="ru">Результат выполнения этапа.</xsd:documentation>
+			<xsd:documentation xml:lang="en">Stage execution result.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="status" type="agc:stageStatusType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Статус выполения.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Execution status.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="description" type="agg:string255" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="ru">Описание.</xsd:documentation>
+					<xsd:documentation xml:lang="en">Description.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:simpleType name="stageStatusType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="ru">Статус этапа.</xsd:documentation>
+			<xsd:documentation xml:lang="en">Stage status.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="UNEXECUTED"/>
+			<xsd:enumeration value="SUCCESS"/>
+			<xsd:enumeration value="ERROR"/>
+			<xsd:enumeration value="CANCELLED"/>
+			<xsd:enumeration value="NOT_CANCELLED"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:simpleType name="overallStatusType">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="ru">Итоговый статус выполнения.</xsd:documentation>
+			<xsd:documentation xml:lang="en">Overall execution status.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="UNKNOWN"/>
+			<xsd:enumeration value="SUCCESS"/>
+			<xsd:enumeration value="PARTIAL_SUCCESS"/>
+			<xsd:enumeration value="ERROR"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+</xsd:schema>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getTransactions/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/getTransactions/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="getTransactionsRequest" type="agc:getTransactionsRequestType"/>
+  <xsd:element name="getTransactionsResponse" type="agc:getTransactionsResponseType"/>
+  <xsd:complexType name="getTransactionsRequestType">
+    <xsd:sequence>
+      <xsd:choice>
+        <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+          <xsd:annotation>
+            <xsd:documentation xml:lang="ru">Параметры идентификации карты. Возможные варианты идентификации
+                            карты: (номер карты) или (номер карты и срок действия карты) или (идентификатор карты и срок
+                            действия) или (последние цифры номера карты и телефон держателя) или
+                            (маскированный номер карты и телефон держателя).</xsd:documentation>
+            <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                            allowed: (card number) or (card number and expiry date) or (card identifier and expiry date)
+                            or (card number's last digits and cardholder's mobile phone number) or
+                            (card number mask and cardholder's mobile phone number).</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="accountNumber" type="agg:accountNumberType">
+          <xsd:annotation>
+            <xsd:documentation xml:lang="ru">Номер счета.</xsd:documentation>
+            <xsd:documentation xml:lang="en">Account number.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element name="period" type="agg:transactionDateStrictPeriodType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Временной период.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Time range.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getTransactionsResponseType">
+    <xsd:sequence>
+      <xsd:element name="transactions" type="agg:transactionsType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Transactions.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

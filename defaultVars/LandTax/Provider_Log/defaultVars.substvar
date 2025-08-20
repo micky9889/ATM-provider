@@ -1,0 +1,37 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>Provider_Log_QueueFactory</name>
+			<value>Provider_log_QueueFactory</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1571018095170</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>Provider_Log_TopicFactory</name>
+			<value>Provider_log_TopicFactory</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1571018095125</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>Qname</name>
+			<value>Provider.logging</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1571018095108</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>SERVICE_ID</name>
+			<value>040001</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1573700955339</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getCardData/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/getCardData/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="getCardDataRequest" type="agc:getCardDataRequestType"/>
+  <xsd:element name="getCardDataResponse" type="agc:getCardDataResponseType"/>
+  <xsd:complexType name="getCardDataRequestType">
+    <xsd:sequence>
+      <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Необходимо указать номер или
+                        идентификатор карты или (номер мобильного телефона и код типа карты) или (маскированный номер
+                        карты и номер мобильного телефона).</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters.  The following combinations are
+                        allowed: (card number) or (card identifier) or (mobile phone number and card type code) or
+                        (masked card number and mobile phone number).</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="rsaPublicKey" type="xsd:base64Binary">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Открытый ключ для шифрования номера карты в ответном сообщении.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Public key to encrypt a card number in the response.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getCardDataResponseType">
+    <xsd:sequence>
+      <xsd:element name="cardData" type="agg:cardDataDetailedType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры карты.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card parameters.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

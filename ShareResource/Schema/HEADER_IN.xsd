@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="HEADER">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="MSGCODE" type="xs:string"/>
+				<xs:element name="LANGUAGE" type="xs:string"/>
+				<xs:element name="SOURCEID" type="xs:string"/>
+				<xs:element name="REQUESTID" type="xs:string"/>
+				<xs:element name="TRANSDATE" type="xs:string"/>
+				<xs:element name="OTP" type="xs:string" minOccurs="0"/>
+				<xs:element name="SIGNATURE" type="xs:string"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

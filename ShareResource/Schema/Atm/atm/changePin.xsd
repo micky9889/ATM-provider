@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/changePin/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/changePin/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="changePinRequest" type="agc:changePinRequestType"/>
+  <xsd:element name="changePinResponse" type="agg:transactionResponseType"/>
+  <xsd:complexType name="changePinRequestType">
+    <xsd:sequence>
+      <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Необходимо указать номер или
+                        идентификатор карты.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. Card number or card
+                        identifier must be specified.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="newPinData" type="agg:encryptedPinDataType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Новое значение PIN-кода.</xsd:documentation>
+          <xsd:documentation xml:lang="en">New PIN value.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="cardAcceptorParameters" type="agg:cardAcceptorParametersType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры терминала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Terminal parameters</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

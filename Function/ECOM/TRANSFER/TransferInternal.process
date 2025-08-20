@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns="http://www.tibco.com/namespaces/tnt/plugins/json" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:pfx4="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/TransferInternal_reqGW.xsd" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:pfx3="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/TransferInternal_body.xsd" xmlns:pfx2="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/accDetail_req.xsd" xmlns:pfx="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd" schemaLocation="/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/accDetail_req.xsd" schemaLocation="/ShareResource/Schema/Atm/accDetail_req.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/TransferInternal_body.xsd" schemaLocation="/ShareResource/Schema/Atm/TransferInternal_body.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/TransferInternal_reqGW.xsd" schemaLocation="/ShareResource/Schema/Atm/TransferInternal_reqGW.xsd"/>
+    <pd:name>Function/ECOM/TRANSFER/TransferInternal.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="jsonString">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="jsonString" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>271</pd:startX>
+    <pd:startY>198</pd:startY>
+    <pd:returnBindings>
+        <Out>
+            <data>
+                <xsl:value-of select="tib:substring-before-last(substring-after(substring-after($Parse-XML/MSG/DATA/OPTION, &quot;{&quot;), &quot;:&quot;),&quot;}&quot;)"/>
+            </data>
+            <errorCode>
+                <xsl:value-of select="$Respone/root/ERRORCODE"/>
+            </errorCode>
+            <xsl:if test="$Respone/root/ERRORDES">
+                <errorDes>
+                    <xsl:value-of select="$Respone/root/ERRORDES"/>
+                </errorDes>
+            </xsl:if>
+        </Out>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="Out">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="data" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="errorCode" type="xsd:string"/>
+                    <xsd:element name="errorDes" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>856</pd:endX>
+    <pd:endY>198</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <Respone>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="ERRORCODE" type="xsd:string"/>
+                        <xsd:element name="ERRORDES" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DATA" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Respone>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1734488023771</pd:targetNamespace>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>837</pd:x>
+        <pd:y>391</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'01'"/>
+                </ERRORCODE>
+                <ERRORDES>
+                    <xsl:value-of select="'ERROR'"/>
+                </ERRORDES>
+                <DATA>
+                    <xsl:value-of select="$Catch/exceptiondata/*"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>685</pd:x>
+        <pd:y>198</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'00'"/>
+                </ERRORCODE>
+                <ERRORDES>
+                    <xsl:value-of select="'SUCCESS'"/>
+                </ERRORDES>
+                <DATA>
+                    <xsl:value-of select="tib:substring-before-last(substring-after(substring-after($Parse-XML/MSG/DATA/OPTION, &quot;{&quot;), &quot;:&quot;),&quot;}&quot;)"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>642</pd:x>
+        <pd:y>394</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Parse XML">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>512</pd:x>
+        <pd:y>198</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>true</validateOutput>
+            <term ref="pfx:MSG"/>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="''"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Parse XML</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>Assign-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource>
+    <name>JMS_PMGW_Connection</name>
+    <resourceType>ae.shared.JMSConnectionKey</resourceType>
+    <config>
+        <NamingEnvironment>
+            <UseJNDI>false</UseJNDI>
+            <ProviderURL>%%LandTax/JMS/PMGW/Url%%</ProviderURL>
+            <NamingURL>%%LandTax/JMS/PMGW/Url%%</NamingURL>
+            <NamingInitialContextFactory>com.tibco.tibjms.naming.TibjmsInitialContextFactory</NamingInitialContextFactory>
+            <TopicFactoryName>%%LandTax/JMS/PMGW/TopicConnectionFactory%%</TopicFactoryName>
+            <QueueFactoryName>%%LandTax/JMS/PMGW/QueueConnectionFactory%%</QueueFactoryName>
+            <NamingPrincipal>%%LandTax/JMS/PMGW/Username%%</NamingPrincipal>
+            <NamingCredential>%%LandTax/JMS/PMGW/Password%%</NamingCredential>
+        </NamingEnvironment>
+        <ConnectionAttributes>
+            <username>%%LandTax/JMS/PMGW/Username%%</username>
+            <password>%%LandTax/JMS/PMGW/Password%%</password>
+            <clientID/>
+            <autoGenClientID>true</autoGenClientID>
+        </ConnectionAttributes>
+        <UseXACF>false</UseXACF>
+    </config>
+</BWSharedResource>

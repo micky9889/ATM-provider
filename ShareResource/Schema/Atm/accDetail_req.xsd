@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="root">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="MSG">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="HEADER">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="REQUESTID" type="xs:string"/>
+										<xs:element name="ATMID" type="xs:string"/>
+										<xs:element name="SOURCEID" type="xs:string"/>
+										<xs:element name="TRANSDATE" type="xs:string"/>
+										<xs:element name="LANGUAGE" type="xs:string"/>
+										<xs:element name="SIGNATURE" type="xs:string"/>
+										<xs:element name="STAN_NO" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="DATA">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ACCOUNT_NO" type="xs:string"/>
+										<xs:element name="ACQ_ID" type="xs:string"/>
+										<xs:element name="FEE" type="xs:string"/>
+										<xs:element name="FEE_CCY" type="xs:string"/>
+										<xs:element name="NETWORK" type="xs:string"/>
+										<xs:element name="TRANS_REF" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

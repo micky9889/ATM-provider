@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="data">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="customer_number" type="xs:string"/>
+				<xs:element name="account_number" type="xs:string"/>
+				<xs:element name="account_currency" type="xs:string"/>
+				<xs:element name="account_status" type="xs:string"/>
+				<xs:element name="customer_name">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="surname" type="xs:string"/>
+							<xs:element name="first_name" type="xs:string"/>
+							<xs:element name="person_title" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="card_number" type="xs:string"/>
+				<xs:element name="network_id" type="xs:string"/>
+				<xs:element name="delivery_address">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="country" type="xs:string"/>
+							<xs:element name="city" type="xs:string"/>
+							<xs:element name="street" type="xs:string"/>
+							<xs:element name="postal_code" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="credit_limit" type="xs:string"/>
+				<xs:element name="incoming_balance" type="xs:string"/>
+				<xs:element name="payment_amount" type="xs:string"/>
+				<xs:element name="expense_amount" type="xs:string"/>
+				<xs:element name="interest_amount" type="xs:string"/>
+				<xs:element name="fee_amount" type="xs:string"/>
+				<xs:element name="own_funds" type="xs:string"/>
+				<xs:element name="hold_balance" type="xs:string"/>
+				<xs:element name="deposit_balance" type="xs:string"/>
+				<xs:element name="outgoing_balance" type="xs:string"/>
+				<xs:element name="loyalty_incoming" type="xs:string"/>
+				<xs:element name="loyalty_earned" type="xs:string"/>
+				<xs:element name="loyalty_spent" type="xs:string"/>
+				<xs:element name="loyalty_expired" type="xs:string"/>
+				<xs:element name="loyalty_outgoing" type="xs:string"/>
+				<xs:element name="total_dpp_amount" type="xs:string"/>
+				<xs:element name="dpp_incoming_balance" type="xs:string"/>
+				<xs:element name="dpp_outgoing_balance" type="xs:string"/>
+				<xs:element name="total_instalment_amount" type="xs:string"/>
+				<xs:element name="delivery_method" type="xs:string"/>
+				<xs:element name="operations">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="operation" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="oper_id" type="xs:string"/>
+										<xs:element name="oper_type" type="xs:string"/>
+										<xs:element name="posting_date" type="xs:string"/>
+										<xs:element name="posting_currency" type="xs:string"/>
+										<xs:element name="posting_amount" type="xs:string"/>
+										<xs:element name="oper_date" type="xs:string"/>
+										<xs:element name="oper_currency" type="xs:string"/>
+										<xs:element name="oper_amount" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="start_date" type="xs:string"/>
+				<xs:element name="invoice_date" type="xs:string"/>
+				<xs:element name="due_date" type="xs:string"/>
+				<xs:element name="grace_date" type="xs:string"/>
+				<xs:element name="penalty_date" type="xs:string"/>
+				<xs:element name="available_balance" type="xs:string"/>
+				<xs:element name="serial_number" type="xs:string"/>
+				<xs:element name="invoice_type" type="xs:string"/>
+				<xs:element name="total_amount_due" type="xs:string"/>
+				<xs:element name="min_amount_due" type="xs:string"/>
+				<xs:element name="aging_period" type="xs:string"/>
+				<xs:element name="day_past_due" type="xs:string"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

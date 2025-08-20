@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="root">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="DATA">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ACCOUNTNAME" type="xs:string"/>
+							<xs:element name="ACCOUNTNUMBER" type="xs:string"/>
+							<xs:element name="ACCOUNTSTATUS" type="xs:string"/>
+							<xs:element name="ACCOUNTTYPE" type="xs:string"/>
+							<xs:element name="AVAILABLE_BALANCE" type="xs:string"/>
+							<xs:element name="BRANCHCODE" type="xs:string"/>
+							<xs:element name="BRANCHNAME" type="xs:string"/>
+							<xs:element name="CIFNO" type="xs:string"/>
+							<xs:element name="CURRCODE" type="xs:string"/>
+							<xs:element name="CURRENT_BALANCE" type="xs:string"/>
+							<xs:element name="DATE_OF_BIRTH" type="xs:string"/>
+							<xs:element name="EMAIL" type="xs:string"/>
+							<xs:element name="EXPECTED_INTEREST_AMOUNT" type="xs:string"/>
+							<xs:element name="FAX" type="xs:string"/>
+							<xs:element name="HOLD_AMOUNT" type="xs:string"/>
+							<xs:element name="MIN_BALANCE" type="xs:string"/>
+							<xs:element name="NATIONAL_ID" type="xs:string"/>
+							<xs:element name="OPENDATE" type="xs:string"/>
+							<xs:element name="OVERDRAFT_FACILITY" type="xs:string"/>
+							<xs:element name="PASSPORT_NO" type="xs:string"/>
+							<xs:element name="SEX" type="xs:string"/>
+							<xs:element name="TELEPHONE" type="xs:string"/>
+							<xs:element name="TRANS_REF" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

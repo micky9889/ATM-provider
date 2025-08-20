@@ -1,0 +1,3136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema elementFormDefault="qualified" targetNamespace="http://sv.bpc.in/SVAP/iss" xmlns:tns="http://sv.bpc.in/SVAP/iss" xmlns="http://www.w3.org/2001/XMLSchema">
+  <element name="application" type="tns:applicationType"/>
+  <complexType name="applicationType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="application_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="application_number">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="2"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="application_date" type="date"/>
+      <element maxOccurs="1" minOccurs="1" name="application_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <enumeration value="APTPISSA">
+              <!--Issuer applications-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="application_flow_id">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="application_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="APST[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="appl_prioritized">
+        <simpleType>
+          <restriction base="int"/>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="operator_id">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="institution_id">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="agent_id">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="agent_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="application_reject_code">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <enumeration value="APRJ0001">
+              <!--Application approved-->
+            </enumeration>
+            <enumeration value="APRJ0002">
+              <!--Application rejected-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="customer_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <enumeration value="ENTTPERS">
+              <!--Person-->
+            </enumeration>
+            <enumeration value="ENTTCOMP">
+              <!--Company-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="customer" type="tns:customer"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="flexible_field" type="tns:flexible_field"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="note" type="tns:note"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="customer">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="0" name="customer_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="customer_category">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CCTG[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="customer_ext_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <enumeration value="ENTTAGNT">
+              <!--Agent-->
+            </enumeration>
+            <enumeration value="ENTTINST">
+              <!--Institution-->
+            </enumeration>
+            <enumeration value="ENTTSRVP">
+              <!--Service provider-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="customer_ext_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="customer_relation">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="RSCB[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="resident">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="nationality">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="credit_rating">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CRDR[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="money_laundry_risk">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="MOLR[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="money_laundry_reason">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="MLRS[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CSTS[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="employment_status">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+            <pattern value="CSES[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="employment_period">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+            <pattern value="EMPR[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="residence_type">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+            <pattern value="REST[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="marital_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="marital_status_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="income_range">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+            <pattern value="INCR[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="number_of_children">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+            <pattern value="CHLD[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="contract" type="tns:contract"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="service" type="tns:service"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="flexible_field" type="tns:flexible_field"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="note" type="tns:note"/>
+      <element maxOccurs="1" minOccurs="0" name="customer_count" type="int"/>
+      <element maxOccurs="1" minOccurs="0" name="customer_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="document" type="tns:document"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="payment_order" type="tns:payment_order"/>
+      <element maxOccurs="1" minOccurs="0" name="person" type="tns:person"/>
+      <element maxOccurs="1" minOccurs="0" name="company" type="tns:company"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="contact" type="tns:contact"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="address" type="tns:address"/>
+      <element maxOccurs="1" minOccurs="0" name="sec_word" type="tns:sec_word"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="notification" type="tns:notification"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="campaign" type="tns:campaign"/>
+      <element maxOccurs="1" minOccurs="0" name="partner_host_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="referral_program" type="tns:referral_program"/>
+      <element maxOccurs="1" minOccurs="0" name="employer" type="tns:employer"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="employer">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="1" name="employer_contract_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="department_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="person">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="0" name="person_title">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="PTTL[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="2" minOccurs="1" name="person_name" type="tns:person_name"/>
+      <element maxOccurs="1" minOccurs="0" name="suffix">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="PSFX[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="birthday" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="place_of_birth">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="2"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="gender">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="GNDR[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="3" minOccurs="0" name="identity_card" type="tns:identity_card"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="flexible_field" type="tns:flexible_field"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="note" type="tns:note"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="person_name">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="surname">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+            <pattern value="\S.*"/>
+            <!--Surname can't start with any whitespace symbol-->
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="first_name">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+            <pattern value="\S.*"/>
+            <!--First name can't start with any whitespace symbol-->
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="second_name">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+            <pattern value="\S.*"/>
+            <!--Second name can't start with any whitespace symbol-->
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+    <attribute name="language" type="tns:language" use="required"/>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="identity_card">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="1" name="id_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="IDTP[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="id_series">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="id_number">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="country">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="id_issuer">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="id_issue_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="id_expire_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="id_desc">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="2000"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="flexible_field" type="tns:flexible_field"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="company">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="0" name="embossed_name">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="incorp_form">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+            <pattern value="INCF[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="presence_on_location">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="authorized_capital">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="1"/>
+            <maxInclusive value="999999999999999999.9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="authorized_capital_currency">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="2" minOccurs="0" name="company_name" type="tns:company_name"/>
+      <element maxOccurs="3" minOccurs="0" name="identity_card" type="tns:identity_card"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="company_name">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="company_short_name">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="company_full_name">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+    <attribute name="language" type="tns:language" use="required"/>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="contact">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="1" name="contact_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CNTT[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="preferred_lang" type="tns:language"/>
+      <element maxOccurs="1" minOccurs="0" name="person" type="tns:person"/>
+      <element maxOccurs="1" minOccurs="0" name="address" type="tns:address"/>
+      <element maxOccurs="1" minOccurs="0" name="job_title">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="JTTL[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="1" name="contact_data" type="tns:contact_data"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="contact_data">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="commun_method">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="CMNM[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="commun_address">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="new_commun_address">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="start_date_time" type="dateTime"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="address">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="1" name="address_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="ADTP[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="country">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="2" minOccurs="1" name="address_name" type="tns:address_name"/>
+      <element maxOccurs="1" minOccurs="1" name="house">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="apartment">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="postal_code">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="4"/>
+            <maxLength value="10"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="place_code">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="region_code">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="latitude">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="-999.9999999"/>
+            <maxInclusive value="999.9999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="longitude">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="-999.9999999"/>
+            <maxInclusive value="999.9999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="flexible_field" type="tns:flexible_field"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="note" type="tns:note"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="address_name">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="region">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="city">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="2"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="street">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="2"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+    <attribute name="language" type="tns:language" use="required"/>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="notification">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="0" name="notification_event">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="delivery_channel">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="contact_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CNTT[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="delivery_address">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="is_active">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="service_number">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="campaign">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="1" name="campaign_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+  </complexType>
+  <complexType name="referral_program">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="referrer_code">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="referral_code">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="flexible_field">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="flexible_field_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="flexible_field_value">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+  </complexType>
+  <complexType name="note">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="note_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="NTTP[A-Z]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="1" name="note_content" type="tns:note_content"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+  </complexType>
+  <complexType name="note_content">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="note_header">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="4000"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="note_text">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="4000"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="language" type="tns:language" use="required"/>
+  </complexType>
+  <complexType name="contract">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="0" name="contract_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CNTP[A-Z]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="product_id">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="product_number">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="contract_number">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="2"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="corporation" type="tns:corporation"/>
+      <element maxOccurs="999" minOccurs="0" name="card" type="tns:card"/>
+      <element maxOccurs="999" minOccurs="0" name="service" type="tns:service"/>
+      <element maxOccurs="999" minOccurs="0" name="account" type="tns:account"/>
+      <element maxOccurs="999" minOccurs="0" name="document" type="tns:document"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="flexible_field" type="tns:flexible_field"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="note" type="tns:note"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="service">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="service_number">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="service_object" type="tns:service_object"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="value" use="required">
+      <simpleType>
+        <restriction base="int">
+          <minInclusive value="1"/>
+          <maxInclusive value="99999999"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="service_object">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="attribute_num" type="tns:attribute_num"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="attribute_char" type="tns:attribute_char"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="attribute_date" type="tns:attribute_date"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="attribute_fee" type="tns:attribute_fee"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="attribute_cycle" type="tns:attribute_cycle"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="attribute_limit" type="tns:attribute_limit"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="ref_id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="attribute_char">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="attribute_value_char">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_name" type="tns:mod_name"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_condition" type="tns:mod_condition"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_id">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <!--This is attribute value identifier. It is used only to update End Date for the earlier created attribute value.-->
+      <element maxOccurs="1" minOccurs="0" name="attr_value_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="value" use="required">
+      <simpleType>
+        <restriction base="int">
+          <minInclusive value="-99999999"/>
+          <maxInclusive value="99999999"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="attribute_num">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="attribute_value_num">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_name" type="tns:mod_name"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_condition" type="tns:mod_condition"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_id">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <!--This is attribute value identifier. It is used only to update End Date for the earlier created attribute value.-->
+      <element maxOccurs="1" minOccurs="0" name="attr_value_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="value" use="required">
+      <simpleType>
+        <restriction base="int">
+          <minInclusive value="-99999999"/>
+          <maxInclusive value="99999999"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="attribute_date">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="attribute_value_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_name" type="tns:mod_name"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_condition" type="tns:mod_condition"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_id">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <!--This is attribute value identifier. It is used only to update End Date for the earlier created attribute value.-->
+      <element maxOccurs="1" minOccurs="0" name="attr_value_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="value" use="required">
+      <simpleType>
+        <restriction base="int">
+          <minInclusive value="-99999999"/>
+          <maxInclusive value="99999999"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="attribute_fee">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="fee_rate_calc">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <enumeration value="FEEM0001">
+              <!--Percentage value-->
+            </enumeration>
+            <enumeration value="FEEM0002">
+              <!--Fixed value-->
+            </enumeration>
+            <enumeration value="FEEM0003">
+              <!--Minimum between percent and fixed value-->
+            </enumeration>
+            <enumeration value="FEEM0004">
+              <!--Maximum between percent and fixed value-->
+            </enumeration>
+            <enumeration value="FEEM0005">
+              <!--Sum of percent and fixed value-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_base_calc">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <enumeration value="FEEB0001">
+              <!--Incoming amount-->
+            </enumeration>
+            <enumeration value="FEEB0002">
+              <!--Difference between incoming amount and lower threshold-->
+            </enumeration>
+            <enumeration value="FEEB0003">
+              <!--Lower threshold-->
+            </enumeration>
+            <enumeration value="FEEB0004">
+              <!--Tired basis-->
+            </enumeration>
+            <enumeration value="FEEB0005">
+              <!--Previous period turnover-->
+            </enumeration>
+            <enumeration value="FEEB0006">
+              <!--Threshold of incoming amount-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_fixed_value">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_percent_value">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_min_value">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_max_value">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="currency">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="cycle_length_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <enumeration value="LNGT0001">
+              <!--Hour-->
+            </enumeration>
+            <enumeration value="LNGT0002">
+              <!--Day-->
+            </enumeration>
+            <enumeration value="LNGT0003">
+              <!--Week-->
+            </enumeration>
+            <enumeration value="LNGT0004">
+              <!--Month-->
+            </enumeration>
+            <enumeration value="LNGT0005">
+              <!--Year-->
+            </enumeration>
+            <enumeration value="LNGT0006">
+              <!--Minute-->
+            </enumeration>
+            <enumeration value="LNGT0007">
+              <!--Second-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="mod_name" type="tns:mod_name"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_condition" type="tns:mod_condition"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_id">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="length_type_algorithm">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <enumeration value="NDYR0001">
+              <!--The actual quantity-->
+            </enumeration>
+            <enumeration value="NDYR0002">
+              <!--365 days-->
+            </enumeration>
+            <enumeration value="NDYR0003">
+              <!--360 days-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="fee_tier" type="tns:fee_tier"/>
+      <element maxOccurs="1" minOccurs="0" name="cycle" type="tns:cycle"/>
+      <element maxOccurs="1" minOccurs="0" name="limit" type="tns:limit"/>
+      <!--This is attribute value identifier. It is used only to update End Date for the earlier created attribute value.-->
+      <element maxOccurs="1" minOccurs="0" name="attr_value_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <!--Fee identifier. It is used to create new Attribute Value when need to avoid the Fee configuration duplication.-->
+      <element maxOccurs="1" minOccurs="0" name="fee_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="value" use="required">
+      <simpleType>
+        <restriction base="int">
+          <minInclusive value="-99999999"/>
+          <maxInclusive value="99999999"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="fee_tier">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="sum_threshold">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="count_threshold">
+        <simpleType>
+          <restriction base="int">
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_fixed_value">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_percent_value">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_min_value">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_max_value">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="cycle">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="cycle_start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="cycle_trunc_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <enumeration value="LNGT0001">
+              <!--Hour-->
+            </enumeration>
+            <enumeration value="LNGT0002">
+              <!--Day-->
+            </enumeration>
+            <enumeration value="LNGT0003">
+              <!--Week-->
+            </enumeration>
+            <enumeration value="LNGT0004">
+              <!--Month-->
+            </enumeration>
+            <enumeration value="LNGT0005">
+              <!--Year-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="cycle_length_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <enumeration value="LNGT0001">
+              <!--Hour-->
+            </enumeration>
+            <enumeration value="LNGT0002">
+              <!--Day-->
+            </enumeration>
+            <enumeration value="LNGT0003">
+              <!--Week-->
+            </enumeration>
+            <enumeration value="LNGT0004">
+              <!--Month-->
+            </enumeration>
+            <enumeration value="LNGT0005">
+              <!--Year-->
+            </enumeration>
+            <enumeration value="LNGT0006">
+              <!--Minute-->
+            </enumeration>
+            <enumeration value="LNGT0007">
+              <!--Second-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="cycle_length">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cycle_workdays_only">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cycle_excl_type" type="tns:cycle_excl_type"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="shift" type="tns:shift"/>
+    </sequence>
+  </complexType>
+  <complexType name="limit">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="limit_count_value">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="-1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="limit_sum_value">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="-1"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="limit_check_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="LCHT[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="currency">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="counter_algorithm">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="ACCL[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="limit_base">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="(BLTP|LMTP)[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="limit_rate">
+        <simpleType>
+          <restriction base="float">
+            <maxInclusive value="9999999999999999999999.9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cycle" type="tns:cycle"/>
+    </sequence>
+  </complexType>
+  <complexType name="attribute_cycle">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="cycle_start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="cycle_trunc_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <enumeration value="LNGT0001">
+              <!--Hour-->
+            </enumeration>
+            <enumeration value="LNGT0002">
+              <!--Day-->
+            </enumeration>
+            <enumeration value="LNGT0003">
+              <!--Week-->
+            </enumeration>
+            <enumeration value="LNGT0004">
+              <!--Month-->
+            </enumeration>
+            <enumeration value="LNGT0005">
+              <!--Year-->
+            </enumeration>
+            <enumeration value="LNGT0006">
+              <!--Minute-->
+            </enumeration>
+            <enumeration value="LNGT0007">
+              <!--Second-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cycle_length_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <enumeration value="LNGT0001">
+              <!--Hour-->
+            </enumeration>
+            <enumeration value="LNGT0002">
+              <!--Day-->
+            </enumeration>
+            <enumeration value="LNGT0003">
+              <!--Week-->
+            </enumeration>
+            <enumeration value="LNGT0004">
+              <!--Month-->
+            </enumeration>
+            <enumeration value="LNGT0005">
+              <!--Year-->
+            </enumeration>
+            <enumeration value="LNGT0006">
+              <!--Minute-->
+            </enumeration>
+            <enumeration value="LNGT0007">
+              <!--Second-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cycle_length">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cycle_excl_type" type="tns:cycle_excl_type"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="shift" type="tns:shift"/>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_name" type="tns:mod_name"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_condition" type="tns:mod_condition"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_id">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <!--This is attribute value identifier. It is used only to update End Date for the earlier created attribute value.-->
+      <element maxOccurs="1" minOccurs="0" name="attr_value_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <!--Cycle identifier. It is used to create new Attribute Value when need to avoid the Cycle configuration duplication.-->
+      <element maxOccurs="1" minOccurs="0" name="cycle_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="value" use="required">
+      <simpleType>
+        <restriction base="int">
+          <minInclusive value="-99999999"/>
+          <maxInclusive value="99999999"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="shift">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="shift_type">
+        <simpleType>
+          <restriction base="string">
+            <enumeration value="CSHTENDM">
+              <!--End of month-->
+            </enumeration>
+            <enumeration value="CSHTMDAY">
+              <!--Shift to exact day of month-->
+            </enumeration>
+            <enumeration value="CSHTPERD">
+              <!--Shift by period-->
+            </enumeration>
+            <enumeration value="CSHTWDAY">
+              <!--Shift to exact day of week-->
+            </enumeration>
+            <enumeration value="CSHTWRKD">
+              <!--Shift to certain workday-->
+            </enumeration>
+            <enumeration value="CSHTCRTY">
+              <!--Shift to a certain year-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="shift_priority">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="shift_sign">
+        <simpleType>
+          <restriction base="int">
+            <enumeration value="1"/>
+            <!--Forward-->
+            <enumeration value="-1"/>
+            <!--Backward-->
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="shift_length_type">
+        <simpleType>
+          <restriction base="string">
+            <enumeration value="LNGT0001">
+              <!--Hour-->
+            </enumeration>
+            <enumeration value="LNGT0002">
+              <!--Day-->
+            </enumeration>
+            <enumeration value="LNGT0003">
+              <!--Week-->
+            </enumeration>
+            <enumeration value="LNGT0004">
+              <!--Month-->
+            </enumeration>
+            <enumeration value="LNGT0005">
+              <!--Year-->
+            </enumeration>
+            <enumeration value="LNGT0006">
+              <!--Minute-->
+            </enumeration>
+            <enumeration value="LNGT0007">
+              <!--Second-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="shift_length">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="attribute_limit">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="limit_count_value">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="0"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="limit_sum_value">
+        <simpleType>
+          <restriction base="float">
+            <minInclusive value="-1"/>
+            <maxInclusive value="9999999999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="limit_check_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="LCHT[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="currency">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="counter_algorithm">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="ACCL[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_name" type="tns:mod_name"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_condition" type="tns:mod_condition"/>
+      <element maxOccurs="1" minOccurs="0" name="mod_id">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cycle" type="tns:cycle"/>
+      <element maxOccurs="1" minOccurs="0" name="limit_base">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="(BLTP|LMTP)[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="limit_rate">
+        <simpleType>
+          <restriction base="float">
+            <maxInclusive value="9999999999999999999999.9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <!--This is attribute value identifier. It is used only to update End Date for the earlier created attribute value.-->
+      <element maxOccurs="1" minOccurs="0" name="attr_value_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <!--Limit identifier. It is used to create new Attribute Value when need to avoid the Limit configuration duplication.-->
+      <element maxOccurs="1" minOccurs="0" name="limit_id">
+        <simpleType>
+          <restriction base="long">
+            <minInclusive value="1"/>
+            <maxInclusive value="9999999999999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="value" use="required">
+      <simpleType>
+        <restriction base="int">
+          <minInclusive value="-99999999"/>
+          <maxInclusive value="99999999"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <minLength value="2"/>
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="account">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="0" name="account_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="32"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="currency">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="account_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="ACTP[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="account_status">
+        <simpleType>
+          <restriction base="string">
+            <pattern value="ACST[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="account_count">
+        <simpleType>
+          <restriction base="int">
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="payment_order" type="tns:payment_order"/>
+      <element maxOccurs="1" minOccurs="0" name="cst_acc_agent_id" type="string"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="account_object" type="tns:account_object"/>
+      <element maxOccurs="1" minOccurs="0" name="facilitator" type="tns:facilitator"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="flexible_field" type="tns:flexible_field"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="note" type="tns:note"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="value">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="payment_order">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="0" name="payment_order_number">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="6"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="payment_purpose_id">
+        <simpleType>
+          <restriction base="int"/>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="label">
+        <complexType>
+          <simpleContent>
+            <extension base="tns:entity_name">
+              <attribute default="LANGENG" name="language" type="tns:language"/>
+            </extension>
+          </simpleContent>
+        </complexType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="description">
+        <complexType>
+          <simpleContent>
+            <extension base="tns:entity_desc">
+              <attribute default="LANGENG" name="language" type="tns:language"/>
+            </extension>
+          </simpleContent>
+        </complexType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="payment_amount">
+        <simpleType>
+          <restriction base="float">
+            <maxInclusive value="9999999999999999999999.9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="currency">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="payment_amount_algo">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="POAA[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="payment_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="posting_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="payment_order_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <enumeration value="POSA0001"/>
+            <!--Awaiting processing-->
+            <enumeration value="POSA0002"/>
+            <!--Awaiting confirmation-->
+            <enumeration value="POSA0010"/>
+            <!--Processed-->
+            <enumeration value="POSA0020"/>
+            <!--Canceled-->
+            <enumeration value="POSA0030"/>
+            <!--Require matching-->
+            <enumeration value="POSA0040"/>
+            <!--Partially processed-->
+            <enumeration value="POSA0050"/>
+            <!--Failed-->
+            <enumeration value="POSA0100"/>
+            <!--Preparation-->
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="payment_order_status_reason">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="payment_order_response_code">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="is_payment_order_template">
+        <simpleType>
+          <restriction base="int"/>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="payment_order_template_number">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="6"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="event_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="prepared_order">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="template_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="attempt_count">
+        <simpleType>
+          <restriction base="int">
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="payment_parameter" type="tns:payment_parameter"/>
+      <element maxOccurs="1" minOccurs="0" name="expire_cycle_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_calc_mode">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="payment_order_schedule" type="tns:payment_order_schedule"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="payment_parameter">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="payment_parameter_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="payment_parameter_value">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="400"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="payment_order_schedule">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="event_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="attempt_count">
+        <simpleType>
+          <restriction base="int">
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="payment_amount_algo">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="POAA[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="fee_calc_mode">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="expire_cycle_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="retry_cycle_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="account_object">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="account_link_flag">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="is_pos_default">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="is_atm_default">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="account_object_property" type="tns:account_object_property"/>
+      <element maxOccurs="1" minOccurs="0" name="account_seq_number">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1"/>
+            <maxInclusive value="99"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="ref_id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="account_object_property">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="link_property_type">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="link_property">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="link_property_flag">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="document">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="document_type">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+            <pattern value="DCMT[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="file_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="mime_type">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+            <enumeration value="MIMEJPEG">
+              <!--JPEG mime type-->
+            </enumeration>
+            <enumeration value="MIMETEXT">
+              <!--Text mime type-->
+            </enumeration>
+            <enumeration value="MIMETPDF">
+              <!--PDF mime type-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="document_object">
+        <complexType>
+          <simpleContent>
+            <extension base="string">
+              <attribute name="ref_id" use="required">
+                <simpleType>
+                  <restriction base="string">
+                    <minLength value="1"/>
+                    <maxLength value="200"/>
+                  </restriction>
+                </simpleType>
+              </attribute>
+            </extension>
+          </simpleContent>
+        </complexType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="customer_eds">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="supervisor_eds">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="user_eds">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="user_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="document_number">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="document_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="document_name">
+        <complexType>
+          <simpleContent>
+            <extension base="tns:entity_name">
+              <attribute default="LANGENG" name="language" type="tns:language"/>
+            </extension>
+          </simpleContent>
+        </complexType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="document_contents" type="string"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="flexible_field" type="tns:flexible_field"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="note" type="tns:note"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="card">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="0" name="delivery_agent_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_id">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="26"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_type">
+        <simpleType>
+          <restriction base="int">
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_count">
+        <simpleType>
+          <restriction base="int">
+            <maxInclusive value="9999999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="batch_card_count">
+        <simpleType>
+          <restriction base="int"/>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="category">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CRCG[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_blank_type">
+        <simpleType>
+          <restriction base="int">
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_delivery_channel">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CRDC[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_delivery_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CRDS[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="start_date_rule">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="SDRL[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="expiration_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="card_iss_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="pin_block_format">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="PNBF[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="expiration_date_rule">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="EDRL[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="pin_request">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="PNRQ[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="perso_priority">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="PRSP[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="pin_mailer_request">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="PMRQ[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="embossing_request">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="EMRQ[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="reissue_card_id">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="reissue_card_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="26"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="reissue_expiration_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="reissue_reason">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="reissue_command">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <enumeration value="RCMDNEWN">
+              <!--Reissue with new number-->
+            </enumeration>
+            <enumeration value="RCMDNOTR">
+              <!--Reissue is not required-->
+            </enumeration>
+            <enumeration value="RCMDOLDN">
+              <!--Reissue with old number-->
+            </enumeration>
+            <enumeration value="RCMDRENW">
+              <!--Renewal-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="clone_optional_services">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_cvv_cvc">
+        <simpleType>
+          <restriction base="string"/>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="icc_card_id">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="sequential_number">
+        <simpleType>
+          <restriction base="int">
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_state">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <enumeration value="CSTE0100">
+              <!--Personalization required-->
+            </enumeration>
+            <enumeration value="CSTE0200">
+              <!--Issued-->
+            </enumeration>
+            <enumeration value="CSTE0300">
+              <!--Closed-->
+            </enumeration>
+            <enumeration value="CSTE0400">
+              <!--Delivered to branch-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CSTS[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cardholder" type="tns:cardholder"/>
+      <element maxOccurs="1" minOccurs="0" name="sec_word" type="tns:sec_word"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="card_instance" type="tns:card_instance"/>
+      <element maxOccurs="1" minOccurs="0" name="preceding_card" type="tns:preceding_card"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="payment_order" type="tns:payment_order"/>
+      <element maxOccurs="1" minOccurs="0" name="pin_block">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="16"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="embossed_line_additional">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="supplementary_info_1">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="ignore_card_check">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <enumeration value="IGCC0000">
+              <!--None (default value)-->
+            </enumeration>
+            <enumeration value="IGCC0016">
+              <!--Ignore expiry date-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="inherit_pin_offset">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="reissue_sequential_number" type="int"/>
+      <element maxOccurs="1" minOccurs="0" name="cardholder_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="flexible_field" type="tns:flexible_field"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="note" type="tns:note"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+    <attribute name="value">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="cardholder">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="command" type="tns:command"/>
+      <element maxOccurs="1" minOccurs="0" name="cardholder_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cardholder_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cardholder_photo_file_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="255"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="cardholder_sign_file_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="255"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="person" type="tns:person"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="contact" type="tns:contact"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="address" type="tns:address"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="sec_word" type="tns:sec_word"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="notification" type="tns:notification"/>
+      <element maxOccurs="1" minOccurs="0" name="embossed_surname">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="embossed_first_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="embossed_second_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="embossed_title">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="customer_relation">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+            <pattern value="RSCB[A-Z0-9]{1,4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="resident">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="nationality">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="3"/>
+            <maxLength value="3"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="marital_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="5"/>
+            <maxLength value="8"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="flexible_field" type="tns:flexible_field"/>
+      <element maxOccurs="1" minOccurs="0" name="language_preference" type="tns:language_preference"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="note" type="tns:note"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="sec_word">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="secret_question">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="SEQU[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="secret_answer">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="language_preference">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="4" minOccurs="0" name="preferred_lang" type="tns:language"/>
+    </sequence>
+  </complexType>
+  <complexType name="card_instance">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="sequential_number">
+        <simpleType>
+          <restriction base="int">
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_status">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <pattern value="CSTS[A-Z0-9]{4}"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_state">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="8"/>
+            <maxLength value="8"/>
+            <enumeration value="CSTE0100">
+              <!--Personalization required-->
+            </enumeration>
+            <enumeration value="CSTE0200">
+              <!--Issued-->
+            </enumeration>
+            <enumeration value="CSTE0300">
+              <!--Closed-->
+            </enumeration>
+            <enumeration value="CSTE0400">
+              <!--Delivered to branch-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="expiration_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="cardholder_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="company_embossed_name">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_iss_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="card_start_date" type="date"/>
+    </sequence>
+  </complexType>
+  <complexType name="preceding_card">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="sequential_number">
+        <simpleType>
+          <restriction base="int">
+            <maxInclusive value="9999"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_id">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="card_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="26"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="expiration_date" type="date"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+  </complexType>
+  <complexType name="error">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="error_code">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="error_desc">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="2000"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="error_element">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="error_details">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="2000"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="facilitator">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="account_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="32"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="description">
+        <simpleType>
+          <restriction base="string">
+            <minLength value="1"/>
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <complexType name="corporation">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="0" name="department" type="tns:department"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+  </complexType>
+  <complexType name="department">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="command" type="tns:command"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="department_name">
+        <complexType>
+          <simpleContent>
+            <extension base="tns:entity_name">
+              <attribute default="LANGENG" name="language" type="tns:language"/>
+            </extension>
+          </simpleContent>
+        </complexType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="department_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="new_dept_number">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="200"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="department" type="tns:department"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="error" type="tns:error"/>
+    </sequence>
+    <attribute name="id">
+      <simpleType>
+        <restriction base="string">
+          <maxLength value="200"/>
+        </restriction>
+      </simpleType>
+    </attribute>
+  </complexType>
+  <element name="applications" type="tns:applications"/>
+  <complexType name="applications">
+    <sequence maxOccurs="unbounded" minOccurs="1">
+      <element ref="tns:application"/>
+    </sequence>
+  </complexType>
+  <simpleType name="entity_name">
+    <restriction base="string">
+      <maxLength value="200"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="entity_desc">
+    <restriction base="string">
+      <maxLength value="2000"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="cycle_excl_type">
+    <restriction base="string">
+      <enumeration value="HDET0000">
+        <!--default. Do not exclude weekend and holidays-->
+      </enumeration>
+      <enumeration value="HDET0001">
+        <!--Exclude weekend and holidays-->
+      </enumeration>
+      <enumeration value="HDET0002">
+        <!--Exclude weekend only-->
+      </enumeration>
+    </restriction>
+  </simpleType>
+  <simpleType name="mod_name">
+    <restriction base="string">
+      <maxLength value="200"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="mod_condition">
+    <restriction base="string">
+      <maxLength value="2000"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="command">
+    <restriction base="string">
+      <minLength value="8"/>
+      <maxLength value="8"/>
+      <enumeration value="CMMDCREX">
+        <!--Create or except-->
+      </enumeration>
+      <enumeration value="CMMDCRPR">
+        <!--Create or proceed-->
+      </enumeration>
+      <enumeration value="CMMDCRUP">
+        <!--Create or update-->
+      </enumeration>
+      <enumeration value="CMMDEXPR">
+        <!--Except or proceed-->
+      </enumeration>
+      <enumeration value="CMMDEXRE">
+        <!--Except or remove-->
+      </enumeration>
+      <enumeration value="CMMDEXUP">
+        <!--Except or update-->
+      </enumeration>
+      <enumeration value="CMMDPRRE">
+        <!--Proceed or remove-->
+      </enumeration>
+    </restriction>
+  </simpleType>
+  <simpleType name="language">
+    <restriction base="string">
+      <minLength value="7"/>
+      <maxLength value="7"/>
+      <pattern value="LANG[A-Z]{3}"/>
+    </restriction>
+  </simpleType>
+</schema>

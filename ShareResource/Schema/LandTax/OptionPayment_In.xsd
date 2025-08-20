@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="messageInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="docId" type="xs:string"/>
+				<xs:element name="taxYear" type="xs:string"/>
+				<xs:element name="taxAmount" type="xs:string"/>
+				<xs:element name="fineAmount" type="xs:string"/>
+				<xs:element name="billNumber" type="xs:string"/>
+				<xs:element name="paymentChannel" type="xs:string"/>
+				<xs:element name="payby" type="xs:string"/>
+				<xs:element name="contactNumber" type="xs:string"/>
+				<xs:element name="districtid" type="xs:string"/>
+				<xs:element name="provinceid" type="xs:string"/>
+				<xs:element name="mapno" type="xs:string"/>
+				<xs:element name="mapseq" type="xs:string"/>
+				<xs:element name="barcode" type="xs:string"/>
+				<xs:element name="certno" type="xs:string"/>
+				<xs:element name="certsrno" type="xs:string"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

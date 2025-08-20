@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="MSG">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="HEADER">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="MSGCODE" type="xs:string"/>
+							<xs:element name="TRANSREF" type="xs:string"/>
+							<xs:element name="TRANSDATE" type="xs:string"/>
+							<xs:element name="ERRORCODE" type="xs:string"/>
+							<xs:element name="ERRORDESC" type="xs:string"/>
+							<xs:element name="ERRORDETAIL">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SUBERRORCODE" type="xs:string"/>
+										<xs:element name="SUBERRORDESC" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="DATA">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="SERVICEID" type="xs:string"/>
+							<xs:element name="CHANNELID" type="xs:string"/>
+							<xs:element name="SERVICEPROFILE" type="xs:string"/>
+							<xs:element name="TRACENUMBER" type="xs:string"/>
+							<xs:element name="PAYERID" type="xs:string"/>
+							<xs:element name="PAYERNAME" type="xs:string"/>
+							<xs:element name="PAYERADDRESS" type="xs:string"/>
+							<xs:element name="OPTION" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

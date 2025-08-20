@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/p2pTransfer/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/p2pTransfer/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="p2pTransferRequest" type="agc:p2pTransferRequestType"/>
+  <xsd:element name="p2pTransferResponse" type="agg:financialTransactionResponseType"/>
+  <xsd:complexType name="p2pTransferRequestType">
+    <xsd:sequence>
+      <xsd:element default="false" minOccurs="0" name="preAuthorization" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Флаг, указывающий на то, что запрос является предавторизацией.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Indicates that the request is a pre-authorization.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="sourceCardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Возможные варианты идентификации
+                        карты: (номер карты) или (идентификатор карты) или (штрих-код) или (маскированный номер карты и
+                        идентификатор держателя карты) или (маскированный номер карты и номер мобильного телефона).</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                        allowed: (card number) or (card identifier) or (barcode) or (masked card number and cardholder
+                        identifier) or (masked card number and mobile phone number).</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="destinationCardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации кредитуемой карты. Необходимо указать
+                        номер карты.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Credit card identification parameters. Card number must be
+                        specified.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="amount" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Сумма.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Amount.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="currency" type="agg:currencyN3CodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Валюта.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Currency.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="sourceAccountNumber" type="agg:accountNumberType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Номер счета дебетуемой карты.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Debited card's account number.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="destinationAccountNumber" type="agg:accountNumberType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Номер счета кредитуемой карты.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Credited card's account number.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="tds" type="agg:tdsType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры транзакции 3DS.</xsd:documentation>
+          <xsd:documentation xml:lang="en">3DS parameters.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="senderReceiverInfo" type="agg:senderReceiverInfoType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Информация об отправителе и получателе платежа.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Payment sender and payment receiver information.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="pointOfServiceDataCode" type="agg:pointOfServiceDataCodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Набор кодов, определяющих возможности терминала, параметры его
+                        окружения и использование средств защиты при проведении транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">A series of codes intended to identify terminal capability,
+                        terminal environment and presentation security data.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="pointOfServiceConditionCode" type="agg:pointOfServiceConditionCodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Код, определяющий условия проведения транзакции в точке обслуживания.</xsd:documentation>
+          <xsd:documentation xml:lang="en">A code identifying transaction conditions at the point of service</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="cardAcceptorParameters" type="agg:cardAcceptorParametersType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры терминала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Terminal parameters.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="securityLevelIndicator" type="agg:securityLevelIndicatorType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Индикатор уровня безопасности.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Security level indicator.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="originalTransactionParameters" type="agg:originalTransactionParametersType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры оригинальной транзакции. Должны присутствовать в запросе проверки статуса транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Original transaction parameters. This field is mandatory for a transaction status check request.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="posCardholderPresence" type="agg:posCardholderPresenceType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Тип присутствия держателя карты в точке проведения платежа.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Cardholder presence type.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="businessApplicationIdentifier" type="agg:businessApplicationIdentifierType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор типа транзакции MC.</xsd:documentation>
+          <xsd:documentation xml:lang="en">MasterCard transaction type indicator.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="externalTransactionId" type="agg:externalTransactionIdType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Внешний идентификатор транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Transaction's external identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

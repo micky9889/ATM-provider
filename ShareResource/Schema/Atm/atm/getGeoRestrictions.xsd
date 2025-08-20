@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getGeoRestrictions/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/getGeoRestrictions/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="getGeoRestrictionsRequest" type="agc:getGeoRestrictionsRequestType"/>
+  <xsd:element name="getGeoRestrictionsResponse" type="agc:getGeoRestrictionsResponseType"/>
+  <xsd:complexType name="getGeoRestrictionsRequestType">
+    <xsd:sequence>
+      <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Возможные варианты идентификации
+                        карты: (номер карты) или (идентификатор карты) или (маскированный номер карты и номер
+                        мобильного телефона).</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                        allowed: (card number) or (card identifier) or (masked card number and mobile phone number).</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getGeoRestrictionsResponseType">
+    <xsd:sequence>
+      <xsd:element name="regions" type="agc:regionListType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Список регионов.</xsd:documentation>
+          <xsd:documentation xml:lang="en">List of regions.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="countries" type="agc:countryListType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Список стран.</xsd:documentation>
+          <xsd:documentation xml:lang="en">List of countries.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="transactionGroups" type="agc:transactionGroupListType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Список групп транзакций.</xsd:documentation>
+          <xsd:documentation xml:lang="en">List of transaction groups.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="restrictions" type="agc:restrictionListType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Список ограничений.</xsd:documentation>
+          <xsd:documentation xml:lang="en">List of restrictions.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="regionListType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Список регионов.</xsd:documentation>
+      <xsd:documentation xml:lang="en">List of regions.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="region" type="agc:regionType"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="regionType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Параметры региона.</xsd:documentation>
+      <xsd:documentation xml:lang="en">Region parameters.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="xsd:int">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор региона.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Region identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="description" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Описание.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Description.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="countryListType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Список стран.</xsd:documentation>
+      <xsd:documentation xml:lang="en">List of countriesd.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="country" type="agc:countryType"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="countryType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Параметры страны.</xsd:documentation>
+      <xsd:documentation xml:lang="en">Country parameters.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="xsd:int">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор страны.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Country identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="description" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Описание.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Description.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="transactionGroupListType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Список групп транзакций.</xsd:documentation>
+      <xsd:documentation xml:lang="en">List of transaction groups.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="transactionGroup" type="agc:transactionGroupType"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="transactionGroupType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Параметры группы транзакций.</xsd:documentation>
+      <xsd:documentation xml:lang="en">Transaction group parameters.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="xsd:int">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор группы.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Group identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="description" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Описание.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Description.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="restrictionListType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Список ограничений.</xsd:documentation>
+      <xsd:documentation xml:lang="en">List of restrictions.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="restriction" type="agg:geoRestrictionType"/>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

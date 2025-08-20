@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/generatePin/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/generatePin/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="generatePinRequest" type="agc:generatePinRequestType"/>
+  <xsd:element name="generatePinResponse" type="agc:generatePinResponseType"/>
+  <xsd:complexType name="generatePinRequestType">
+    <xsd:sequence>
+      <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Возможные варианты идентификации
+                        карты: (шифрованный номер карты) или (номер карты без PIN-кода) или (идентификатор карты) или
+                        (маскированный номер карты и номер мобильного телефона) или (внешний идентификатор карты).</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                        allowed: (encrypted card number) or (card number, only if PIN is not specified) or (card
+                        identifier) or (masked card number and mobile phone number) or (external card identifier).</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="pinDeliveryMethod" type="agg:deliveryMethodType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Способ доставки PIN-кода.</xsd:documentation>
+          <xsd:documentation xml:lang="en">PIN delivery method.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:choice>
+        <xsd:element minOccurs="0" name="pinValue" type="agg:pinValueType">
+          <xsd:annotation>
+            <xsd:documentation xml:lang="ru">PIN-код.</xsd:documentation>
+            <xsd:documentation xml:lang="en">PIN-code.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element minOccurs="0" name="encryptedPinValue" type="xsd:hexBinary">
+          <xsd:annotation>
+            <xsd:documentation xml:lang="ru">Зашифрованный PIN-код (в виде строки HEX символов).</xsd:documentation>
+            <xsd:documentation xml:lang="en">Encrypted PIN (in the form of a HEX-string).</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element minOccurs="0" name="rsaEncryptedPinValue" type="xsd:hexBinary">
+          <xsd:annotation>
+            <xsd:documentation xml:lang="ru">Зашифрованный PIN-блок, который может быть перекодирован под ZPK на HSM (в виде строки HEX символов).</xsd:documentation>
+            <xsd:documentation xml:lang="en">RSA-encrypted PIN which could be translated to ZPK at a HSM (in the form of a HEX-string).</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element minOccurs="0" name="cardAcceptorParameters" type="agg:cardAcceptorParametersType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры терминала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Terminal parameters.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="parameters" type="agg:parameterListType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Перечень произвольных параметров.</xsd:documentation>
+          <xsd:documentation xml:lang="en">List of custom parameters.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element default="false" minOccurs="0" name="checkCardOnly" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Флаг, указывающий на необходимость выполнить только проверку
+                        наличия и статуса карты, не выполняя непосредственно операции формирования и смены PIN-кода.</xsd:documentation>
+          <xsd:documentation xml:lang="en">This flag indicates to perform card existence and status checking
+                        only. When it's true PIN will not be set.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="externalTransactionId" type="agg:externalTransactionIdType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Внешний идентификатор транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Transaction's external identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="generatePinResponseType">
+    <xsd:complexContent>
+      <xsd:extension base="agg:transactionResponseType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="pinValue" type="agg:pinValueType">
+            <xsd:annotation>
+              <xsd:documentation xml:lang="ru">PIN-код.</xsd:documentation>
+              <xsd:documentation xml:lang="en">PIN.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="encryptedPinValue" type="xsd:base64Binary">
+            <xsd:annotation>
+              <xsd:documentation xml:lang="ru">Зашифрованный PIN-код.</xsd:documentation>
+              <xsd:documentation xml:lang="en">Encrypted PIN.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+</xsd:schema>

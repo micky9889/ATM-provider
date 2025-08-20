@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource>
+    <name>Java Global Instance</name>
+    <resourceType>ae.shared.JavaGlobalServiceAgent</resourceType>
+    <config>
+        <InvokeCleanupMethod>false</InvokeCleanupMethod>
+        <class>com.tibco.plugin.java.JavaGlobalServiceAgent</class>
+        <ConstructorInfo>
+            <classLocation>c:/tibco/bw/5.9/lib/tthd/json.jar</classLocation>
+            <classPath>/ShareResource/JavaClass/Json/AliasLibrary.aliaslib</classPath>
+            <className>org.json.JSONObject</className>
+            <isConstructor>true</isConstructor>
+            <methodParameter>java.lang.String</methodParameter>
+        </ConstructorInfo>
+        <ConstructorParameters>
+            <row>
+                <ParameterName>Parameter1</ParameterName>
+                <ParameterType>string</ParameterType>
+                <ParameterValue>''</ParameterValue>
+            </row>
+        </ConstructorParameters>
+    </config>
+</BWSharedResource>

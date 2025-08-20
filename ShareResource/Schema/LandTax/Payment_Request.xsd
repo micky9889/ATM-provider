@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="root">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="frommember" type="xs:string"/>
+				<xs:element name="time" type="xs:string"/>
+				<xs:element name="reference" type="xs:string"/>
+				<xs:element name="fromuser" type="xs:string"/>
+				<xs:element name="fromaccount" type="xs:string"/>
+				<xs:element name="fromaccountccy" type="xs:string"/>
+				<xs:element name="contactnumber" type="xs:string"/>
+				<xs:element name="provinceid" type="xs:string"/>
+				<xs:element name="districtid" type="xs:string"/>
+				<xs:element name="totaltaxamount" type="xs:string"/>
+				<xs:element name="taxyear" type="xs:string"/>
+				<xs:element name="mapno" type="xs:string"/>
+				<xs:element name="mapseq" type="xs:string"/>
+				<xs:element name="barcode" type="xs:string"/>
+				<xs:element name="certno" type="xs:string"/>
+				<xs:element name="certsrno" type="xs:string"/>
+				<xs:element name="transfertype" type="xs:string"/>
+				<xs:element name="bankreceiptnumber" type="xs:string"/>
+				<xs:element name="statementdate" type="xs:string"/>
+				<xs:element name="ORG_CD" type="xs:string" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

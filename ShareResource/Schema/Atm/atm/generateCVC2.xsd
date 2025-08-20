@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/generateCVC2/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/generateCVC2/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="generateCVC2Request" type="agc:generateCVC2RequestType"/>
+  <xsd:element name="generateCVC2Response" type="agc:generateCVC2ResponseType"/>
+  <xsd:complexType name="generateCVC2RequestType">
+    <xsd:sequence>
+      <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Возможные варианты идентификации
+                        карты: (номер карты) или (идентификатор карты) или (маскированный номер карты и
+                        идентификатор держателя карты) или (маскированный номер карты и номер мобильного телефона).</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                        allowed: (card number) or (card identifier) or (masked card number and cardholder
+                        identifier) or (masked card number and mobile phone number).</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="deliveryMethod" type="agg:deliveryMethodType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Способ доставки кода.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Delivery method.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="cvc2Type" type="agc:cvc2TypeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Тип генерируемого значения: STATIC (по умолчанию) или DYNAMIC.</xsd:documentation>
+          <xsd:documentation xml:lang="ru">Type of the generated value: STATIC (by default) or DYNAMIC.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="cardAcceptorParameters" type="agg:cardAcceptorParametersType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры терминала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Terminal parameters.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:simpleType name="cvc2TypeType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Тип генерируемого значения CVC2.</xsd:documentation>
+      <xsd:documentation xml:lang="ru">Type of the generated CVC2.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="STATIC"/>
+      <xsd:enumeration value="DYNAMIC"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="generateCVC2ResponseType">
+    <xsd:sequence>
+      <xsd:element name="responseCode" type="agg:responseCodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Код завершения операции SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVFE result code.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:choice>
+        <xsd:element minOccurs="0" name="cardNumber" type="agg:cardNumberType">
+          <xsd:annotation>
+            <xsd:documentation xml:lang="ru">Номер карты.</xsd:documentation>
+            <xsd:documentation xml:lang="en">Card number.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element minOccurs="0" name="cardNumberMask" type="agg:maskedCardNumberType">
+          <xsd:annotation>
+            <xsd:documentation xml:lang="ru">Маскированный номер карты.</xsd:documentation>
+            <xsd:documentation xml:lang="en">Masked card number.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:choice>
+      <xsd:element minOccurs="0" name="cvc2" type="agg:cvv2Type">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Сгенерированное значение CVC2.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Generated CVC2.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="expiryDate" type="xsd:dateTime">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Срок действия динамического значения.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Expiry date of the dynamic value.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="Resultsets">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ResultSet1">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Record1" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="TRNSSEQ" type="xs:string"/>
+										<xs:element name="REF" type="xs:string"/>
+										<xs:element name="TRNSDATE" type="xs:string"/>
+										<xs:element name="SERVICE_ID" type="xs:string"/>
+										<xs:element name="FROMUSER" type="xs:string"/>
+										<xs:element name="FROMACCOUNT" type="xs:string"/>
+										<xs:element name="TOTYPE" type="xs:string"/>
+										<xs:element name="TOACCOUNT" type="xs:string"/>
+										<xs:element name="FEE" type="xs:string"/>
+										<xs:element name="CCY" type="xs:string"/>
+										<xs:element name="PURPOSE" type="xs:string"/>
+										<xs:element name="TIME" type="xs:string"/>
+										<xs:element name="TRNSTYPE" type="xs:string"/>
+										<xs:element name="AMOUNT" type="xs:string"/>
+										<xs:element name="ROWID" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/cardlessPreAuthorization/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/cardlessPreAuthorization/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="cardlessPreAuthorizationRequest" type="agc:cardlessPreAuthorizationRequestType"/>
+  <xsd:element name="cardlessPreAuthorizationResponse" type="agc:cardlessFinancialTransactionResponseType"/>
+  <xsd:complexType name="cardlessPreAuthorizationRequestType">
+    <xsd:complexContent>
+      <xsd:extension base="agg:preAuthorizationRequestType">
+        <xsd:sequence>
+          <xsd:element name="expirationTime" type="agc:expirationTimeType">
+            <xsd:annotation>
+              <xsd:documentation xml:lang="ru">Время действия предавторизации в минутах.</xsd:documentation>
+              <xsd:documentation xml:lang="en">Pre-authorization expiry time in minutes.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="cardlessPreauthType" type="agg:cardlessPreauthType">
+            <xsd:annotation>
+              <xsd:documentation xml:lang="ru">Тип предавторизации.</xsd:documentation>
+              <xsd:documentation xml:lang="en">Pre-authorization type.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element default="false" minOccurs="0" name="accountBalancePrintingDisabled" type="xsd:boolean">
+            <xsd:annotation>
+              <xsd:documentation xml:lang="ru">Отключить печать баланса на чеке.</xsd:documentation>
+              <xsd:documentation xml:lang="en">Disable account balance printing on the receipt.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="cardlessFinancialTransactionResponseType">
+    <xsd:complexContent>
+      <xsd:extension base="agg:financialTransactionResponseType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="withdrawalCode" type="agg:withdrawalCodeType">
+            <xsd:annotation>
+              <xsd:documentation xml:lang="ru">Код для снятия денег.</xsd:documentation>
+              <xsd:documentation xml:lang="en">Withdrawal code.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="reversalCode" type="agg:reversalCodeType">
+            <xsd:annotation>
+              <xsd:documentation xml:lang="ru">Код для отмены транзакции.</xsd:documentation>
+              <xsd:documentation xml:lang="en">Reversal code.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="feeAmount" type="agg:feeAmountType">
+            <xsd:annotation>
+              <xsd:documentation xml:lang="ru">Комиссия за операцию.</xsd:documentation>
+              <xsd:documentation xml:lang="en">Fee amount.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:simpleType name="expirationTimeType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Время действия предавторизации в минутах.</xsd:documentation>
+      <xsd:documentation xml:lang="en">Pre-authorization expiry time in minutes.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:int">
+      <xsd:minInclusive value="30"/>
+      <xsd:maxInclusive value="1440"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+</xsd:schema>

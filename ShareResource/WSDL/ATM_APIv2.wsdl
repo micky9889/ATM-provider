@@ -1,0 +1,1512 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:p2pTransfer="http://www.bpc.ru/apigate/command/p2pTransfer/" xmlns:getCreditStatementReport="http://www.bpc.ru/apigate/command/getCreditStatementReport/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:validateCard="http://www.bpc.ru/apigate/command/validateCard/" xmlns:clearingOperation="http://www.bpc.ru/apigate/command/clearingOperation/" xmlns:reversalByUtrnno="http://www.bpc.ru/apigate/command/reversalByUtrnno/" xmlns:issueCard="http://www.bpc.ru/apigate/command/issueCard/" xmlns:getCardData="http://www.bpc.ru/apigate/command/getCardData/" xmlns:initCardlessCashout="http://www.bpc.ru/apigate/command/initCardlessCashout/" xmlns:age="http://www.bpc.ru/apigate/errors/" xmlns:p2pDebit="http://www.bpc.ru/apigate/command/p2pDebit/" xmlns:cardStatusInquiry="http://www.bpc.ru/apigate/command/cardStatusInquiry/" xmlns:getTransactions="http://www.bpc.ru/apigate/command/getTransactions/" xmlns:getGeoRestrictions="http://www.bpc.ru/apigate/command/getGeoRestrictions/" xmlns:changeDefaultAccount="http://www.bpc.ru/apigate/command/changeDefaultAccount/" xmlns:getOperationDetails="http://www.bpc.ru/apigate/command/getOperationDetails/" xmlns:getCardLimits="http://www.bpc.ru/apigate/command/getCardLimits/" xmlns:setTransactionSchemeAdditions="http://www.bpc.ru/apigate/command/setTransactionSchemeAdditions/" xmlns:getCardListByOwner="http://www.bpc.ru/apigate/command/getCardListByOwner/" xmlns:setGeoRestrictions="http://www.bpc.ru/apigate/command/setGeoRestrictions/" xmlns:blockCard="http://www.bpc.ru/apigate/command/blockCard/" xmlns:changeCardStatus="http://www.bpc.ru/apigate/command/changeCardStatus/" xmlns:getCreditStatement="http://www.bpc.ru/apigate/command/getCreditStatement/" xmlns:generatePin="http://www.bpc.ru/apigate/command/generatePin/" xmlns:getAccountData="http://www.bpc.ru/apigate/command/getAccountData/" xmlns:p2pCredit="http://www.bpc.ru/apigate/command/p2pCredit/" xmlns:sendIssuerApplication="http://www.bpc.ru/apigate/command/sendIssuerApplication/" xmlns:creditCard="http://www.bpc.ru/apigate/command/creditCard/" xmlns:validatePin="http://www.bpc.ru/apigate/command/validatePin/" xmlns:activateCard="http://www.bpc.ru/apigate/command/activateCard/" xmlns:uploadCardData="http://www.bpc.ru/apigate/command/uploadCardData/" xmlns:tns="http://www.bpc.ru/apigate-v1/" xmlns:getTransactionDetails="http://www.bpc.ru/apigate/command/getTransactionDetails/" xmlns:getOperationData="http://www.bpc.ru/apigate/command/getOperationData/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:cardlessPreAuthorization="http://www.bpc.ru/apigate/command/cardlessPreAuthorization/" xmlns:generateCVC2="http://www.bpc.ru/apigate/command/generateCVC2/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:getCardBalance="http://www.bpc.ru/apigate/command/getCardBalance/" xmlns:changeCardLimit="http://www.bpc.ru/apigate/command/changeCardLimit/" xmlns:getTransactionSchemeAdditions="http://www.bpc.ru/apigate/command/getTransactionSchemeAdditions/" xmlns:changePin="http://www.bpc.ru/apigate/command/changePin/" xmlns:getCardFees="http://www.bpc.ru/apigate/command/getCardFees/" xmlns:resetPinCounter="http://www.bpc.ru/apigate/command/resetPinCounter/" name="APIGate-v1" targetNamespace="http://www.bpc.ru/apigate-v1/">
+    <wsdl:types>
+        <xsd:schema xmlns:p2pTransfer="http://www.bpc.ru/apigate/command/p2pTransfer/" xmlns:getCreditStatementReport="http://www.bpc.ru/apigate/command/getCreditStatementReport/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:validateCard="http://www.bpc.ru/apigate/command/validateCard/" xmlns:clearingOperation="http://www.bpc.ru/apigate/command/clearingOperation/" xmlns:reversalByUtrnno="http://www.bpc.ru/apigate/command/reversalByUtrnno/" xmlns:issueCard="http://www.bpc.ru/apigate/command/issueCard/" xmlns:getCardData="http://www.bpc.ru/apigate/command/getCardData/" xmlns:initCardlessCashout="http://www.bpc.ru/apigate/command/initCardlessCashout/" xmlns:age="http://www.bpc.ru/apigate/errors/" xmlns:p2pDebit="http://www.bpc.ru/apigate/command/p2pDebit/" xmlns:cardStatusInquiry="http://www.bpc.ru/apigate/command/cardStatusInquiry/" xmlns:getTransactions="http://www.bpc.ru/apigate/command/getTransactions/" xmlns:getGeoRestrictions="http://www.bpc.ru/apigate/command/getGeoRestrictions/" xmlns:changeDefaultAccount="http://www.bpc.ru/apigate/command/changeDefaultAccount/" xmlns:getOperationDetails="http://www.bpc.ru/apigate/command/getOperationDetails/" xmlns:getCardLimits="http://www.bpc.ru/apigate/command/getCardLimits/" xmlns:setTransactionSchemeAdditions="http://www.bpc.ru/apigate/command/setTransactionSchemeAdditions/" xmlns:getCardListByOwner="http://www.bpc.ru/apigate/command/getCardListByOwner/" xmlns:setGeoRestrictions="http://www.bpc.ru/apigate/command/setGeoRestrictions/" xmlns:blockCard="http://www.bpc.ru/apigate/command/blockCard/" xmlns:changeCardStatus="http://www.bpc.ru/apigate/command/changeCardStatus/" xmlns:getCreditStatement="http://www.bpc.ru/apigate/command/getCreditStatement/" xmlns:generatePin="http://www.bpc.ru/apigate/command/generatePin/" xmlns:getAccountData="http://www.bpc.ru/apigate/command/getAccountData/" xmlns:p2pCredit="http://www.bpc.ru/apigate/command/p2pCredit/" xmlns:sendIssuerApplication="http://www.bpc.ru/apigate/command/sendIssuerApplication/" xmlns:creditCard="http://www.bpc.ru/apigate/command/creditCard/" xmlns:validatePin="http://www.bpc.ru/apigate/command/validatePin/" xmlns:activateCard="http://www.bpc.ru/apigate/command/activateCard/" xmlns:uploadCardData="http://www.bpc.ru/apigate/command/uploadCardData/" xmlns:tns="http://www.bpc.ru/apigate-v1/" xmlns:getTransactionDetails="http://www.bpc.ru/apigate/command/getTransactionDetails/" xmlns:getOperationData="http://www.bpc.ru/apigate/command/getOperationData/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:cardlessPreAuthorization="http://www.bpc.ru/apigate/command/cardlessPreAuthorization/" xmlns:generateCVC2="http://www.bpc.ru/apigate/command/generateCVC2/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:getCardBalance="http://www.bpc.ru/apigate/command/getCardBalance/" xmlns:changeCardLimit="http://www.bpc.ru/apigate/command/changeCardLimit/" xmlns:getTransactionSchemeAdditions="http://www.bpc.ru/apigate/command/getTransactionSchemeAdditions/" xmlns:changePin="http://www.bpc.ru/apigate/command/changePin/" xmlns:getCardFees="http://www.bpc.ru/apigate/command/getCardFees/" xmlns:resetPinCounter="http://www.bpc.ru/apigate/command/resetPinCounter/" elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate-v1/">
+            <xsd:import namespace="http://www.bpc.ru/apigate/errors/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/errors.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/activateCard/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/activateCard.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/blockCard/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/blockCard.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/cardlessPreAuthorization/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/cardlessPreAuthorization.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/cardStatusInquiry/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/cardStatusInquiry.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/changeCardLimit/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/changeCardLimit.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/changeCardStatus/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/changeCardStatus.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/changeDefaultAccount/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/changeDefaultAccount.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/changePin/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/changePin.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/clearingOperation/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/clearingOperation.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/creditCard/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/creditCard.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/generateCVC2/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/generateCVC2.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/generatePin/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/generatePin.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getAccountData/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getAccountData.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getCardBalance/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getCardBalance.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getCardData/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getCardData.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getCardFees/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getCardFees.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getCardLimits/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getCardLimits.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getCardListByOwner/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getCardListByOwner.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getCreditStatement/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getCreditStatement.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getCreditStatementReport/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getCreditStatementReport.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getGeoRestrictions/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getGeoRestrictions.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getOperationData/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getOperationData.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getOperationDetails/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getOperationDetails.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getTransactionDetails/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getTransactionDetails.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getTransactions/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getTransactions.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/getTransactionSchemeAdditions/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/getTransactionSchemeAdditions.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/initCardlessCashout/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/initCardlessCashout.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/issueCard/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/issueCard.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/p2pCredit/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/p2pCredit.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/p2pDebit/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/p2pDebit.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/p2pTransfer/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/p2pTransfer.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/resetPinCounter/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/resetPinCounter.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/reversalByUtrnno/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/reversalByUtrnno.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/sendIssuerApplication/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/sendIssuerApplication.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/setGeoRestrictions/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/setGeoRestrictions.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/setTransactionSchemeAdditions/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/setTransactionSchemeAdditions.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/uploadCardData/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/uploadCardData.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/validateCard/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/validateCard.xsd"/>
+            <xsd:import namespace="http://www.bpc.ru/apigate/command/validatePin/" schemaLocation="http://10.1.254.50:7031/apigate/ws/soap?xsd=xsd/validatePin.xsd"/>
+        </xsd:schema>
+    </wsdl:types>
+    <wsdl:message name="generatePinResponse_v1_0">
+        <wsdl:part element="generatePin:generatePinResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getOperationDataRequest_v1_0">
+        <wsdl:part element="getOperationData:getOperationDataRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="setGeoRestrictionsResponse_v1_0">
+        <wsdl:part element="setGeoRestrictions:setGeoRestrictionsResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="resetPinCounterResponse_v1_0">
+        <wsdl:part element="resetPinCounter:resetPinCounterResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="validateCardResponse_v1_0">
+        <wsdl:part element="validateCard:validateCardResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="p2pDebitResponse_v1_0">
+        <wsdl:part element="p2pDebit:p2pDebitResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="changeDefaultAccountResponse_v1_0">
+        <wsdl:part element="changeDefaultAccount:changeDefaultAccountResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="resetPinCounterRequest_v1_0">
+        <wsdl:part element="resetPinCounter:resetPinCounterRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="blockCardResponse_v1_0">
+        <wsdl:part element="blockCard:blockCardResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="reversalByUtrnnoRequest_v1_0">
+        <wsdl:part element="reversalByUtrnno:reversalByUtrnnoRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="cardStatusInquiryRequest_v1_0">
+        <wsdl:part element="cardStatusInquiry:cardStatusInquiryRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="p2pTransferResponse_v1_0">
+        <wsdl:part element="p2pTransfer:p2pTransferResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCardFeesRequest_v1_0">
+        <wsdl:part element="getCardFees:getCardFeesRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="clearingOperationResponse_v1_0">
+        <wsdl:part element="clearingOperation:clearingOperationResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCardBalanceRequest_v1_0">
+        <wsdl:part element="getCardBalance:getCardBalanceRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCreditStatementReportResponse_v1_0">
+        <wsdl:part element="getCreditStatementReport:getCreditStatementReportResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="p2pDebitRequest_v1_0">
+        <wsdl:part element="p2pDebit:p2pDebitRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="uploadCardDataResponse_v1_0">
+        <wsdl:part element="uploadCardData:uploadCardDataResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="cardStatusInquiryResponse_v1_0">
+        <wsdl:part element="cardStatusInquiry:cardStatusInquiryResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCreditStatementResponse_v1_0">
+        <wsdl:part element="getCreditStatement:getCreditStatementResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="activateCardResponse_v1_0">
+        <wsdl:part element="activateCard:activateCardResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="p2pCreditRequest_v1_0">
+        <wsdl:part element="p2pCredit:p2pCreditRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="p2pCreditResponse_v1_0">
+        <wsdl:part element="p2pCredit:p2pCreditResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="blockCardRequest_v1_0">
+        <wsdl:part element="blockCard:blockCardRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="creditCardRequest_v1_0">
+        <wsdl:part element="creditCard:creditCardRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="issueCardRequest_v1_0">
+        <wsdl:part element="issueCard:issueCardRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getAccountDataRequest_v1_0">
+        <wsdl:part element="getAccountData:getAccountDataRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getTransactionsResponse_v1_0">
+        <wsdl:part element="getTransactions:getTransactionsResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="changePinRequest_v1_0">
+        <wsdl:part element="changePin:changePinRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="generatePinRequest_v1_0">
+        <wsdl:part element="generatePin:generatePinRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCardListByOwnerResponse_v1_0">
+        <wsdl:part element="getCardListByOwner:getCardListByOwnerResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="initCardlessCashoutResponse_v1_0">
+        <wsdl:part element="initCardlessCashout:initCardlessCashoutResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCardBalanceResponse_v1_0">
+        <wsdl:part element="getCardBalance:getCardBalanceResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="cardlessPreAuthorizationRequest_v1_0">
+        <wsdl:part element="cardlessPreAuthorization:cardlessPreAuthorizationRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getGeoRestrictionsRequest_v1_0">
+        <wsdl:part element="getGeoRestrictions:getGeoRestrictionsRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCardDataResponse_v1_0">
+        <wsdl:part element="getCardData:getCardDataResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="cardlessPreAuthorizationResponse_v1_0">
+        <wsdl:part element="cardlessPreAuthorization:cardlessPreAuthorizationResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="setTransactionSchemeAdditionsRequest_v1_0">
+        <wsdl:part element="setTransactionSchemeAdditions:setTransactionSchemeAdditionsRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCardFeesResponse_v1_0">
+        <wsdl:part element="getCardFees:getCardFeesResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="validatePinResponse_v1_0">
+        <wsdl:part element="validatePin:validatePinResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="setGeoRestrictionsRequest_v1_0">
+        <wsdl:part element="setGeoRestrictions:setGeoRestrictionsRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCardDataRequest_v1_0">
+        <wsdl:part element="getCardData:getCardDataRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="validateCardRequest_v1_0">
+        <wsdl:part element="validateCard:validateCardRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="activateCardRequest_v1_0">
+        <wsdl:part element="activateCard:activateCardRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCardListByOwnerRequest_v1_0">
+        <wsdl:part element="getCardListByOwner:getCardListByOwnerRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="setTransactionSchemeAdditionsResponse_v1_0">
+        <wsdl:part element="setTransactionSchemeAdditions:setTransactionSchemeAdditionsResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="svfeProcessingException">
+        <wsdl:part element="age:svfeProcessingFault" name="fault">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="validatePinRequest_v1_0">
+        <wsdl:part element="validatePin:validatePinRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCreditStatementRequest_v1_0">
+        <wsdl:part element="getCreditStatement:getCreditStatementRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getTransactionDetailsResponse_v1_0">
+        <wsdl:part element="getTransactionDetails:getTransactionDetailsResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getTransactionSchemeAdditionsRequest_v1_0">
+        <wsdl:part element="getTransactionSchemeAdditions:getTransactionSchemeAdditionsRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getOperationDataResponse_v1_0">
+        <wsdl:part element="getOperationData:getOperationDataResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCardLimitsRequest_v1_0">
+        <wsdl:part element="getCardLimits:getCardLimitsRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="sendIssuerApplicationRequest_v1_0">
+        <wsdl:part element="sendIssuerApplication:sendIssuerApplicationRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getTransactionsRequest_v1_0">
+        <wsdl:part element="getTransactions:getTransactionsRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="generateCVC2Request_v1_0">
+        <wsdl:part element="generateCVC2:generateCVC2Request" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="issueCardResponse_v1_0">
+        <wsdl:part element="issueCard:issueCardResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="changeCardLimitRequest_v1_0">
+        <wsdl:part element="changeCardLimit:changeCardLimitRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="changeDefaultAccountRequest_v1_0">
+        <wsdl:part element="changeDefaultAccount:changeDefaultAccountRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="uploadCardDataRequest_v1_0">
+        <wsdl:part element="uploadCardData:uploadCardDataRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getOperationDetailsResponse_v1_0">
+        <wsdl:part element="getOperationDetails:getOperationDetailsResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getTransactionDetailsRequest_v1_0">
+        <wsdl:part element="getTransactionDetails:getTransactionDetailsRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="serviceLevelException">
+        <wsdl:part element="age:serviceLevelFault" name="fault">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="p2pTransferRequest_v1_0">
+        <wsdl:part element="p2pTransfer:p2pTransferRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getTransactionSchemeAdditionsResponse_v1_0">
+        <wsdl:part element="getTransactionSchemeAdditions:getTransactionSchemeAdditionsResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="creditCardResponse_v1_0">
+        <wsdl:part element="creditCard:creditCardResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getGeoRestrictionsResponse_v1_0">
+        <wsdl:part element="getGeoRestrictions:getGeoRestrictionsResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="initCardlessCashoutRequest_v1_0">
+        <wsdl:part element="initCardlessCashout:initCardlessCashoutRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="reversalByUtrnnoResponse_v1_0">
+        <wsdl:part element="reversalByUtrnno:reversalByUtrnnoResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="changePinResponse_v1_0">
+        <wsdl:part element="changePin:changePinResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="clearingOperationRequest_v1_0">
+        <wsdl:part element="clearingOperation:clearingOperationRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCardLimitsResponse_v1_0">
+        <wsdl:part element="getCardLimits:getCardLimitsResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getCreditStatementReportRequest_v1_0">
+        <wsdl:part element="getCreditStatementReport:getCreditStatementReportRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="sendIssuerApplicationResponse_v1_0">
+        <wsdl:part element="sendIssuerApplication:sendIssuerApplicationResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="changeCardStatusRequest_v1_0">
+        <wsdl:part element="changeCardStatus:changeCardStatusRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getOperationDetailsRequest_v1_0">
+        <wsdl:part element="getOperationDetails:getOperationDetailsRequest" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="changeCardStatusResponse_v1_0">
+        <wsdl:part element="changeCardStatus:changeCardStatusResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="generateCVC2Response_v1_0">
+        <wsdl:part element="generateCVC2:generateCVC2Response" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getAccountDataResponse_v1_0">
+        <wsdl:part element="getAccountData:getAccountDataResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="changeCardLimitResponse_v1_0">
+        <wsdl:part element="changeCardLimit:changeCardLimitResponse" name="body">
+    </wsdl:part>
+    </wsdl:message>
+    <wsdl:portType name="APIGate_v1_0">
+        <wsdl:operation name="activateCard">
+            <wsdl:input message="tns:activateCardRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:activateCardResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="blockCard">
+            <wsdl:input message="tns:blockCardRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:blockCardResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="cardlessPreAuthorization">
+            <wsdl:input message="tns:cardlessPreAuthorizationRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:cardlessPreAuthorizationResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="cardStatusInquiry">
+            <wsdl:input message="tns:cardStatusInquiryRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:cardStatusInquiryResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="changeCardLimit">
+            <wsdl:input message="tns:changeCardLimitRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:changeCardLimitResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="changeCardStatus">
+            <wsdl:input message="tns:changeCardStatusRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:changeCardStatusResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="changeDefaultAccount">
+            <wsdl:input message="tns:changeDefaultAccountRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:changeDefaultAccountResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="changePin">
+            <wsdl:input message="tns:changePinRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:changePinResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="clearingOperation">
+            <wsdl:input message="tns:clearingOperationRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:clearingOperationResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="creditCard">
+            <wsdl:input message="tns:creditCardRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:creditCardResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="generateCVC2">
+            <wsdl:input message="tns:generateCVC2Request_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:generateCVC2Response_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="generatePin">
+            <wsdl:input message="tns:generatePinRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:generatePinResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getAccountData">
+            <wsdl:input message="tns:getAccountDataRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getAccountDataResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCardBalance">
+            <wsdl:input message="tns:getCardBalanceRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getCardBalanceResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCardData">
+            <wsdl:input message="tns:getCardDataRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getCardDataResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCardFees">
+            <wsdl:input message="tns:getCardFeesRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getCardFeesResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCardLimits">
+            <wsdl:input message="tns:getCardLimitsRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getCardLimitsResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCardListByOwner">
+            <wsdl:input message="tns:getCardListByOwnerRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getCardListByOwnerResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCreditStatement">
+            <wsdl:input message="tns:getCreditStatementRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getCreditStatementResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCreditStatementReport">
+            <wsdl:input message="tns:getCreditStatementReportRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getCreditStatementReportResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getGeoRestrictions">
+            <wsdl:input message="tns:getGeoRestrictionsRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getGeoRestrictionsResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getOperationData">
+            <wsdl:input message="tns:getOperationDataRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getOperationDataResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getOperationDetails">
+            <wsdl:input message="tns:getOperationDetailsRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getOperationDetailsResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getTransactionDetails">
+            <wsdl:input message="tns:getTransactionDetailsRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getTransactionDetailsResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getTransactions">
+            <wsdl:input message="tns:getTransactionsRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getTransactionsResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getTransactionSchemeAdditions">
+            <wsdl:input message="tns:getTransactionSchemeAdditionsRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:getTransactionSchemeAdditionsResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="initCardlessCashout">
+            <wsdl:input message="tns:initCardlessCashoutRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:initCardlessCashoutResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="issueCard">
+            <wsdl:input message="tns:issueCardRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:issueCardResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="p2pCredit">
+            <wsdl:input message="tns:p2pCreditRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:p2pCreditResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="p2pDebit">
+            <wsdl:input message="tns:p2pDebitRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:p2pDebitResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="p2pTransfer">
+            <wsdl:input message="tns:p2pTransferRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:p2pTransferResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="resetPinCounter">
+            <wsdl:input message="tns:resetPinCounterRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:resetPinCounterResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="reversalByUtrnno">
+            <wsdl:input message="tns:reversalByUtrnnoRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:reversalByUtrnnoResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="sendIssuerApplication">
+            <wsdl:input message="tns:sendIssuerApplicationRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:sendIssuerApplicationResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="setGeoRestrictions">
+            <wsdl:input message="tns:setGeoRestrictionsRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:setGeoRestrictionsResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="setTransactionSchemeAdditions">
+            <wsdl:input message="tns:setTransactionSchemeAdditionsRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:setTransactionSchemeAdditionsResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="uploadCardData">
+            <wsdl:input message="tns:uploadCardDataRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:uploadCardDataResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="validateCard">
+            <wsdl:input message="tns:validateCardRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:validateCardResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="validatePin">
+            <wsdl:input message="tns:validatePinRequest_v1_0">
+    </wsdl:input>
+            <wsdl:output message="tns:validatePinResponse_v1_0">
+    </wsdl:output>
+            <wsdl:fault message="tns:svfeProcessingException" name="svfeProcessingException">
+    </wsdl:fault>
+            <wsdl:fault message="tns:serviceLevelException" name="serviceLevelException">
+    </wsdl:fault>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="APIGateSOAPBinding_v1_0" type="tns:APIGate_v1_0">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="activateCard">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Активировать карту.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Activate a card.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/activateCard"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="blockCard">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Блокировать карту.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Block a card.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/blockCard"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="cardlessPreAuthorization">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Выполнить предавторизацию транзакции без присутствия карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Pre-authorize a cardless transaction.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/CardlessPreAuthorization"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="cardStatusInquiry">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Запросить статус карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get the current status of a card.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/cardStatusInquiry"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="changeCardLimit">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Изменить значение лимита уровня карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Change a card limit.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/changeCardLimit"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="changeCardStatus">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Изменить статус карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Change a card status.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/changeCardStatus"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="changeDefaultAccount">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Изменить счет по умолчанию.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Change a default account.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/changeDefaultAccount"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="changePin">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Изменить PIN-код.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Change a PIN-code.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/changePin"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="clearingOperation">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Выполнить операцию клиринга.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Initiate a clearing operation.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/clearingOperation"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="creditCard">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Зачислить средства на карту.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Credit a card (add funds to a card).</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/creditCard"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="generateCVC2">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Сгенерировать CVC2.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Generate CVC2.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/generateCVC2"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="generatePin">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Сгенерировать PIN-код.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Generate a PIN-code.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/generatePin"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getAccountData">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить информацию по счету.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get information about an account.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getAccountData"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCardBalance">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить баланс карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get card balance.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getCardBalance"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCardData">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить информацию по карте.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get card parameters.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getCardData"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCardFees">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить комиссии карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get card fees.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getCardFees"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCardLimits">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить лимиты уровня карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get card-level limits.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getCardLimits"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCardListByOwner">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить список карт по идентификатору клиента и/или держателя карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get a list of cards by customer and (or) cardholder identifiers.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getCardListByOwner"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCreditStatement">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить выписку по кредитному счету.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get credit statement.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getCreditStatement"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getCreditStatementReport">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить выписку по кредитному счету.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get credit statement.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getCreditStatementReport"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getGeoRestrictions">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить список гео-ограничений карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get geo-restrictions for a card.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getGeoRestrictions"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getOperationData">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить информацию об операции из SVBO.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get operation data from SVBO.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getOperationData"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getOperationDetails">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить детальную информацию об операции из SVBO.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get operation details from SVBO.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getOperationDetails"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getTransactionDetails">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить историю транзакции.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get a history of transaction.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getTransactionDetails"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getTransactions">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить транзакционную историю.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get a list of transactions.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getTransactions"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="getTransactionSchemeAdditions">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Получить список правил дополнительной транзакционной схемы.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Get a list of rules from an additional transaction scheme.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/getTransactionSchemeAdditions"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="initCardlessCashout">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Инициировать бескарточное снятие наличных денег.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Originate a cardless cash-out transaction.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/initCardlessCashout"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="issueCard">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Выпустить карту.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Issue a card.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/issueCard"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="p2pCredit">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Выполнить пополнение счета карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Credit a card account.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/p2pCredit"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="p2pDebit">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Выполнить снятие со счета карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Debit a card account.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/p2pDebit"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="p2pTransfer">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Выполнить перевод между счетами двух карт.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Transfer funds between two cards' accounts.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/p2pTransfer"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="resetPinCounter">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Сбросить счетчик неверных попыток ввода PIN.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Reset a counter of failed PIN input attempts.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/resetPinCounter"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="reversalByUtrnno">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Отменить операцию по utrnno.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Make a reversal by utrnno.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/reversalByUtrnno"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="sendIssuerApplication">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Отправить эмитентское заявление.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Send issuer application.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/sendIssuerApplication"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="setGeoRestrictions">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Установить гео-ограничения карты.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Set geo-restrictions for a card.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/setGeoRestrictions"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="setTransactionSchemeAdditions">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Установить список правил дополнительной транзакционной схемы.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Set a list of rules from an additional transaction scheme.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/setTransactionSchemeAdditions"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="uploadCardData">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Загрузить информацию о карте в SVFE.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Upload card data into SVFE.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/uploadCardData"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="validateCard">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Разблокировать карту.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Validate a card.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/validateCard"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+        <wsdl:operation name="validatePin">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Выполнить валидацию пин-кода.</xsd:documentation>
+                <xsd:documentation xml:lang="en">Validate a PIN-code.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:operation soapAction="http://www.bpc.ru/apigate/validatePin"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="svfeProcessingException">
+                <soap:fault name="svfeProcessingException" use="literal"/>
+            </wsdl:fault>
+            <wsdl:fault name="serviceLevelException">
+                <soap:fault name="serviceLevelException" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="APIGate_v1_0">
+        <wsdl:port binding="tns:APIGateSOAPBinding_v1_0" name="APIGateSOAP">
+            <wsdl:documentation>
+                <xsd:documentation xml:lang="ru">Общий набор команд.</xsd:documentation>
+                <xsd:documentation xml:lang="en">General command set.</xsd:documentation>
+            </wsdl:documentation>
+            <soap:address location="http://10.1.254.50:7031/apigate/ws/soap"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

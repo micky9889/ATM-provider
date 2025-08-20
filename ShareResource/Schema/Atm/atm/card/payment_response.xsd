@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="root">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="p2pCreditResponse">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="responseCode" type="xs:string"/>
+							<xs:element name="processingCode" type="xs:string"/>
+							<xs:element name="systemTraceAuditNumber" type="xs:string"/>
+							<xs:element name="localTransactionDate" type="xs:string"/>
+							<xs:element name="rrn" type="xs:string"/>
+							<xs:element name="authorizationIdResponse" type="xs:string"/>
+							<xs:element name="accountCurrencyAmount" type="xs:string"/>
+							<xs:element name="paymentSpecificData" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

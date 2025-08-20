@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="root">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="errorCode" type="xs:string"/>
+				<xs:element name="errorDesc" type="xs:string"/>
+				<xs:element name="data">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="application_id" type="xs:string"/>
+							<xs:element name="agent_number" type="xs:string"/>
+							<xs:element name="customer">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="customer_number" type="xs:string"/>
+										<xs:element name="contract">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="product_id" type="xs:string"/>
+													<xs:element name="card">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="id" type="xs:string"/>
+																<xs:element name="card_id" type="xs:string"/>
+																<xs:element name="card_type" type="xs:string"/>
+																<xs:element name="card_delivery_status" type="xs:string"/>
+																<xs:element name="start_date" type="xs:string"/>
+																<xs:element name="expiration_date" type="xs:string"/>
+																<xs:element name="reissue_card_id" type="xs:string"/>
+																<xs:element name="reissue_card_number" type="xs:string"/>
+																<xs:element name="reissue_expiration_date" type="xs:string"/>
+																<xs:element name="card_state" type="xs:string"/>
+																<xs:element name="card_status" type="xs:string"/>
+																<xs:element name="cardholder">
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="id" type="xs:string"/>
+																			<xs:element name="cardholder_name" type="xs:string"/>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

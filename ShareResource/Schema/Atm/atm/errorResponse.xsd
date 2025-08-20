@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/errors/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:age="http://www.bpc.ru/apigate/errors/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="serviceLevelFault" type="age:serviceLevelFaultType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Данное сообщение возникает в случае ошибочной ситуаций при обработке запроса на уровне гейта.</xsd:documentation>
+      <xsd:documentation xml:lang="en">Web-service replies with a message of such type when an internal application error is occurred.</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:complexType name="serviceLevelFaultType">
+    <xsd:sequence>
+      <xsd:element name="errorCode" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Код ошибки.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Error code.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="errorDesc" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Описание ошибки.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Error description.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="svfeProcessingFault" type="age:svfeProcessingFaultType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Данное сообщение возникает в случае получение ошибочного кода ответа от фронтальной системы.</xsd:documentation>
+      <xsd:documentation xml:lang="en">Web-service replies with a message of such type when an erroneous SVFE code is received.</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:complexType name="svfeProcessingFaultType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="responseCode" type="agg:responseCodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Код ошибки SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVFE error code.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="message" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Описание ошибки.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Error description.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="processingCode" type="agg:processingCodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Код обработки.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Processing code.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="systemTraceAuditNumber" type="agg:systemTraceAuditNumberType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Номер записи аудита.</xsd:documentation>
+          <xsd:documentation xml:lang="en">System trace audit number.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="localTransactionDate" type="agg:transactionDateType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Дата транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Transaction date.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="rrn" type="agg:rrnType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Внешний идентификатор RRN.</xsd:documentation>
+          <xsd:documentation xml:lang="en">External identifier RRN.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="authorizationIdResponse" type="agg:authorizationIdResponseType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор авторизации.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Authorization identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="utrnno" type="agg:utrnnoType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор транзакции в SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVFE transaction identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="internalResponseCode" type="agg:responseCodeInternalType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Внутренний код ответа SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVFE internal response code.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

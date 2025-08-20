@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns2="www.tibco.com/plugin/java/JavaMethodActivityOutput" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns1="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns="www.tibco.com/plugin/java/JavaMethodActivityInput" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <pd:name>Function/SignAndVerify/Sign_Verify_SmartOTP.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="ACTION" type="xsd:string"/>
+                    <xsd:element name="Signature" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="DATA" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>92</pd:startX>
+    <pd:startY>167</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <Verify>
+                <xsl:value-of select="if ($_globalVariables/ns1:GlobalVariables/LandTax/Security/for_smartOTP/Verify='1') then $Verify/ns2:JavaMethodActivityOutput/MethodReturnValue&#xA;else 'true'"/>
+            </Verify>
+            <xsl:if test="$Sign/ns2:JavaMethodActivityOutput/MethodReturnValue">
+                <Signature>
+                    <xsl:value-of select="$Sign/ns2:JavaMethodActivityOutput/MethodReturnValue"/>
+                </Signature>
+            </xsl:if>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="Verify" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="Signature" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>498</pd:endX>
+    <pd:endY>171</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1471491129867</pd:targetNamespace>
+    <pd:activity name="Sign">
+        <pd:type>com.tibco.plugin.java.JavaMethodActivity</pd:type>
+        <pd:resourceType>ae.activities.JavaMethodActivity</pd:resourceType>
+        <pd:x>290</pd:x>
+        <pd:y>81</pd:y>
+        <config>
+            <ConstructDeclaredClass>false</ConstructDeclaredClass>
+            <CacheConstructedClass>false</CacheConstructedClass>
+            <InvokeCleanupMethod>false</InvokeCleanupMethod>
+            <MethodInfo>
+                <classLocation>c:/tibco/bw/5.12/lib/signer.jar</classLocation>
+                <classPath>/ShareResource/common/AliasLibrary.aliaslib</classPath>
+                <className>com.bidv.security.SignAndVerify</className>
+                <methodName>sign</methodName>
+                <methodReturn>java.lang.String</methodReturn>
+                <methodParameter>java.lang.String</methodParameter>
+                <methodParameter>java.lang.String</methodParameter>
+                <methodParameter>java.lang.String</methodParameter>
+            </MethodInfo>
+        </config>
+        <pd:inputBindings>
+            <ns:JavaMethodActivityInput>
+                <MethodParameters>
+                    <Parameter1>
+                        <xsl:value-of select="$Start/root/DATA"/>
+                    </Parameter1>
+                    <Parameter2>
+                        <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/LandTax/Security/for_smartOTP/Pfx"/>
+                    </Parameter2>
+                    <Parameter3>
+                        <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/LandTax/Security/for_smartOTP/Password"/>
+                    </Parameter3>
+                </MethodParameters>
+            </ns:JavaMethodActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Verify">
+        <pd:type>com.tibco.plugin.java.JavaMethodActivity</pd:type>
+        <pd:resourceType>ae.activities.JavaMethodActivity</pd:resourceType>
+        <pd:x>296</pd:x>
+        <pd:y>259</pd:y>
+        <config>
+            <ConstructDeclaredClass>false</ConstructDeclaredClass>
+            <CacheConstructedClass>false</CacheConstructedClass>
+            <InvokeCleanupMethod>false</InvokeCleanupMethod>
+            <MethodInfo>
+                <classLocation>c:/tibco/bw/5.12/lib/signer.jar</classLocation>
+                <classPath>/ShareResource/common/AliasLibrary.aliaslib</classPath>
+                <className>com.bidv.security.SignAndVerify</className>
+                <methodName>verify</methodName>
+                <methodReturn>boolean</methodReturn>
+                <methodParameter>java.lang.String</methodParameter>
+                <methodParameter>java.lang.String</methodParameter>
+                <methodParameter>java.lang.String</methodParameter>
+            </MethodInfo>
+        </config>
+        <pd:inputBindings>
+            <ns:JavaMethodActivityInput>
+                <MethodParameters>
+                    <Parameter1>
+                        <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/LandTax/Security/for_smartOTP/Cer"/>
+                    </Parameter1>
+                    <Parameter2>
+                        <xsl:value-of select="$Start/root/DATA"/>
+                    </Parameter2>
+                    <Parameter3>
+                        <xsl:value-of select="$Start/root/Signature"/>
+                    </Parameter3>
+                </MethodParameters>
+            </ns:JavaMethodActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Sign</pd:to>
+        <pd:xpathDescription>SIGN</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$Start/root/ACTION='SIGN'</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Verify</pd:to>
+        <pd:xpathDescription>VERIFY</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>otherwise</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Sign</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Verify</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

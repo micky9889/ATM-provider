@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getTransactionSchemeAdditions/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/getTransactionSchemeAdditions/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="getTransactionSchemeAdditionsRequest" type="agc:getTransactionSchemeAdditionsRequestType"/>
+  <xsd:element name="getTransactionSchemeAdditionsResponse" type="agc:getTransactionSchemeAdditionsResponseType"/>
+  <xsd:complexType name="getTransactionSchemeAdditionsRequestType">
+    <xsd:sequence>
+      <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Возможные варианты идентификации
+                        карты: идентификатор карты.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                        allowed: card identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="templateSchemeId" type="xsd:long">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор схемы, используемой в качестве шаблонной.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Identifier of a scheme used as a template.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getTransactionSchemeAdditionsResponseType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="transactionSchemeAdditions" type="agg:transactionSchemeAdditionsType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Список правил дополнительной транзакционной схемы.</xsd:documentation>
+          <xsd:documentation xml:lang="en">List of rules from an additional transaction scheme.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

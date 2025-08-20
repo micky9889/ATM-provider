@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <pd:name>Function/JsonToXMLString.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="jsonstring" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>43</pd:startX>
+    <pd:startY>83</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <xmlstring>
+                <xsl:value-of select="$Java-Code/javaCodeActivityOutput/xml"/>
+            </xmlstring>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="xmlstring" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>301</pd:endX>
+    <pd:endY>85</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1513583512660</pd:targetNamespace>
+    <pd:activity name="Java Code">
+        <pd:type>com.tibco.plugin.java.JavaActivity</pd:type>
+        <pd:resourceType>ae.javapalette.javaActivity</pd:resourceType>
+        <pd:x>170</pd:x>
+        <pd:y>82</pd:y>
+        <config>
+            <fileName>JsonToXMLStringJavaCode</fileName>
+            <packageName>Function.JsonToXMLString</packageName>
+            <fullsource>package Function.JsonToXMLString;
+import java.util.*;
+import java.io.*;
+import org.json.JSONObject;
+import org.json.XML;
+public class JsonToXMLStringJavaCode{
+/****** START SET/GET METHOD, DO NOT MODIFY *****/
+	protected String str = "";
+	protected String xml = "";
+	public String getstr() {
+		return str;
+	}
+	public void setstr(String val) {
+		str = val;
+	}
+	public String getxml() {
+		return xml;
+	}
+	public void setxml(String val) {
+		xml = val;
+	}
+/****** END SET/GET METHOD, DO NOT MODIFY *****/
+	public JsonToXMLStringJavaCode() {
+	}
+	public void invoke() throws Exception {
+/* Available Variables: DO NOT MODIFY
+	In  : String str
+	Out : String xml
+* Available Variables: DO NOT MODIFY *****/
+JSONObject json = new JSONObject(str);
+                   xml = XML.toString(json);
+}
+}
+</fullsource>
+            <inputData>
+                <row>
+                    <fieldName>str</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </inputData>
+            <outputData>
+                <row>
+                    <fieldName>xml</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </outputData>
+            <javaArchive>/ShareResource/JavaClass/Json/AliasLibrary.aliaslib</javaArchive>
+            <byteCode>
+                <class>
+                    <name>JsonToXMLStringJavaCode</name>
+                    <byteCode>yv66vgAAADMAKgkACAAcCQAIAB0KAAkAHggAHwcAIAoABQAhCgAiACMHACQHACUBAANzdHIBABJMamF2YS9sYW5nL1N0cmluZzsBAAN4bWwBAAZnZXRzdHIBABQoKUxqYXZhL2xhbmcvU3RyaW5nOwEABENvZGUBAA9MaW5lTnVtYmVyVGFibGUBAAZzZXRzdHIBABUoTGphdmEvbGFuZy9TdHJpbmc7KVYBAAZnZXR4bWwBAAZzZXR4bWwBAAY8aW5pdD4BAAMoKVYBAAZpbnZva2UBAApFeGNlcHRpb25zBwAmAQAKU291cmNlRmlsZQEAHEpzb25Ub1hNTFN0cmluZ0phdmFDb2RlLmphdmEMAAoACwwADAALDAAVABYBAAABABNvcmcvanNvbi9KU09OT2JqZWN0DAAVABIHACcMACgAKQEAMEZ1bmN0aW9uL0pzb25Ub1hNTFN0cmluZy9Kc29uVG9YTUxTdHJpbmdKYXZhQ29kZQEAEGphdmEvbGFuZy9PYmplY3QBABNqYXZhL2xhbmcvRXhjZXB0aW9uAQAMb3JnL2pzb24vWE1MAQAIdG9TdHJpbmcBACYoTGphdmEvbGFuZy9PYmplY3Q7KUxqYXZhL2xhbmcvU3RyaW5nOwAhAAgACQAAAAIABAAKAAsAAAAEAAwACwAAAAYAAQANAA4AAQAPAAAAHQABAAEAAAAFKrQAAbAAAAABABAAAAAGAAEAAAALAAEAEQASAAEADwAAACIAAgACAAAABiortQABsQAAAAEAEAAAAAoAAgAAAA4ABQAPAAEAEwAOAAEADwAAAB0AAQABAAAABSq0AAKwAAAAAQAQAAAABgABAAAAEQABABQAEgABAA8AAAAiAAIAAgAAAAYqK7UAArEAAAABABAAAAAKAAIAAAAUAAUAFQABABUAFgABAA8AAAA1AAIAAQAAABEqtwADKhIEtQABKhIEtQACsQAAAAEAEAAAABIABAAAABcABAAIAAoACQAQABgAAQAXABYAAgAPAAAANQADAAIAAAAVuwAFWSq0AAG3AAZMKiu4AAe1AAKxAAAAAQAQAAAADgADAAAAHgAMAB8AFAAgABgAAAAEAAEAGQABABoAAAACABs=</byteCode>
+                </class>
+            </byteCode>
+        </config>
+        <pd:inputBindings>
+            <javaCodeActivityInput>
+                <str>
+                    <xsl:value-of select="$Start/root/jsonstring"/>
+                </str>
+            </javaCodeActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Java Code</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Java Code</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

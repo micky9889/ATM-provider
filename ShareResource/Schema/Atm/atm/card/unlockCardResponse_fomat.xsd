@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="outputMessage">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="activateCardResponse">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="responseCode" type="xs:string"/>
+							<xs:element name="processingCode" type="xs:string"/>
+							<xs:element name="systemTraceAuditNumber" type="xs:string"/>
+							<xs:element name="localTransactionDate" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

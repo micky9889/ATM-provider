@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getAccountData/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/getAccountData/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="getAccountDataRequest" type="agc:getAccountDataRequestType"/>
+  <xsd:element name="getAccountDataResponse" type="agc:getAccountDataResponseType"/>
+  <xsd:complexType name="getAccountDataRequestType">
+    <xsd:sequence>
+      <xsd:element name="accountNumber" type="agg:accountNumberType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Номер счета.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Account number.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="returnCardNumber" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Указывает на необходимость вернуть полные номера карт в ответе.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Enables clear card numbers in the response.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getAccountDataResponseType">
+    <xsd:sequence>
+      <xsd:element name="accountData" type="agg:accountDataDetailedType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры счета.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Account parameters.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

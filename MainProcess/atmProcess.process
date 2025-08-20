@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:pfx5="http://www.tibco.com/pe/DeployedVarsType" xmlns:pfx4="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_OUT_PAYMENT.xsd" xmlns:pfx3="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_OUT_INQUIRY.xsd" xmlns:pfx2="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd" xmlns:pfx="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/COMMON_INPUT.xsd" xmlns:pfx6="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_PAYMENT.xsd">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/COMMON_INPUT.xsd" schemaLocation="/ShareResource/Schema/Common/COMMON_INPUT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_OUT_INQUIRY.xsd" schemaLocation="/ShareResource/Schema/Common/MSG_OUT_INQUIRY.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd" schemaLocation="/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_PAYMENT.xsd" schemaLocation="/ShareResource/Schema/Common/MSG_IN_PAYMENT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_OUT_PAYMENT.xsd" schemaLocation="/ShareResource/Schema/Common/MSG_OUT_PAYMENT.xsd"/>
+    <pd:name>MainProcess/atmProcess.process</pd:name>
+    <pd:startName>ATM</pd:startName>
+    <pd:startX>0</pd:startX>
+    <pd:startY>0</pd:startY>
+    <pd:returnBindings/>
+    <pd:starter name="ATM">
+        <pd:type>com.tibco.plugin.jms.JMSQueueEventSource</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueEventSource</pd:resourceType>
+        <pd:x>46</pd:x>
+        <pd:y>333</pd:y>
+        <config>
+            <PermittedMessageType>Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>%%LandTax/QUEUE/QLANDTAX%%</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>PERSISTENT</JMSDeliveryMode>
+                <JMSExpiration>0</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/ShareResource/Jms Connection/JMS Connection.sharedjmscon</ConnectionReference>
+        </config>
+        <pd:inputBindings/>
+    </pd:starter>
+    <pd:endName>End</pd:endName>
+    <pd:endX>1074</pd:endX>
+    <pd:endY>320</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <return>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="xml" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </return>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1446523708295</pd:targetNamespace>
+    <pd:activity name="Assign-Inquiry">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>675</pd:x>
+        <pd:y>173</pd:y>
+        <config>
+            <variableName>return</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xml>
+                    <xsl:value-of select="$ATM_Inquiry/root/xml"/>
+                </xml>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-Inquiry-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>673</pd:x>
+        <pd:y>456</pd:y>
+        <config>
+            <variableName>return</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xml>
+                    <xsl:value-of select="$ATM_Payment/root/xml"/>
+                </xml>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ATM_Inquiry">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>446</pd:x>
+        <pd:y>168</pd:y>
+        <config>
+            <processName>/Function/ATM_Inquiry.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <InStr>
+                    <xsl:value-of select="$ATM/ns:ActivityOutput/Body"/>
+                </InStr>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ATM_Payment">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>443</pd:x>
+        <pd:y>455</pd:y>
+        <config>
+            <processName>/Function/ATM_Payment.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <InStr>
+                    <xsl:value-of select="$ATM/ns:ActivityOutput/Body"/>
+                </InStr>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse XML">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>141</pd:x>
+        <pd:y>334</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term ref="pfx:MSG"/>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$ATM/ns:ActivityOutput/Body"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Reply to ATM">
+        <pd:type>com.tibco.plugin.jms.JMSReplyActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSReplyActivity</pd:resourceType>
+        <pd:x>944</pd:x>
+        <pd:y>325</pd:y>
+        <config>
+            <PermittedMessageType>Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>PERSISTENT</JMSDeliveryMode>
+                <JMSExpiration>0</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+                <EventSource>ATM</EventSource>
+            </ConfigurableHeaders>
+        </config>
+        <pd:inputBindings>
+            <ns:ActivityInput>
+                <Body>
+                    <xsl:value-of select="$return/root/xml"/>
+                </Body>
+            </ns:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Reply to ATM</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ATM</pd:from>
+        <pd:to>Parse XML</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>ATM_Inquiry</pd:to>
+        <pd:xpathDescription>inquery</pd:xpathDescription>
+        <pd:lineType>Curved</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$Parse-XML/MSG/HEADER/MSGCODE='1100'</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-Inquiry</pd:from>
+        <pd:to>Reply to ATM</pd:to>
+        <pd:lineType>Straight</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>ATM_Payment</pd:to>
+        <pd:xpathDescription>payment</pd:xpathDescription>
+        <pd:lineType>Curved</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$Parse-XML/MSG/HEADER/MSGCODE='1200'</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ATM_Payment</pd:from>
+        <pd:to>Assign-Inquiry-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-Inquiry-1</pd:from>
+        <pd:to>Reply to ATM</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ATM_Inquiry</pd:from>
+        <pd:to>Assign-Inquiry</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

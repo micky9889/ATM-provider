@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="getEcomStatusResponse">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="transactionAdditions">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="addition" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="id" type="xs:string"/>
+										<xs:element name="domain" type="xs:string"/>
+										<xs:element name="countryGroup" type="xs:string"/>
+										<xs:element name="mccGroup" type="xs:string"/>
+										<xs:element name="transactionType" type="xs:string"/>
+										<xs:element name="posDataCode" type="xs:string"/>
+										<xs:element name="terminalType" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

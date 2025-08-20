@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="MSG">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="HEADER">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="MSGCODE" type="xs:string"/>
+							<xs:element name="TRANSREF" type="xs:string"/>
+							<xs:element name="TRANSDATE" type="xs:string"/>
+							<xs:element name="ERRORCODE" type="xs:string"/>
+							<xs:element name="ERRORDESC" type="xs:string"/>
+							<xs:element name="ERRORDETAIL">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SUBERRORCODE" type="xs:string"/>
+										<xs:element name="SUBERRORDESC" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="DATA" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="SERVICEID" type="xs:string" minOccurs="0"/>
+							<xs:element name="CHANNELID" type="xs:string" minOccurs="0"/>
+							<xs:element name="SERVICEPROFILE" type="xs:string" minOccurs="0"/>
+							<xs:element name="TRACENUMBER" type="xs:string" minOccurs="0"/>
+							<xs:element name="PAYERID" type="xs:string" minOccurs="0"/>
+							<xs:element name="PAYERNAME" type="xs:string" minOccurs="0"/>
+							<xs:element name="PAYERADDRESS" type="xs:string" minOccurs="0"/>
+							<xs:element name="INFOEX" type="xs:string" minOccurs="0"/>
+							<xs:element name="OPTION" type="xs:string" minOccurs="0"/>
+							<xs:element name="TOTALAMOUNT" type="xs:string" minOccurs="0"/>
+							<xs:element name="CURRCODE" type="xs:string" minOccurs="0"/>
+							<xs:element name="LIST" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ROW" minOccurs="0" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="BILLID" type="xs:string" minOccurs="0"/>
+													<xs:element name="PERIOD" type="xs:string" minOccurs="0"/>
+													<xs:element name="BILLAMOUNT" type="xs:string" minOccurs="0"/>
+													<xs:element name="BILLINFO" type="xs:string" minOccurs="0"/>
+													<xs:element name="CHARGE" type="xs:string" minOccurs="0"/>
+													<xs:element name="VAT" type="xs:string" minOccurs="0"/>
+													<xs:element name="DISCOUNT" type="xs:string" minOccurs="0"/>
+													<xs:element name="SUBTOTALAMOUNT" type="xs:string" minOccurs="0"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

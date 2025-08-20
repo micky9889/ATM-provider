@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:import namespace="http://www.w3.org/XML/1998/namespace"/>
+	<xs:element name="messageInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="provinceName" type="xs:string" minOccurs="0"/>
+				<xs:element name="cityName" type="xs:string" minOccurs="0"/>
+				<xs:element name="villageName" type="xs:string" minOccurs="0"/>
+				<xs:element name="docId" type="xs:string" minOccurs="0"/>
+				<xs:element name="landdocNo" type="xs:string" minOccurs="0"/>
+				<xs:element name="landdocSeq" type="xs:string" minOccurs="0"/>
+				<xs:element name="ownerName" type="xs:string" minOccurs="0"/>
+				<xs:element name="proviceId" type="xs:string" minOccurs="0"/>
+				<xs:element name="cityId" type="xs:string" minOccurs="0"/>
+				<xs:element name="villageId" type="xs:string" minOccurs="0"/>
+				<xs:element name="surface" type="xs:string" minOccurs="0"/>
+				<xs:element name="landTypes" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="typeId" type="xs:string" minOccurs="0"/>
+							<xs:element name="surface" type="xs:string" minOccurs="0"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="pendingTaxes" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="taxYear" type="xs:string" minOccurs="0"/>
+							<xs:element name="taxAmount" type="xs:string" minOccurs="0"/>
+							<xs:element name="fineAmount" type="xs:string" minOccurs="0"/>
+							<xs:element name="taxDetail" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="typeId" type="xs:string" minOccurs="0"/>
+										<xs:element name="surface" type="xs:string" minOccurs="0"/>
+										<xs:element name="taxAmount" type="xs:string" minOccurs="0"/>
+										<xs:element name="fineAmount" type="xs:string" minOccurs="0"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="transactionInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="timeStamp" type="xs:string" minOccurs="0"/>
+				<xs:element name="transactionId" type="xs:string" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

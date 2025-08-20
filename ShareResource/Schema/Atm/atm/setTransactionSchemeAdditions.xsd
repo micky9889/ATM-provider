@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/setTransactionSchemeAdditions/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/setTransactionSchemeAdditions/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="setTransactionSchemeAdditionsRequest" type="agc:setTransactionSchemeAdditionsRequestType"/>
+  <xsd:element name="setTransactionSchemeAdditionsResponse" type="agg:simpleResponseType"/>
+  <xsd:complexType name="setTransactionSchemeAdditionsRequestType">
+    <xsd:sequence>
+      <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Возможные варианты идентификации
+                        карты: идентификатор карты.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                        allowed: card identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="transactionSchemeAdditions" type="agg:transactionSchemeAdditionsType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Список правил дополнительной транзакционной схемы.</xsd:documentation>
+          <xsd:documentation xml:lang="en">List of rules from an additional transaction scheme.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

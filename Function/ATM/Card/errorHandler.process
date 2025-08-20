@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns="http://www.tibco.com/namespaces/tnt/plugins/json" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:pfx="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/returnToOption.xsd">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/returnToOption.xsd" schemaLocation="/ShareResource/Schema/returnToOption.xsd"/>
+    <pd:name>Function/ATM/Card/errorHandler.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="In">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="msg" type="xsd:string"/>
+                    <xsd:element name="svfe_errorCode" type="xsd:string"/>
+                    <xsd:element name="svfe_errorDesc" type="xsd:string"/>
+                    <xsd:element name="service_errorCode" type="xsd:string"/>
+                    <xsd:element name="service_errorDesc" type="xsd:string"/>
+                    <xsd:element name="defaultFault_errorCode" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="defaultFault_errorDesc" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>85</pd:startX>
+    <pd:startY>256</pd:startY>
+    <pd:returnBindings>
+        <xsl:for-each select="$return/root">
+            <out>
+                <errorCode>
+                    <xsl:value-of select="errorCode"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="errorDesc"/>
+                </errorDesc>
+                <xsl:if test="data">
+                    <data>
+                        <xsl:value-of select="data"/>
+                    </data>
+                </xsl:if>
+            </out>
+        </xsl:for-each>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="out">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="errorCode" type="xsd:string"/>
+                    <xsd:element name="errorDesc" type="xsd:string"/>
+                    <xsd:element name="data" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>1011</pd:endX>
+    <pd:endY>254</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <return>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="errorCode" type="xsd:string"/>
+                        <xsd:element name="errorDesc" type="xsd:string"/>
+                        <xsd:element name="data" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </return>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1740471922000</pd:targetNamespace>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>675</pd:x>
+        <pd:y>110</pd:y>
+        <config>
+            <variableName>return</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorCode>
+                    <xsl:value-of select="'01'"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="$Start/In/msg"/>
+                </errorDesc>
+                <data>
+                    <xsl:value-of select="$Render-JSON/ns:ActivityOutputClass/jsonString"/>
+                </data>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>715</pd:x>
+        <pd:y>245</pd:y>
+        <config>
+            <variableName>return</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorCode>
+                    <xsl:value-of select="'01'"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="$Start/In/svfe_errorDesc"/>
+                </errorDesc>
+                <data>
+                    <xsl:value-of select="$Render-JSON-1/ns:ActivityOutputClass/jsonString"/>
+                </data>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-2">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>688</pd:x>
+        <pd:y>381</pd:y>
+        <config>
+            <variableName>return</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorCode>
+                    <xsl:value-of select="'01'"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="$Start/In/service_errorDesc"/>
+                </errorDesc>
+                <data>
+                    <xsl:value-of select="$Render-JSON-2/ns:ActivityOutputClass/jsonString"/>
+                </data>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="errorType">
+        <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+        <pd:resourceType>ae.activities.null</pd:resourceType>
+        <pd:x>234</pd:x>
+        <pd:y>256</pd:y>
+        <config/>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Render JSON">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>501</pd:x>
+        <pd:y>109</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>true</removeRootElementForInput>
+            <ActivityInputEditor ref="pfx:root"/>
+        </config>
+        <pd:inputBindings>
+            <ns:ActivityInputClass>
+                <root>
+                    <errorCode>
+                        <xsl:value-of select="'01'"/>
+                    </errorCode>
+                    <errorDesc>
+                        <xsl:value-of select="$Start/In/msg"/>
+                    </errorDesc>
+                </root>
+            </ns:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render-JSON-1">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>505</pd:x>
+        <pd:y>247</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>true</removeRootElementForInput>
+            <ActivityInputEditor ref="pfx:root"/>
+        </config>
+        <pd:inputBindings>
+            <ns:ActivityInputClass>
+                <root>
+                    <errorCode>
+                        <xsl:value-of select="'01'"/>
+                    </errorCode>
+                    <errorDesc>
+                        <xsl:value-of select="concat($Start/In/svfe_errorCode,'-',$Start/In/svfe_errorDesc)"/>
+                    </errorDesc>
+                </root>
+            </ns:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render-JSON-2">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>501</pd:x>
+        <pd:y>380</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>true</removeRootElementForInput>
+            <ActivityInputEditor ref="pfx:root"/>
+        </config>
+        <pd:inputBindings>
+            <ns:ActivityInputClass>
+                <root>
+                    <errorCode>
+                        <xsl:value-of select="'01'"/>
+                    </errorCode>
+                    <errorDesc>
+                        <xsl:value-of select="concat($Start/In/service_errorCode,'-',$Start/In/service_errorDesc)"/>
+                    </errorDesc>
+                </root>
+            </ns:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-2-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>659</pd:x>
+        <pd:y>536</pd:y>
+        <config>
+            <variableName>return</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorCode>
+                    <xsl:value-of select="'01'"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="$Start/In/service_errorDesc"/>
+                </errorDesc>
+                <data>
+                    <xsl:value-of select="$Render-JSON-2-1/ns:ActivityOutputClass/jsonString"/>
+                </data>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render-JSON-2-1">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>482</pd:x>
+        <pd:y>534</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>true</removeRootElementForInput>
+            <ActivityInputEditor ref="pfx:root"/>
+        </config>
+        <pd:inputBindings>
+            <ns:ActivityInputClass>
+                <root>
+                    <errorCode>
+                        <xsl:value-of select="'01'"/>
+                    </errorCode>
+                    <errorDesc>
+                        <xsl:value-of select="concat($Start/In/service_errorCode,'-', $Start/In/service_errorDesc)"/>
+                    </errorDesc>
+                </root>
+            </ns:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>errorType</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>errorType</pd:from>
+        <pd:to>Render JSON</pd:to>
+        <pd:xpathDescription>MSG</pd:xpathDescription>
+        <pd:lineType>Curved</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>otherwise</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render JSON</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>errorType</pd:from>
+        <pd:to>Render-JSON-1</pd:to>
+        <pd:xpathDescription>svfeProcessingException</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>string-length($Start/In/svfe_errorCode)!=0</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-JSON-1</pd:from>
+        <pd:to>Assign-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>errorType</pd:from>
+        <pd:to>Render-JSON-2</pd:to>
+        <pd:xpathDescription>serviceLevelException</pd:xpathDescription>
+        <pd:lineType>Curved</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>string-length($Start/In/service_errorCode)!=0</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-JSON-2</pd:from>
+        <pd:to>Assign-2</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-2</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-JSON-2-1</pd:from>
+        <pd:to>Assign-2-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-2-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>errorType</pd:from>
+        <pd:to>Render-JSON-2-1</pd:to>
+        <pd:xpathDescription>defaultFault</pd:xpathDescription>
+        <pd:lineType>Curved</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>string-length($Start/In/defaultFault_errorCode)!=0</pd:xpath>
+    </pd:transition>
+</pd:ProcessDefinition>

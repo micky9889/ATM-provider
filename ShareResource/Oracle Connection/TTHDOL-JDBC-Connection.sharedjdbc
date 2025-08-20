@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource>
+    <name>TTHDOL-JDBC-Connection</name>
+    <resourceType>ae.shared.JDBCSharedResource</resourceType>
+    <config>
+        <driver>oracle.jdbc.driver.OracleDriver (thin)</driver>
+        <maxConnections>%%LandTax/DATABASE/TTHDOL/maxCon%%</maxConnections>
+        <loginTimeout>%%LandTax/DATABASE/TTHDOL/timeout%%</loginTimeout>
+        <connectionType>JDBC</connectionType>
+        <UseSharedJndiConfig>false</UseSharedJndiConfig>
+        <location>%%LandTax/DATABASE/TTHDOL/URL%%</location>
+        <user>%%LandTax/DATABASE/TTHDOL/username%%</user>
+        <password>%%LandTax/DATABASE/TTHDOL/pass%%</password>
+    </config>
+</BWSharedResource>

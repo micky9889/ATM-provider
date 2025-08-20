@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource>
+    <name>RoadTaxPayment-JDBC Connection</name>
+    <resourceType>ae.shared.JDBCSharedResource</resourceType>
+    <config>
+        <driver>oracle.jdbc.driver.OracleDriver (thin)</driver>
+        <maxConnections>%%LandTax/DATABASE/WEBPARTNER/maxCon%%</maxConnections>
+        <loginTimeout>%%LandTax/DATABASE/WEBPARTNER/timeout%%</loginTimeout>
+        <connectionType>JDBC</connectionType>
+        <UseSharedJndiConfig>false</UseSharedJndiConfig>
+        <location>%%LandTax/DATABASE/WEBPARTNER/URL%%</location>
+        <user>%%LandTax/DATABASE/WEBPARTNER/username%%</user>
+        <password>%%LandTax/DATABASE/WEBPARTNER/pass%%</password>
+    </config>
+</BWSharedResource>

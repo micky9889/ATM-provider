@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getCardFees/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/getCardFees/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="getCardFeesRequest" type="agc:getCardFeesRequestType"/>
+  <xsd:element name="getCardFeesResponse" type="agc:getCardFeesResponseType"/>
+  <xsd:complexType name="getCardFeesRequestType">
+    <xsd:sequence>
+      <xsd:element name="cardNumber" type="agg:cardNumberType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Номер карты.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card number.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getCardFeesResponseType">
+    <xsd:sequence>
+      <xsd:element name="fees" type="agc:feeListType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Список комиссий.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Fee list.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="feeListType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Список комиссий.</xsd:documentation>
+      <xsd:documentation xml:lang="en">Fee list.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="fee" type="agc:feeType"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="feeType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Параметры комиссии.</xsd:documentation>
+      <xsd:documentation xml:lang="en">Fee parameters.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="amount" type="xsd:decimal">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Сумма.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Amount.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="currency" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Код валюты.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Currency code.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="type" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Тип комиссии.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Fee type.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

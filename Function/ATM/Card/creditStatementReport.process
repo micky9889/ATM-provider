@@ -1,0 +1,1583 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns="http://www.tibco.com/pe/EngineTypes" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns5="http://schemas.tibco.com/bw/plugins/http/5.0/httpExceptions" xmlns:ns6="http://schemas.tibco.com/bw/plugins/xml/5.0/RESTJSONExceptions" xmlns:pfx="http://www.bpc.ru/apigate-v1/" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns2="http://www.bpc.ru/apigate/command/getCreditStatementReport/" xmlns:ns1="http://www.tibco.com/namespaces/tnt/plugins/json" xmlns:ns4="http://schemas.tibco.com/bw/plugins/http/5.0/cio" xmlns:ns3="http://www.tibco.com/pe/DeployedVarsType" xmlns:pfx5="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/operDetailFil.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:pfx4="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atmFault.xsd" xmlns:pfx3="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/GetCreditStatementReport.xsd" xmlns:pfx2="http://bpc.ru/sv/creditWS/" xmlns:pfx9="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/oper_detail1.xsd" xmlns:pfx8="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/oper_detail.xsd" xmlns:pfx7="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/div100.xsd" xmlns:pfx6="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/GetcrReport1.xsd">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atmFault.xsd" schemaLocation="/ShareResource/Schema/Atm/atmFault.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/operDetailFil.xsd" schemaLocation="/ShareResource/Schema/Atm/operDetailFil.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/GetcrReport1.xsd" schemaLocation="/ShareResource/Schema/Atm/GetcrReport1.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/div100.xsd" schemaLocation="/ShareResource/Schema/Atm/div100.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/GetCreditStatementReport.xsd" schemaLocation="/ShareResource/Schema/Atm/GetCreditStatementReport.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/oper_detail.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/oper_detail1.xsd" schemaLocation="/ShareResource/Schema/Atm/oper_detail1.xsd"/>
+    <wsdl:import namespace="http://www.bpc.ru/apigate-v1/"/>
+    <pd:name>Function/ATM/Card/creditStatementReport.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="In">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="inStr" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>71</pd:startX>
+    <pd:startY>221</pd:startY>
+    <pd:returnBindings>
+        <output>
+            <errorcode>
+                <xsl:value-of select="$ResReport/root/errorCode"/>
+            </errorcode>
+            <errorDesc>
+                <xsl:value-of select="$ResReport/root/errorDesc"/>
+            </errorDesc>
+            <xsl:if test="$ResReport/root/content">
+                <content>
+                    <xsl:value-of select="$ResReport/root/content"/>
+                </content>
+            </xsl:if>
+        </output>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="output">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="errorcode" type="xsd:string"/>
+                    <xsd:element name="errorDesc" type="xsd:string"/>
+                    <xsd:element name="content" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>1730</pd:endX>
+    <pd:endY>220</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <test>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="data" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </test>
+        <ResOperDetail>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="res" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </ResOperDetail>
+        <ResReport>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="errorDesc" type="xsd:string"/>
+                        <xsd:element name="errorCode" type="xsd:string"/>
+                        <xsd:element name="content" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </ResReport>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1750647307234</pd:targetNamespace>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>881</pd:x>
+        <pd:y>132</pd:y>
+        <pd:width>230</pd:width>
+        <pd:height>168</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>inputLoop</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+            <pd:over>$Parse-XML/Envelope/Body/getCreditStatementReportResponse/report/operations/operation</pd:over>
+            <pd:iterationElementSlot>j</pd:iterationElementSlot>
+            <pd:indexSlot>i</pd:indexSlot>
+            <pd:activityOutputName/>
+            <pd:accumulateOutput>false</pd:accumulateOutput>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>operDetail</pd:to>
+            <pd:xpathDescription/>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>push data</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>operDetail</pd:from>
+            <pd:to>push data</pd:to>
+            <pd:xpathDescription/>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="operDetail">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>936</pd:x>
+            <pd:y>223</pd:y>
+            <config>
+                <processName>/Function/ATM/Card/OpereationDetail.process</processName>
+            </config>
+            <pd:inputBindings>
+                <In>
+                    <InStr>
+                        <xsl:value-of select="$j/operation/oper_id"/>
+                    </InStr>
+                    <posting_date>
+                        <xsl:value-of select="$j/operation/posting_date"/>
+                    </posting_date>
+                </In>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="push data">
+            <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+            <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+            <pd:x>1032</pd:x>
+            <pd:y>221</pd:y>
+            <config>
+                <variableName>ResOperDetail</variableName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <res>
+                        <xsl:value-of select="concat($ResOperDetail/root/res,',',$operDetail/Output/content)"/>
+                    </res>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1608</pd:x>
+        <pd:y>222</pd:y>
+        <config>
+            <variableName>ResReport</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorDesc>
+                    <xsl:value-of select="'SUCCESS'"/>
+                </errorDesc>
+                <errorCode>
+                    <xsl:value-of select="'00'"/>
+                </errorCode>
+                <xsl:if test="$Render-JSON-3/ns1:ActivityOutputClass/jsonString">
+                    <content>
+                        <xsl:value-of select="$Render-JSON-3/ns1:ActivityOutputClass/jsonString"/>
+                    </content>
+                </xsl:if>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="cut ',' def array">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1198</pd:x>
+        <pd:y>217</pd:y>
+        <config>
+            <variableName>ResReport</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorDesc>
+                    <xsl:value-of select="''"/>
+                </errorDesc>
+                <errorCode>
+                    <xsl:value-of select="''"/>
+                </errorCode>
+                <content>
+                    <xsl:value-of select="concat('{&quot;operation&quot;:[', substring-after($ResOperDetail/root/res, ','), ']}')"/>
+                </content>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="error parse">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>190</pd:x>
+        <pd:y>43</pd:y>
+        <config>
+            <variableName>ResReport</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorDesc>
+                    <xsl:value-of select="$_error/ns:ErrorReport/Msg"/>
+                </errorDesc>
+                <errorCode>
+                    <xsl:value-of select="'03'"/>
+                </errorCode>
+                <xsl:if test="$_error/ns:ErrorReport/Data/*">
+                    <content>
+                        <xsl:value-of select="$_error/ns:ErrorReport/Data/*"/>
+                    </content>
+                </xsl:if>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Java Code">
+        <pd:type>com.tibco.plugin.java.JavaActivity</pd:type>
+        <pd:resourceType>ae.javapalette.javaActivity</pd:resourceType>
+        <pd:x>318</pd:x>
+        <pd:y>463</pd:y>
+        <config>
+            <fileName>creditStatementReportJavaCode</fileName>
+            <packageName>Function.ATM.Card.creditStatementReport</packageName>
+            <fullsource>package Function.ATM.Card.creditStatementReport;
+import java.util.*;
+import java.io.*;
+public class creditStatementReportJavaCode{
+/****** START SET/GET METHOD, DO NOT MODIFY *****/
+	protected String InputXML = "";
+	protected String OutputXML = "";
+	public String getInputXML() {
+		return InputXML;
+	}
+	public void setInputXML(String val) {
+		InputXML = val;
+	}
+	public String getOutputXML() {
+		return OutputXML;
+	}
+	public void setOutputXML(String val) {
+		OutputXML = val;
+	}
+/****** END SET/GET METHOD, DO NOT MODIFY *****/
+	public creditStatementReportJavaCode() {
+	}
+	public void invoke() throws Exception {
+	 if (InputXML == null || InputXML.isEmpty()) {
+            throw new Exception("Input XML is null or empty!");
+        }
+    OutputXML = removeNamespaces(InputXML);
+/* Available Variables: DO NOT MODIFY
+	In  : String InputXML
+	Out : String OutputXML
+* Available Variables: DO NOT MODIFY *****/
+
+}
+ private String removeNamespaces(String xml) {
+        return xml.replaceAll("xmlns[^\"]+\"[^\"]+\"", "")  // Remove xmlns attributes
+                  .replaceAll("(&lt;)(\\w+:)(\\w+)", "&lt;$3")    // Remove namespace prefixes in opening tags
+                  .replaceAll("(&lt;/)(\\w+:)(\\w+)", "&lt;/$3"); // Remove namespace prefixes in closing tags
+    }
+}
+</fullsource>
+            <inputData>
+                <row>
+                    <fieldName>InputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </inputData>
+            <outputData>
+                <row>
+                    <fieldName>OutputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </outputData>
+            <byteCode>
+                <class>
+                    <name>creditStatementReportJavaCode</name>
+                    <byteCode>yv66vgAAADMAPQkAEAAmCQAQACcKABEAKAgAKQoAKgArBwAsCAAtCgAGAC4KABAALwgAMAoAKgAxCAAyCAAzCAA0CAA1BwA2BwA3AQAISW5wdXRYTUwBABJMamF2YS9sYW5nL1N0cmluZzsBAAlPdXRwdXRYTUwBAAtnZXRJbnB1dFhNTAEAFCgpTGphdmEvbGFuZy9TdHJpbmc7AQAEQ29kZQEAD0xpbmVOdW1iZXJUYWJsZQEAC3NldElucHV0WE1MAQAVKExqYXZhL2xhbmcvU3RyaW5nOylWAQAMZ2V0T3V0cHV0WE1MAQAMc2V0T3V0cHV0WE1MAQAGPGluaXQ+AQADKClWAQAGaW52b2tlAQANU3RhY2tNYXBUYWJsZQEACkV4Y2VwdGlvbnMBABByZW1vdmVOYW1lc3BhY2VzAQAmKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZzsBAApTb3VyY2VGaWxlAQAiY3JlZGl0U3RhdGVtZW50UmVwb3J0SmF2YUNvZGUuamF2YQwAEgATDAAUABMMAB0AHgEAAAcAOAwAOQA6AQATamF2YS9sYW5nL0V4Y2VwdGlvbgEAG0lucHV0IFhNTCBpcyBudWxsIG9yIGVtcHR5IQwAHQAaDAAiACMBABF4bWxuc1teIl0rIlteIl0rIgwAOwA8AQAOKDwpKFx3KzopKFx3KykBAAM8JDMBAA8oPC8pKFx3KzopKFx3KykBAAQ8LyQzAQBFRnVuY3Rpb24vQVRNL0NhcmQvY3JlZGl0U3RhdGVtZW50UmVwb3J0L2NyZWRpdFN0YXRlbWVudFJlcG9ydEphdmFDb2RlAQAQamF2YS9sYW5nL09iamVjdAEAEGphdmEvbGFuZy9TdHJpbmcBAAdpc0VtcHR5AQADKClaAQAKcmVwbGFjZUFsbAEAOChMamF2YS9sYW5nL1N0cmluZztMamF2YS9sYW5nL1N0cmluZzspTGphdmEvbGFuZy9TdHJpbmc7ACEAEAARAAAAAgAEABIAEwAAAAQAFAATAAAABwABABUAFgABABcAAAAdAAEAAQAAAAUqtAABsAAAAAEAGAAAAAYAAQAAAAkAAQAZABoAAQAXAAAAIgACAAIAAAAGKiu1AAGxAAAAAQAYAAAACgACAAAADAAFAA0AAQAbABYAAQAXAAAAHQABAAEAAAAFKrQAArAAAAABABgAAAAGAAEAAAAPAAEAHAAaAAEAFwAAACIAAgACAAAABiortQACsQAAAAEAGAAAAAoAAgAAABIABQATAAEAHQAeAAEAFwAAADUAAgABAAAAESq3AAMqEgS1AAEqEgS1AAKxAAAAAQAYAAAAEgAEAAAAFQAEAAYACgAHABAAFgABAB8AHgACABcAAABWAAMAAQAAACgqtAABxgANKrQAAbYABZkADbsABlkSB7cACL8qKiq0AAG3AAm1AAKxAAAAAgAYAAAAEgAEAAAAGAARABkAGwAbACcAIQAgAAAABAACEQkAIQAAAAQAAQAGAAIAIgAjAAEAFwAAAC8AAwACAAAAFysSChIEtgALEgwSDbYACxIOEg+2AAuwAAAAAQAYAAAABgABAAAAIwABACQAAAACACU=</byteCode>
+                </class>
+            </byteCode>
+        </config>
+        <pd:inputBindings>
+            <javaCodeActivityInput>
+                <InputXML>
+                    <xsl:value-of select="tib:base64-to-string($_error_send-HTTP-Request/ActivityErrors/ns5:HttpServerException/ns4:httpMessage/binaryContent)"/>
+                </InputXML>
+            </javaCodeActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse JSON">
+        <pd:type>com.tibco.plugin.json.activities.JSONParserActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONParserActivity</pd:resourceType>
+        <pd:x>187</pd:x>
+        <pd:y>221</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <ActivityOutputEditor>
+                <xsd:element name="messageInfo">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="account_number" type="xsd:string"/>
+                            <xsd:element name="invoice_number" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="mode" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="lang" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </ActivityOutputEditor>
+        </config>
+        <pd:inputBindings>
+            <ns1:ActivityInputClass>
+                <jsonString>
+                    <xsl:value-of select="$Start/In/inStr"/>
+                </jsonString>
+            </ns1:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse XML">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>599</pd:x>
+        <pd:y>221</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term ref="pfx6:Envelope"/>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$remove-namespaces/javaCodeActivityOutput/OutputXML"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse-JSON-2">
+        <pd:type>com.tibco.plugin.json.activities.JSONParserActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONParserActivity</pd:resourceType>
+        <pd:x>1306</pd:x>
+        <pd:y>220</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <ActivityOutputEditor ref="pfx9:operations"/>
+        </config>
+        <pd:inputBindings>
+            <ns1:ActivityInputClass>
+                <jsonString>
+                    <xsl:value-of select="$ResReport/root/content"/>
+                </jsonString>
+            </ns1:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse-XML-1">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>590</pd:x>
+        <pd:y>466</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term ref="pfx4:Envelope"/>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$Java-Code/javaCodeActivityOutput/OutputXML"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="remove-namespaces">
+        <pd:type>com.tibco.plugin.java.JavaActivity</pd:type>
+        <pd:resourceType>ae.javapalette.javaActivity</pd:resourceType>
+        <pd:x>459</pd:x>
+        <pd:y>221</pd:y>
+        <config>
+            <fileName>creditStatementReportremovenamespaces</fileName>
+            <packageName>Function.ATM.Card.creditStatementReport</packageName>
+            <fullsource>package Function.ATM.Card.creditStatementReport;
+import java.util.*;
+import java.io.*;
+public class creditStatementReportremovenamespaces{
+/****** START SET/GET METHOD, DO NOT MODIFY *****/
+	protected String InputXML = "";
+	protected String OutputXML = "";
+	public String getInputXML() {
+		return InputXML;
+	}
+	public void setInputXML(String val) {
+		InputXML = val;
+	}
+	public String getOutputXML() {
+		return OutputXML;
+	}
+	public void setOutputXML(String val) {
+		OutputXML = val;
+	}
+/****** END SET/GET METHOD, DO NOT MODIFY *****/
+	public creditStatementReportremovenamespaces() {
+	}
+	public void invoke() throws Exception {
+	 if (InputXML == null || InputXML.isEmpty()) {
+            throw new Exception("Input XML is null or empty!");
+        }
+    OutputXML = removeNamespaces(InputXML);
+/* Available Variables: DO NOT MODIFY
+	In  : String InputXML
+	Out : String OutputXML
+* Available Variables: DO NOT MODIFY *****/
+
+}
+  private String removeNamespaces(String xml) {
+        return xml.replaceAll("xmlns[^\"]+\"[^\"]+\"", "")  // Remove xmlns attributes
+                  .replaceAll("(&lt;)(\\w+:)(\\w+)", "&lt;$3")    // Remove namespace prefixes in opening tags
+                  .replaceAll("(&lt;/)(\\w+:)(\\w+)", "&lt;/$3"); // Remove namespace prefixes in closing tags
+    }
+}
+</fullsource>
+            <inputData>
+                <row>
+                    <fieldName>InputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </inputData>
+            <outputData>
+                <row>
+                    <fieldName>OutputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </outputData>
+            <byteCode>
+                <class>
+                    <name>creditStatementReportremovenamespaces</name>
+                    <byteCode>yv66vgAAADMAPQkAEAAmCQAQACcKABEAKAgAKQoAKgArBwAsCAAtCgAGAC4KABAALwgAMAoAKgAxCAAyCAAzCAA0CAA1BwA2BwA3AQAISW5wdXRYTUwBABJMamF2YS9sYW5nL1N0cmluZzsBAAlPdXRwdXRYTUwBAAtnZXRJbnB1dFhNTAEAFCgpTGphdmEvbGFuZy9TdHJpbmc7AQAEQ29kZQEAD0xpbmVOdW1iZXJUYWJsZQEAC3NldElucHV0WE1MAQAVKExqYXZhL2xhbmcvU3RyaW5nOylWAQAMZ2V0T3V0cHV0WE1MAQAMc2V0T3V0cHV0WE1MAQAGPGluaXQ+AQADKClWAQAGaW52b2tlAQANU3RhY2tNYXBUYWJsZQEACkV4Y2VwdGlvbnMBABByZW1vdmVOYW1lc3BhY2VzAQAmKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZzsBAApTb3VyY2VGaWxlAQAqY3JlZGl0U3RhdGVtZW50UmVwb3J0cmVtb3ZlbmFtZXNwYWNlcy5qYXZhDAASABMMABQAEwwAHQAeAQAABwA4DAA5ADoBABNqYXZhL2xhbmcvRXhjZXB0aW9uAQAbSW5wdXQgWE1MIGlzIG51bGwgb3IgZW1wdHkhDAAdABoMACIAIwEAEXhtbG5zW14iXSsiW14iXSsiDAA7ADwBAA4oPCkoXHcrOikoXHcrKQEAAzwkMwEADyg8LykoXHcrOikoXHcrKQEABDwvJDMBAE1GdW5jdGlvbi9BVE0vQ2FyZC9jcmVkaXRTdGF0ZW1lbnRSZXBvcnQvY3JlZGl0U3RhdGVtZW50UmVwb3J0cmVtb3ZlbmFtZXNwYWNlcwEAEGphdmEvbGFuZy9PYmplY3QBABBqYXZhL2xhbmcvU3RyaW5nAQAHaXNFbXB0eQEAAygpWgEACnJlcGxhY2VBbGwBADgoTGphdmEvbGFuZy9TdHJpbmc7TGphdmEvbGFuZy9TdHJpbmc7KUxqYXZhL2xhbmcvU3RyaW5nOwAhABAAEQAAAAIABAASABMAAAAEABQAEwAAAAcAAQAVABYAAQAXAAAAHQABAAEAAAAFKrQAAbAAAAABABgAAAAGAAEAAAAJAAEAGQAaAAEAFwAAACIAAgACAAAABiortQABsQAAAAEAGAAAAAoAAgAAAAwABQANAAEAGwAWAAEAFwAAAB0AAQABAAAABSq0AAKwAAAAAQAYAAAABgABAAAADwABABwAGgABABcAAAAiAAIAAgAAAAYqK7UAArEAAAABABgAAAAKAAIAAAASAAUAEwABAB0AHgABABcAAAA1AAIAAQAAABEqtwADKhIEtQABKhIEtQACsQAAAAEAGAAAABIABAAAABUABAAGAAoABwAQABYAAQAfAB4AAgAXAAAAVgADAAEAAAAoKrQAAcYADSq0AAG2AAWZAA27AAZZEge3AAi/KioqtAABtwAJtQACsQAAAAIAGAAAABIABAAAABgAEQAZABsAGwAnACEAIAAAAAQAAhEJACEAAAAEAAEABgACACIAIwABABcAAAAvAAMAAgAAABcrEgoSBLYACxIMEg22AAsSDhIPtgALsAAAAAEAGAAAAAYAAQAAACMAAQAkAAAAAgAl</byteCode>
+                </class>
+            </byteCode>
+        </config>
+        <pd:inputBindings>
+            <javaCodeActivityInput>
+                <xsl:if test="$send-HTTP-Request/RequestActivityOutput/asciiContent">
+                    <InputXML>
+                        <xsl:value-of select="$send-HTTP-Request/RequestActivityOutput/asciiContent"/>
+                    </InputXML>
+                </xsl:if>
+            </javaCodeActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render JSON">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>760</pd:x>
+        <pd:y>221</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>false</removeRootElementForInput>
+            <ActivityInputEditor ref="pfx3:data"/>
+        </config>
+        <pd:inputBindings>
+            <ns1:ActivityInputClass>
+                <xsl:for-each select="$Parse-XML/Envelope/Body/getCreditStatementReportResponse/report">
+                    <data>
+                        <customer_number>
+                            <xsl:value-of select="customer_number"/>
+                        </customer_number>
+                        <account_number>
+                            <xsl:value-of select="account_number"/>
+                        </account_number>
+                        <account_currency>
+                            <xsl:value-of select="account_currency"/>
+                        </account_currency>
+                        <account_status>
+                            <xsl:value-of select="account_status"/>
+                        </account_status>
+                        <xsl:for-each select="customer_name">
+                            <customer_name>
+                                <surname>
+                                    <xsl:value-of select="surname"/>
+                                </surname>
+                                <first_name>
+                                    <xsl:value-of select="first_name"/>
+                                </first_name>
+                                <person_title>
+                                    <xsl:value-of select="person_title"/>
+                                </person_title>
+                            </customer_name>
+                        </xsl:for-each>
+                        <card_number>
+                            <xsl:value-of select="card_number"/>
+                        </card_number>
+                        <network_id>
+                            <xsl:value-of select="network_id"/>
+                        </network_id>
+                        <xsl:for-each select="delivery_address">
+                            <delivery_address>
+                                <country>
+                                    <xsl:value-of select="country"/>
+                                </country>
+                                <city>
+                                    <xsl:value-of select="city"/>
+                                </city>
+                                <street>
+                                    <xsl:value-of select="street"/>
+                                </street>
+                                <postal_code>
+                                    <xsl:value-of select="postal_code"/>
+                                </postal_code>
+                            </delivery_address>
+                        </xsl:for-each>
+                        <credit_limit>
+                            <xsl:value-of select="credit_limit"/>
+                        </credit_limit>
+                        <incoming_balance>
+                            <xsl:value-of select="incoming_balance"/>
+                        </incoming_balance>
+                        <payment_amount>
+                            <xsl:value-of select="payment_amount"/>
+                        </payment_amount>
+                        <expense_amount>
+                            <xsl:value-of select="expense_amount"/>
+                        </expense_amount>
+                        <interest_amount>
+                            <xsl:value-of select="interest_amount"/>
+                        </interest_amount>
+                        <fee_amount>
+                            <xsl:value-of select="fee_amount"/>
+                        </fee_amount>
+                        <own_funds>
+                            <xsl:value-of select="own_funds"/>
+                        </own_funds>
+                        <hold_balance>
+                            <xsl:value-of select="hold_balance"/>
+                        </hold_balance>
+                        <deposit_balance>
+                            <xsl:value-of select="deposit_balance"/>
+                        </deposit_balance>
+                        <outgoing_balance>
+                            <xsl:value-of select="outgoing_balance"/>
+                        </outgoing_balance>
+                        <loyalty_incoming>
+                            <xsl:value-of select="loyalty_incoming"/>
+                        </loyalty_incoming>
+                        <loyalty_earned>
+                            <xsl:value-of select="loyalty_earned"/>
+                        </loyalty_earned>
+                        <loyalty_spent>
+                            <xsl:value-of select="loyalty_spent"/>
+                        </loyalty_spent>
+                        <loyalty_expired>
+                            <xsl:value-of select="loyalty_expired"/>
+                        </loyalty_expired>
+                        <loyalty_outgoing>
+                            <xsl:value-of select="loyalty_outgoing"/>
+                        </loyalty_outgoing>
+                        <total_dpp_amount>
+                            <xsl:value-of select="total_dpp_amount"/>
+                        </total_dpp_amount>
+                        <dpp_incoming_balance>
+                            <xsl:value-of select="dpp_incoming_balance"/>
+                        </dpp_incoming_balance>
+                        <dpp_outgoing_balance>
+                            <xsl:value-of select="dpp_outgoing_balance"/>
+                        </dpp_outgoing_balance>
+                        <total_instalment_amount>
+                            <xsl:value-of select="total_instalment_amount"/>
+                        </total_instalment_amount>
+                        <delivery_method>
+                            <xsl:value-of select="delivery_method"/>
+                        </delivery_method>
+                        <xsl:for-each select="operations">
+                            <operations>
+                                <xsl:for-each select="operation">
+                                    <operation>
+                                        <oper_id>
+                                            <xsl:value-of select="oper_id"/>
+                                        </oper_id>
+                                        <oper_type>
+                                            <xsl:value-of select="oper_type"/>
+                                        </oper_type>
+                                        <posting_date>
+                                            <xsl:value-of select="posting_date"/>
+                                        </posting_date>
+                                        <posting_currency>
+                                            <xsl:value-of select="posting_currency"/>
+                                        </posting_currency>
+                                        <posting_amount>
+                                            <xsl:value-of select="posting_amount"/>
+                                        </posting_amount>
+                                        <oper_date>
+                                            <xsl:value-of select="oper_date"/>
+                                        </oper_date>
+                                        <oper_currency>
+                                            <xsl:value-of select="oper_currency"/>
+                                        </oper_currency>
+                                        <oper_amount>
+                                            <xsl:value-of select="oper_amount"/>
+                                        </oper_amount>
+                                    </operation>
+                                </xsl:for-each>
+                            </operations>
+                        </xsl:for-each>
+                        <start_date>
+                            <xsl:value-of select="start_date"/>
+                        </start_date>
+                        <invoice_date>
+                            <xsl:value-of select="invoice_date"/>
+                        </invoice_date>
+                        <due_date>
+                            <xsl:value-of select="due_date"/>
+                        </due_date>
+                        <grace_date>
+                            <xsl:value-of select="grace_date"/>
+                        </grace_date>
+                        <penalty_date>
+                            <xsl:value-of select="penalty_date"/>
+                        </penalty_date>
+                        <available_balance>
+                            <xsl:value-of select="available_balance"/>
+                        </available_balance>
+                        <serial_number>
+                            <xsl:value-of select="serial_number"/>
+                        </serial_number>
+                        <invoice_type>
+                            <xsl:value-of select="invoice_type"/>
+                        </invoice_type>
+                        <total_amount_due>
+                            <xsl:value-of select="total_amount_due"/>
+                        </total_amount_due>
+                        <min_amount_due>
+                            <xsl:value-of select="min_amount_due"/>
+                        </min_amount_due>
+                        <aging_period>
+                            <xsl:value-of select="aging_period"/>
+                        </aging_period>
+                        <day_past_due>
+                            <xsl:value-of select="day_past_due"/>
+                        </day_past_due>
+                    </data>
+                </xsl:for-each>
+            </ns1:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render-JSON-1">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>761</pd:x>
+        <pd:y>466</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <ActivityInputEditor ref="pfx4:Envelope"/>
+        </config>
+        <pd:inputBindings>
+            <ns1:ActivityInputClass>
+                <xsl:for-each select="$Parse-XML-1/Envelope">
+                    <Envelope>
+                        <xsl:for-each select="Body">
+                            <Body>
+                                <xsl:for-each select="Fault">
+                                    <Fault>
+                                        <faultcode>
+                                            <xsl:value-of select="faultcode"/>
+                                        </faultcode>
+                                        <faultstring>
+                                            <xsl:value-of select="faultstring"/>
+                                        </faultstring>
+                                        <xsl:for-each select="detail">
+                                            <detail>
+                                                <xsl:for-each select="serviceLevelFault">
+                                                    <serviceLevelFault>
+                                                        <errorCode>
+                                                            <xsl:value-of select="errorCode"/>
+                                                        </errorCode>
+                                                        <errorDesc>
+                                                            <xsl:value-of select="errorDesc"/>
+                                                        </errorDesc>
+                                                    </serviceLevelFault>
+                                                </xsl:for-each>
+                                            </detail>
+                                        </xsl:for-each>
+                                    </Fault>
+                                </xsl:for-each>
+                            </Body>
+                        </xsl:for-each>
+                    </Envelope>
+                </xsl:for-each>
+            </ns1:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render-JSON-3">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>1444</pd:x>
+        <pd:y>222</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>true</removeRootElementForInput>
+            <ActivityInputEditor>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="errorCode" type="xsd:string"/>
+                            <xsd:element name="errorDesc" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="content" minOccurs="0">
+                                <xsd:complexType>
+                                    <xsd:sequence>
+                                        <xsd:element name="customer_number" type="xsd:string"/>
+                                        <xsd:element name="account_number" type="xsd:string"/>
+                                        <xsd:element name="account_currency" type="xsd:string"/>
+                                        <xsd:element name="account_status" type="xsd:string"/>
+                                        <xsd:element name="customer_name">
+                                            <xsd:complexType>
+                                                <xsd:sequence>
+                                                    <xsd:element name="surname" type="xsd:string"/>
+                                                    <xsd:element name="first_name" type="xsd:string"/>
+                                                    <xsd:element name="person_title" type="xsd:string"/>
+                                                </xsd:sequence>
+                                            </xsd:complexType>
+                                        </xsd:element>
+                                        <xsd:element name="card_number" type="xsd:string"/>
+                                        <xsd:element name="network_id" type="xsd:string"/>
+                                        <xsd:element name="delivery_address">
+                                            <xsd:complexType>
+                                                <xsd:sequence>
+                                                    <xsd:element name="country" type="xsd:string"/>
+                                                    <xsd:element name="city" type="xsd:string"/>
+                                                    <xsd:element name="street" type="xsd:string"/>
+                                                    <xsd:element name="postal_code" type="xsd:string"/>
+                                                </xsd:sequence>
+                                            </xsd:complexType>
+                                        </xsd:element>
+                                        <xsd:element name="credit_limit" type="xsd:string"/>
+                                        <xsd:element name="incoming_balance" type="xsd:string"/>
+                                        <xsd:element name="payment_amount" type="xsd:string"/>
+                                        <xsd:element name="expense_amount" type="xsd:string"/>
+                                        <xsd:element name="interest_amount" type="xsd:string"/>
+                                        <xsd:element name="fee_amount" type="xsd:string"/>
+                                        <xsd:element name="own_funds" type="xsd:string"/>
+                                        <xsd:element name="hold_balance" type="xsd:string"/>
+                                        <xsd:element name="deposit_balance" type="xsd:string"/>
+                                        <xsd:element name="outgoing_balance" type="xsd:string"/>
+                                        <xsd:element name="loyalty_incoming" type="xsd:string"/>
+                                        <xsd:element name="loyalty_earned" type="xsd:string"/>
+                                        <xsd:element name="loyalty_spent" type="xsd:string"/>
+                                        <xsd:element name="loyalty_expired" type="xsd:string"/>
+                                        <xsd:element name="loyalty_outgoing" type="xsd:string"/>
+                                        <xsd:element name="total_dpp_amount" type="xsd:string"/>
+                                        <xsd:element name="dpp_incoming_balance" type="xsd:string"/>
+                                        <xsd:element name="dpp_outgoing_balance" type="xsd:string"/>
+                                        <xsd:element name="total_instalment_amount" type="xsd:string"/>
+                                        <xsd:element name="delivery_method" type="xsd:string"/>
+                                        <xsd:element ref="pfx9:operations" minOccurs="0"/>
+                                        <xsd:element name="start_date" type="xsd:string"/>
+                                        <xsd:element name="invoice_date" type="xsd:string"/>
+                                        <xsd:element name="due_date" type="xsd:string"/>
+                                        <xsd:element name="grace_date" type="xsd:string"/>
+                                        <xsd:element name="penalty_date" type="xsd:string"/>
+                                        <xsd:element name="available_balance" type="xsd:string"/>
+                                        <xsd:element name="serial_number" type="xsd:string"/>
+                                        <xsd:element name="invoice_type" type="xsd:string"/>
+                                        <xsd:element name="total_amount_due" type="xsd:string"/>
+                                        <xsd:element name="min_amount_due" type="xsd:string"/>
+                                        <xsd:element name="aging_period" type="xsd:string"/>
+                                        <xsd:element name="day_past_due" type="xsd:string"/>
+                                    </xsd:sequence>
+                                </xsd:complexType>
+                            </xsd:element>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </ActivityInputEditor>
+        </config>
+        <pd:inputBindings>
+            <ns1:ActivityInputClass>
+                <root>
+                    <errorCode>
+                        <xsl:value-of select="$ResReport/root/errorCode"/>
+                    </errorCode>
+                    <errorDesc>
+                        <xsl:value-of select="$ResReport/root/errorDesc"/>
+                    </errorDesc>
+                    <xsl:for-each select="$Parse-XML/Envelope/Body/getCreditStatementReportResponse/report">
+                        <content>
+                            <customer_number>
+                                <xsl:value-of select="customer_number"/>
+                            </customer_number>
+                            <account_number>
+                                <xsl:value-of select="account_number"/>
+                            </account_number>
+                            <account_currency>
+                                <xsl:value-of select="account_currency"/>
+                            </account_currency>
+                            <account_status>
+                                <xsl:value-of select="account_status"/>
+                            </account_status>
+                            <xsl:for-each select="customer_name">
+                                <customer_name>
+                                    <surname>
+                                        <xsl:value-of select="surname"/>
+                                    </surname>
+                                    <first_name>
+                                        <xsl:value-of select="first_name"/>
+                                    </first_name>
+                                    <person_title>
+                                        <xsl:value-of select="person_title"/>
+                                    </person_title>
+                                </customer_name>
+                            </xsl:for-each>
+                            <card_number>
+                                <xsl:value-of select="card_number"/>
+                            </card_number>
+                            <network_id>
+                                <xsl:value-of select="network_id"/>
+                            </network_id>
+                            <xsl:for-each select="delivery_address">
+                                <delivery_address>
+                                    <country>
+                                        <xsl:value-of select="country"/>
+                                    </country>
+                                    <city>
+                                        <xsl:value-of select="city"/>
+                                    </city>
+                                    <street>
+                                        <xsl:value-of select="street"/>
+                                    </street>
+                                    <postal_code>
+                                        <xsl:value-of select="postal_code"/>
+                                    </postal_code>
+                                </delivery_address>
+                            </xsl:for-each>
+                            <credit_limit>
+                                <xsl:value-of select="credit_limit"/>
+                            </credit_limit>
+                            <incoming_balance>
+                                <xsl:value-of select="incoming_balance"/>
+                            </incoming_balance>
+                            <payment_amount>
+                                <xsl:value-of select="payment_amount"/>
+                            </payment_amount>
+                            <expense_amount>
+                                <xsl:value-of select="expense_amount"/>
+                            </expense_amount>
+                            <interest_amount>
+                                <xsl:value-of select="interest_amount"/>
+                            </interest_amount>
+                            <fee_amount>
+                                <xsl:value-of select="fee_amount"/>
+                            </fee_amount>
+                            <own_funds>
+                                <xsl:value-of select="own_funds"/>
+                            </own_funds>
+                            <hold_balance>
+                                <xsl:value-of select="hold_balance"/>
+                            </hold_balance>
+                            <deposit_balance>
+                                <xsl:value-of select="deposit_balance"/>
+                            </deposit_balance>
+                            <outgoing_balance>
+                                <xsl:value-of select="outgoing_balance"/>
+                            </outgoing_balance>
+                            <loyalty_incoming>
+                                <xsl:value-of select="loyalty_incoming"/>
+                            </loyalty_incoming>
+                            <loyalty_earned>
+                                <xsl:value-of select="loyalty_earned"/>
+                            </loyalty_earned>
+                            <loyalty_spent>
+                                <xsl:value-of select="loyalty_spent"/>
+                            </loyalty_spent>
+                            <loyalty_expired>
+                                <xsl:value-of select="loyalty_expired"/>
+                            </loyalty_expired>
+                            <loyalty_outgoing>
+                                <xsl:value-of select="loyalty_outgoing"/>
+                            </loyalty_outgoing>
+                            <total_dpp_amount>
+                                <xsl:value-of select="total_dpp_amount"/>
+                            </total_dpp_amount>
+                            <dpp_incoming_balance>
+                                <xsl:value-of select="dpp_incoming_balance"/>
+                            </dpp_incoming_balance>
+                            <dpp_outgoing_balance>
+                                <xsl:value-of select="dpp_outgoing_balance"/>
+                            </dpp_outgoing_balance>
+                            <total_instalment_amount>
+                                <xsl:value-of select="total_instalment_amount"/>
+                            </total_instalment_amount>
+                            <delivery_method>
+                                <xsl:value-of select="delivery_method"/>
+                            </delivery_method>
+                            <xsl:for-each select="$Parse-JSON-2/ns1:ActivityOutputClass/operations">
+                                <operations>
+                                    <xsl:for-each select="operation">
+                                        <operation>
+                                            <oper_id>
+                                                <xsl:value-of select="oper_id"/>
+                                            </oper_id>
+                                            <oper_type>
+                                                <xsl:value-of select="oper_type"/>
+                                            </oper_type>
+                                            <msg_type>
+                                                <xsl:value-of select="msg_type"/>
+                                            </msg_type>
+                                            <sttl_type>
+                                                <xsl:value-of select="sttl_type"/>
+                                            </sttl_type>
+                                            <oper_date>
+                                                <xsl:value-of select="oper_date"/>
+                                            </oper_date>
+                                            <posting_date>
+                                                <xsl:value-of select="posting_date"/>
+                                            </posting_date>
+                                            <host_date>
+                                                <xsl:value-of select="host_date"/>
+                                            </host_date>
+                                            <oper_count>
+                                                <xsl:value-of select="oper_count"/>
+                                            </oper_count>
+                                            <xsl:for-each select="oper_amount">
+                                                <oper_amount>
+                                                    <amount_value>
+                                                        <xsl:value-of select="number(amount_value) div 100"/>
+                                                    </amount_value>
+                                                    <currency>
+                                                        <xsl:value-of select="currency"/>
+                                                    </currency>
+                                                </oper_amount>
+                                            </xsl:for-each>
+                                            <xsl:for-each select="oper_request_amount">
+                                                <oper_request_amount>
+                                                    <amount_value>
+                                                        <xsl:value-of select="number(amount_value) div 100"/>
+                                                    </amount_value>
+                                                    <currency>
+                                                        <xsl:value-of select="currency"/>
+                                                    </currency>
+                                                </oper_request_amount>
+                                            </xsl:for-each>
+                                            <xsl:for-each select="oper_surcharge_amount">
+                                                <oper_surcharge_amount>
+                                                    <amount_value>
+                                                        <xsl:value-of select="number(amount_value) div 100"/>
+                                                    </amount_value>
+                                                    <currency>
+                                                        <xsl:value-of select="currency"/>
+                                                    </currency>
+                                                </oper_surcharge_amount>
+                                            </xsl:for-each>
+                                            <originator_refnum>
+                                                <xsl:value-of select="originator_refnum"/>
+                                            </originator_refnum>
+                                            <xsl:if test="acq_inst_bin">
+                                                <acq_inst_bin>
+                                                    <xsl:value-of select="acq_inst_bin"/>
+                                                </acq_inst_bin>
+                                            </xsl:if>
+                                            <status>
+                                                <xsl:value-of select="status"/>
+                                            </status>
+                                            <is_reversal>
+                                                <xsl:value-of select="is_reversal"/>
+                                            </is_reversal>
+                                            <merchant_number>
+                                                <xsl:value-of select="merchant_number"/>
+                                            </merchant_number>
+                                            <mcc>
+                                                <xsl:value-of select="mcc"/>
+                                            </mcc>
+                                            <xsl:if test="merchant_name">
+                                                <merchant_name>
+                                                    <xsl:value-of select="merchant_name"/>
+                                                </merchant_name>
+                                            </xsl:if>
+                                            <xsl:if test="merchant_street">
+                                                <merchant_street>
+                                                    <xsl:value-of select="merchant_street"/>
+                                                </merchant_street>
+                                            </xsl:if>
+                                            <xsl:if test="merchant_city">
+                                                <merchant_city>
+                                                    <xsl:value-of select="merchant_city"/>
+                                                </merchant_city>
+                                            </xsl:if>
+                                            <xsl:if test="merchant_country">
+                                                <merchant_country>
+                                                    <xsl:value-of select="merchant_country"/>
+                                                </merchant_country>
+                                            </xsl:if>
+                                            <terminal_type>
+                                                <xsl:value-of select="terminal_type"/>
+                                            </terminal_type>
+                                            <terminal_number>
+                                                <xsl:value-of select="terminal_number"/>
+                                            </terminal_number>
+                                            <sttl_date>
+                                                <xsl:value-of select="sttl_date"/>
+                                            </sttl_date>
+                                            <xsl:if test="acq_sttl_date">
+                                                <acq_sttl_date>
+                                                    <xsl:value-of select="acq_sttl_date"/>
+                                                </acq_sttl_date>
+                                            </xsl:if>
+                                            <xsl:if test="match_status">
+                                                <match_status>
+                                                    <xsl:value-of select="match_status"/>
+                                                </match_status>
+                                            </xsl:if>
+                                            <xsl:for-each select="issuer">
+                                                <issuer>
+                                                    <client_id_type>
+                                                        <xsl:value-of select="client_id_type"/>
+                                                    </client_id_type>
+                                                    <card_number>
+                                                        <xsl:value-of select="card_number"/>
+                                                    </card_number>
+                                                    <card_id>
+                                                        <xsl:value-of select="card_id"/>
+                                                    </card_id>
+                                                    <card_instance_id>
+                                                        <xsl:value-of select="card_instance_id"/>
+                                                    </card_instance_id>
+                                                    <card_seq_number>
+                                                        <xsl:value-of select="card_seq_number"/>
+                                                    </card_seq_number>
+                                                    <card_expir_date>
+                                                        <xsl:value-of select="card_expir_date"/>
+                                                    </card_expir_date>
+                                                    <card_country>
+                                                        <xsl:value-of select="card_country"/>
+                                                    </card_country>
+                                                    <inst_id>
+                                                        <xsl:value-of select="inst_id"/>
+                                                    </inst_id>
+                                                    <network_id>
+                                                        <xsl:value-of select="network_id"/>
+                                                    </network_id>
+                                                    <xsl:if test="auth_code">
+                                                        <auth_code>
+                                                            <xsl:value-of select="auth_code"/>
+                                                        </auth_code>
+                                                    </xsl:if>
+                                                    <account_number>
+                                                        <xsl:value-of select="account_number"/>
+                                                    </account_number>
+                                                    <xsl:for-each select="account_amount">
+                                                        <account_amount>
+                                                            <amount_value>
+                                                                <xsl:value-of select="number(amount_value) div 100"/>
+                                                            </amount_value>
+                                                            <currency>
+                                                                <xsl:value-of select="currency"/>
+                                                            </currency>
+                                                        </account_amount>
+                                                    </xsl:for-each>
+                                                </issuer>
+                                            </xsl:for-each>
+                                            <xsl:for-each select="acquirer">
+                                                <acquirer>
+                                                    <xsl:if test="client_id_type">
+                                                        <client_id_type>
+                                                            <xsl:value-of select="client_id_type"/>
+                                                        </client_id_type>
+                                                    </xsl:if>
+                                                    <xsl:if test="client_id_value">
+                                                        <client_id_value>
+                                                            <xsl:value-of select="client_id_value"/>
+                                                        </client_id_value>
+                                                    </xsl:if>
+                                                    <inst_id>
+                                                        <xsl:value-of select="inst_id"/>
+                                                    </inst_id>
+                                                    <network_id>
+                                                        <xsl:value-of select="network_id"/>
+                                                    </network_id>
+                                                </acquirer>
+                                            </xsl:for-each>
+                                            <xsl:for-each select="auth_data">
+                                                <auth_data>
+                                                    <resp_code>
+                                                        <xsl:value-of select="resp_code"/>
+                                                    </resp_code>
+                                                    <is_advice>
+                                                        <xsl:value-of select="is_advice"/>
+                                                    </is_advice>
+                                                    <bin_cnvt_rate>
+                                                        <xsl:value-of select="bin_cnvt_rate"/>
+                                                    </bin_cnvt_rate>
+                                                    <card_data_input_cap>
+                                                        <xsl:value-of select="card_data_input_cap"/>
+                                                    </card_data_input_cap>
+                                                    <crdh_auth_cap>
+                                                        <xsl:value-of select="crdh_auth_cap"/>
+                                                    </crdh_auth_cap>
+                                                    <card_capture_cap>
+                                                        <xsl:value-of select="card_capture_cap"/>
+                                                    </card_capture_cap>
+                                                    <terminal_operating_env>
+                                                        <xsl:value-of select="terminal_operating_env"/>
+                                                    </terminal_operating_env>
+                                                    <crdh_presence>
+                                                        <xsl:value-of select="crdh_presence"/>
+                                                    </crdh_presence>
+                                                    <card_presence>
+                                                        <xsl:value-of select="card_presence"/>
+                                                    </card_presence>
+                                                    <card_data_input_mode>
+                                                        <xsl:value-of select="card_data_input_mode"/>
+                                                    </card_data_input_mode>
+                                                    <crdh_auth_method>
+                                                        <xsl:value-of select="crdh_auth_method"/>
+                                                    </crdh_auth_method>
+                                                    <crdh_auth_entity>
+                                                        <xsl:value-of select="crdh_auth_entity"/>
+                                                    </crdh_auth_entity>
+                                                    <card_data_output_cap>
+                                                        <xsl:value-of select="card_data_output_cap"/>
+                                                    </card_data_output_cap>
+                                                    <terminal_output_cap>
+                                                        <xsl:value-of select="terminal_output_cap"/>
+                                                    </terminal_output_cap>
+                                                    <pin_capture_cap>
+                                                        <xsl:value-of select="pin_capture_cap"/>
+                                                    </pin_capture_cap>
+                                                    <pos_entry_mode>
+                                                        <xsl:value-of select="pos_entry_mode"/>
+                                                    </pos_entry_mode>
+                                                    <pos_cond_code>
+                                                        <xsl:value-of select="pos_cond_code"/>
+                                                    </pos_cond_code>
+                                                    <is_completed>
+                                                        <xsl:value-of select="is_completed"/>
+                                                    </is_completed>
+                                                    <system_trace_audit_number>
+                                                        <xsl:value-of select="system_trace_audit_number"/>
+                                                    </system_trace_audit_number>
+                                                    <external_auth_id>
+                                                        <xsl:value-of select="external_auth_id"/>
+                                                    </external_auth_id>
+                                                    <external_orig_id>
+                                                        <xsl:value-of select="external_orig_id"/>
+                                                    </external_orig_id>
+                                                    <trace_number>
+                                                        <xsl:value-of select="trace_number"/>
+                                                    </trace_number>
+                                                    <xsl:for-each select="auth_tag_data">
+                                                        <auth_tag_data>
+                                                            <xsl:for-each select="auth_tag">
+                                                                <auth_tag>
+                                                                    <tag_name>
+                                                                        <xsl:value-of select="tag_name"/>
+                                                                    </tag_name>
+                                                                    <tag_value>
+                                                                        <xsl:value-of select="tag_value"/>
+                                                                    </tag_value>
+                                                                </auth_tag>
+                                                            </xsl:for-each>
+                                                        </auth_tag_data>
+                                                    </xsl:for-each>
+                                                </auth_data>
+                                            </xsl:for-each>
+                                            <xsl:for-each select="additional_amount">
+                                                <additional_amount>
+                                                    <amount_value>
+                                                        <xsl:value-of select="number(amount_value) div 100"/>
+                                                    </amount_value>
+                                                    <currency>
+                                                        <xsl:value-of select="currency"/>
+                                                    </currency>
+                                                    <amount_type>
+                                                        <xsl:value-of select="amount_type"/>
+                                                    </amount_type>
+                                                </additional_amount>
+                                            </xsl:for-each>
+                                        </operation>
+                                    </xsl:for-each>
+                                </operations>
+                            </xsl:for-each>
+                            <start_date>
+                                <xsl:value-of select="start_date"/>
+                            </start_date>
+                            <invoice_date>
+                                <xsl:value-of select="invoice_date"/>
+                            </invoice_date>
+                            <due_date>
+                                <xsl:value-of select="due_date"/>
+                            </due_date>
+                            <grace_date>
+                                <xsl:value-of select="grace_date"/>
+                            </grace_date>
+                            <penalty_date>
+                                <xsl:value-of select="penalty_date"/>
+                            </penalty_date>
+                            <available_balance>
+                                <xsl:value-of select="available_balance"/>
+                            </available_balance>
+                            <serial_number>
+                                <xsl:value-of select="serial_number"/>
+                            </serial_number>
+                            <invoice_type>
+                                <xsl:value-of select="invoice_type"/>
+                            </invoice_type>
+                            <total_amount_due>
+                                <xsl:value-of select="total_amount_due"/>
+                            </total_amount_due>
+                            <min_amount_due>
+                                <xsl:value-of select="min_amount_due"/>
+                            </min_amount_due>
+                            <aging_period>
+                                <xsl:value-of select="aging_period"/>
+                            </aging_period>
+                            <day_past_due>
+                                <xsl:value-of select="day_past_due"/>
+                            </day_past_due>
+                        </content>
+                    </xsl:for-each>
+                </root>
+            </ns1:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="res_error http">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1727</pd:x>
+        <pd:y>457</pd:y>
+        <config>
+            <variableName>ResReport</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorDesc>
+                    <xsl:value-of select="concat($Parse-XML-1/Envelope/Body/Fault/faultcode,':', $Parse-XML-1/Envelope/Body/Fault/faultstring)"/>
+                </errorDesc>
+                <errorCode>
+                    <xsl:value-of select="'01'"/>
+                </errorCode>
+                <content>
+                    <xsl:value-of select="concat($Parse-XML-1/Envelope/Body/Fault/detail/serviceLevelFault/errorCode, ':',$Parse-XML-1/Envelope/Body/Fault/detail/serviceLevelFault/errorDesc)"/>
+                </content>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="res_no_oper">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>761</pd:x>
+        <pd:y>383</pd:y>
+        <config>
+            <variableName>ResReport</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorDesc>
+                    <xsl:value-of select="'00'"/>
+                </errorDesc>
+                <errorCode>
+                    <xsl:value-of select="'success'"/>
+                </errorCode>
+                <content>
+                    <xsl:value-of select="$Render-JSON/ns1:ActivityOutputClass/jsonString"/>
+                </content>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="send HTTP Request">
+        <pd:type>com.tibco.plugin.http.client.HttpRequestActivity</pd:type>
+        <pd:resourceType>httppalette.httpRequest</pd:resourceType>
+        <pd:x>316</pd:x>
+        <pd:y>221</pd:y>
+        <config>
+            <inputOutputVersion>5.3.0</inputOutputVersion>
+            <newMimeSupport>true</newMimeSupport>
+            <authScheme>NONE</authScheme>
+            <InputHeaders>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Accept" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Accept-Charset" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Accept-Encoding" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Type" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Cookie" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Pragma" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </InputHeaders>
+            <OutputHeaders>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Allow" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Type" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Length" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Encoding" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Date" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Location" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Set-Cookie" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Pragma" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </OutputHeaders>
+        </config>
+        <pd:inputBindings>
+            <RequestActivityInput>
+                <Host>
+                    <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/LandTax/HTTP/ATM/host"/>
+                </Host>
+                <Port>
+                    <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/LandTax/HTTP/ATM/port"/>
+                </Port>
+                <Method>
+                    <xsl:value-of select="'POST'"/>
+                </Method>
+                <RequestURI>
+                    <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/LandTax/HTTP/ATM/URL"/>
+                </RequestURI>
+                <PostData>
+                    <xsl:value-of select="concat(&#xA;  '&lt;soapenv:Envelope xmlns:soapenv=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; ',&#xA;                     'xmlns:get=&quot;http://www.bpc.ru/apigate/command/getCreditStatementReport/&quot; ',&#xA;                     'xmlns:cred=&quot;http://bpc.ru/sv/creditWS/&quot;>',&#xA;    '&lt;soapenv:Header/>',&#xA;    '&lt;soapenv:Body>',&#xA;      '&lt;get:getCreditStatementReportRequest>',&#xA;         '&lt;cred:inst_id>','1001', '&lt;/cred:inst_id>',&#xA;         '&lt;cred:account_number>', $Parse-JSON/ns1:ActivityOutputClass/messageInfo/account_number, '&lt;/cred:account_number>',&#xA; if (string($Parse-JSON/ns1:ActivityOutputClass/messageInfo/invoice_number) !='') then&#xA;           concat('&lt;cred:invoice_number>', $Parse-JSON/ns1:ActivityOutputClass/messageInfo/invoice_number, '&lt;/cred:invoice_number>')&#xA;         else&#xA;           '',&#xA; if (string($Parse-JSON/ns1:ActivityOutputClass/messageInfo/mode) !='') then&#xA;           concat('&lt;cred:mode>', $Parse-JSON/ns1:ActivityOutputClass/messageInfo/mode, '&lt;/cred:mode>')&#xA;         else&#xA;           '',&#xA; if (string($Parse-JSON/ns1:ActivityOutputClass/messageInfo/lang) !='') then&#xA;           concat('&lt;cred:lang>', $Parse-JSON/ns1:ActivityOutputClass/messageInfo/lang, '&lt;/cred:lang>')&#xA;         else&#xA;           '',&#xA;      '&lt;/get:getCreditStatementReportRequest>',&#xA;    '&lt;/soapenv:Body>',&#xA;  '&lt;/soapenv:Envelope>'&#xA;)"/>
+                </PostData>
+                <Timeout>
+                    <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/SERVICE/Timeout/InquiryHTTP"/>
+                </Timeout>
+            </RequestActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>1899</pd:x>
+        <pd:y>221</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Assign-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1805</pd:x>
+        <pd:y>220</pd:y>
+        <config>
+            <variableName>ResReport</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorDesc>
+                    <xsl:value-of select="'error catch'"/>
+                </errorDesc>
+                <errorCode>
+                    <xsl:value-of select="'02'"/>
+                </errorCode>
+                <content>
+                    <xsl:value-of select="$Catch/exceptiondata/*"/>
+                </content>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-2">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1311</pd:x>
+        <pd:y>327</pd:y>
+        <config>
+            <variableName>ResReport</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorDesc>
+                    <xsl:value-of select="'response not match with schema'"/>
+                </errorDesc>
+                <errorCode>
+                    <xsl:value-of select="'02'"/>
+                </errorCode>
+                <xsl:if test="$ResReport/root/content">
+                    <content>
+                        <xsl:value-of select="$ResReport/root/content"/>
+                    </content>
+                </xsl:if>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Parse JSON</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse JSON</pd:from>
+        <pd:to>send HTTP Request</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>send HTTP Request</pd:from>
+        <pd:to>remove-namespaces</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>remove-namespaces</pd:from>
+        <pd:to>Parse XML</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>Render JSON</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Java Code</pd:from>
+        <pd:to>Parse-XML-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-JSON-1</pd:from>
+        <pd:to>res_error http</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse-XML-1</pd:from>
+        <pd:to>Render-JSON-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>send HTTP Request</pd:from>
+        <pd:to>Java Code</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>res_error http</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse JSON</pd:from>
+        <pd:to>error parse</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>error parse</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render JSON</pd:from>
+        <pd:to>res_no_oper</pd:to>
+        <pd:xpathDescription>no oper</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>otherwise</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>res_no_oper</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render JSON</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:xpathDescription>operation</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>count($Parse-XML/Envelope/Body/getCreditStatementReportResponse/report/operations)&gt;0</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>cut ',' def array</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>cut ',' def array</pd:from>
+        <pd:to>Parse-JSON-2</pd:to>
+        <pd:xpathDescription/>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-JSON-3</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse-JSON-2</pd:from>
+        <pd:to>Render-JSON-3</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>Assign-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-2</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse-JSON-2</pd:from>
+        <pd:to>Assign-2</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

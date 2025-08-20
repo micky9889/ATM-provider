@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="DATA">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="MOBILE" type="xs:string"/>
+				<xs:element name="USERNAME" type="xs:string"/>
+				<xs:element name="CIF" type="xs:string"/>
+				<xs:element name="DEBITACCOUNT" type="xs:string"/>
+				<xs:element name="CREDITACCOUNT" type="xs:string"/>
+				<xs:element name="TRANSAMOUNT" type="xs:string"/>
+				<xs:element name="CURRCODE" type="xs:string"/>
+				<xs:element name="OTPNUMBER" type="xs:string"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

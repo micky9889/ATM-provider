@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx16="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/LandTax/Payment_Request.xsd" xmlns:pfx15="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/LandTax/Payment_Response.xsd" xmlns:pfx14="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/LandTax/landTaxPayment_Out.xsd" xmlns:ns="http://www.tibco.com/pe/DeployedVarsType" xmlns:pfx13="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/LandTax/OptionPayment_In.xsd" xmlns:pfx12="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_OUT_PAYMENT.xsd" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:pfx11="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/RoadTax/roadTaxPayment_Out.xsd" xmlns:pfx10="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/RoadTax/OptionPayment_In.xsd" xmlns:pfx18="http://www.bpc.ru/apigate/command/p2pCredit/" xmlns:pfx17="http://www.bpc.ru/apigate-v1/" xmlns:pfx5="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:pfx4="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_OUT_INQUIRY.xsd" xmlns:pfx3="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/COMMON_INPUT.xsd" xmlns:pfx2="http://services.laotel.com/" xmlns:pfx9="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_PAYMENT.xsd" xmlns:pfx8="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/RoadTax/roadTaxInquery_Out.xsd" xmlns:pfx7="http://www.tibco.com/ns/no_namespace_schema_location/toadTaxInqueryOut.xsd" xmlns:pfx6="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/RoadTax/OptionInquiry_In.xsd" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns5="http://www.tibco.com/pe/EngineTypes" xmlns:ns6="http://www.tibco.com/namespaces/tnt/plugins/json" xmlns:pfx="http://ws.pg.fis.com" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns2="http://schemas.tibco.com/bw/plugins/http/5.0/httpExceptions" xmlns:ns1="http://xmlns.tibco.com/encodings/mime" xmlns:ns4="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:ns3="http://schemas.tibco.com/bw/plugins/http/5.0/cio" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/COMMON_INPUT.xsd" schemaLocation="/ShareResource/Schema/Common/COMMON_INPUT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_OUT_INQUIRY.xsd" schemaLocation="/ShareResource/Schema/Common/MSG_OUT_INQUIRY.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd" schemaLocation="/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/RoadTax/OptionInquiry_In.xsd" schemaLocation="/ShareResource/Schema/RoadTax/OptionInquiry_In.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/RoadTax/roadTaxInquery_Out.xsd" schemaLocation="/ShareResource/Schema/RoadTax/roadTaxInquery_Out.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_PAYMENT.xsd" schemaLocation="/ShareResource/Schema/Common/MSG_IN_PAYMENT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/RoadTax/OptionPayment_In.xsd" schemaLocation="/ShareResource/Schema/RoadTax/OptionPayment_In.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/RoadTax/roadTaxPayment_Out.xsd" schemaLocation="/ShareResource/Schema/RoadTax/roadTaxPayment_Out.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_OUT_PAYMENT.xsd" schemaLocation="/ShareResource/Schema/Common/MSG_OUT_PAYMENT.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/toadTaxInqueryOut.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/LandTax/landTaxPayment_Out.xsd" schemaLocation="/ShareResource/Schema/LandTax/landTaxPayment_Out.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/LandTax/Payment_Response.xsd" schemaLocation="/ShareResource/Schema/LandTax/Payment_Response.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/LandTax/Payment_Request.xsd" schemaLocation="/ShareResource/Schema/LandTax/Payment_Request.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/LandTax/OptionPayment_In.xsd" schemaLocation="/ShareResource/Schema/LandTax/OptionPayment_In.xsd"/>
+    <xsd:import namespace="http://www.bpc.ru/apigate/command/p2pCredit/" schemaLocation="/ShareResource/Schema/Atm/atm/p2pCredit.xsd"/>
+    <wsdl:import namespace="http://services.laotel.com/"/>
+    <wsdl:import namespace="http://ws.pg.fis.com"/>
+    <wsdl:import namespace="http://www.bpc.ru/apigate-v1/" location="/ShareResource/WSDL/soap_1.wsdl"/>
+    <pd:name>Function/ATM_Payment Test.process</pd:name>
+    <pd:description>Check customer infomation such as name, address</pd:description>
+    <pd:startName>HTTP Receiver</pd:startName>
+    <pd:startX>0</pd:startX>
+    <pd:startY>0</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <xml>
+                <xsl:value-of select="$Render-XML/xmlString"/>
+            </xml>
+        </root>
+    </pd:returnBindings>
+    <pd:starter name="HTTP Receiver">
+        <pd:type>com.tibco.plugin.http.HTTPEventSource</pd:type>
+        <pd:resourceType>httppalette.httpEventSource</pd:resourceType>
+        <pd:x>67</pd:x>
+        <pd:y>269</pd:y>
+        <config>
+            <outputMode>String</outputMode>
+            <defaultEncoding>ISO8859_1</defaultEncoding>
+            <inputOutputVersion>5.3.0</inputOutputVersion>
+            <newMimeSupport>true</newMimeSupport>
+            <sharedChannel>/ShareResource/HTTP Connection-test.sharedhttp</sharedChannel>
+            <Headers>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Accept" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Accept-Charset" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Accept-Encoding" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Type" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Length" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Connection" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Cookie" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Pragma" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </Headers>
+        </config>
+        <pd:inputBindings/>
+    </pd:starter>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="xml" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>1154</pd:endX>
+    <pd:endY>271</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <paymentRes>
+            <xsd:element name="jasonString" type="xsd:string"/>
+        </paymentRes>
+        <paymentReq>
+            <xsd:element name="json" type="xsd:string"/>
+        </paymentReq>
+        <return>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="errorDesc" type="xsd:string"/>
+                        <xsd:element name="errorCode" type="xsd:string"/>
+                        <xsd:element name="sn" type="xsd:string"/>
+                        <xsd:element name="barcode" type="xsd:string"/>
+                        <xsd:element name="subErrorDesc" type="xsd:string"/>
+                        <xsd:element name="response" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="subErrorCode" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </return>
+        <requestDate>
+            <xsd:element name="requestDate" type="xsd:string"/>
+        </requestDate>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1446524799716</pd:targetNamespace>
+    <pd:activity name="00 Parse XML">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>253</pd:x>
+        <pd:y>268</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term ref="pfx9:MSG"/>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$HTTP-Receiver/ProcessStarterOutput/PostData"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>794</pd:x>
+        <pd:y>266</pd:y>
+        <config>
+            <variableName>return</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xsl:choose>
+                    <xsl:when test="$CreditPayment/Out/errorCode!='00'">
+                        <errorDesc>
+                            <xsl:value-of select="'ATM SERVICE ERROR'"/>
+                        </errorDesc>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <errorDesc>
+                            <xsl:value-of select="$CreditPayment/Out/errorDes"/>
+                        </errorDesc>
+                    </xsl:otherwise>
+                </xsl:choose>
+                <errorCode>
+                    <xsl:value-of select="concat($CreditPayment/Out/errorCode,'0')"/>
+                </errorCode>
+                <sn>
+                    <xsl:value-of select="''"/>
+                </sn>
+                <barcode>
+                    <xsl:value-of select="''"/>
+                </barcode>
+                <subErrorDesc>
+                    <xsl:value-of select="$CreditPayment/Out/errorDes"/>
+                </subErrorDesc>
+                <response>
+                    <xsl:value-of select="$CreditPayment/Out/data"/>
+                </response>
+                <subErrorCode>
+                    <xsl:value-of select="concat($CreditPayment/Out/errorCode,'0')"/>
+                </subErrorCode>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1-3-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>243</pd:x>
+        <pd:y>449</pd:y>
+        <config>
+            <variableName>return</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorDesc>
+                    <xsl:value-of select="'Error parse  xml at 00 Parse XML In LandTax provider'"/>
+                </errorDesc>
+                <errorCode>
+                    <xsl:value-of select="'01'"/>
+                </errorCode>
+                <sn>
+                    <xsl:value-of select="''"/>
+                </sn>
+                <barcode>
+                    <xsl:value-of select="''"/>
+                </barcode>
+                <subErrorDesc>
+                    <xsl:value-of select="'Error parse  json to xml Option'"/>
+                </subErrorDesc>
+                <subErrorCode>
+                    <xsl:value-of select="'01'"/>
+                </subErrorCode>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="CreditPayment">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>491</pd:x>
+        <pd:y>268</pd:y>
+        <config>
+            <processName>/Function/ATM/Card/CreditPayment.process</processName>
+        </config>
+        <pd:inputBindings>
+            <In>
+                <option>
+                    <xsl:value-of select="$Parse-XML/MSG/DATA/OPTION"/>
+                </option>
+                <TRANSSEQ>
+                    <xsl:value-of select="$Parse-XML/MSG/HEADER/TRANSSEQ"/>
+                </TRANSSEQ>
+                <SERVICE_ID>
+                    <xsl:value-of select="$Parse-XML/MSG/DATA/SERVICEID"/>
+                </SERVICE_ID>
+                <SERVICE_P>
+                    <xsl:value-of select="$Parse-XML/MSG/DATA/SERVICEPROFILE"/>
+                </SERVICE_P>
+                <REQUESTID>
+                    <xsl:value-of select="$Parse-XML/MSG/HEADER/REQUESTID"/>
+                </REQUESTID>
+            </In>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render XML">
+        <pd:type>com.tibco.plugin.xml.XMLRendererActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLRendererActivity</pd:resourceType>
+        <pd:x>946</pd:x>
+        <pd:y>269</pd:y>
+        <config>
+            <renderAsText>text</renderAsText>
+            <validateInput>false</validateInput>
+            <term ref="pfx12:MSG"/>
+        </config>
+        <pd:inputBindings>
+            <MSG>
+                <HEADER>
+                    <MSGCODE>
+                        <xsl:value-of select="'1210'"/>
+                    </MSGCODE>
+                    <TRANSREF>
+                        <xsl:value-of select="$Parse-XML/MSG/HEADER/TRANSREF"/>
+                    </TRANSREF>
+                    <TRANSDATE>
+                        <xsl:value-of select="$Parse-XML/MSG/HEADER/TRANSDATE"/>
+                    </TRANSDATE>
+                    <ERRORCODE>
+                        <xsl:value-of select="if ($return/root/errorCode='BWENGINE-100029') then '08' else $return/root/errorCode"/>
+                    </ERRORCODE>
+                    <ERRORDESC>
+                        <xsl:value-of select="$return/root/errorDesc"/>
+                    </ERRORDESC>
+                    <ERRORDETAIL>
+                        <SUBERRORCODE>
+                            <xsl:value-of select="$return/root/subErrorCode"/>
+                        </SUBERRORCODE>
+                        <SUBERRORDESC>
+                            <xsl:value-of select="$return/root/subErrorDesc"/>
+                        </SUBERRORDESC>
+                    </ERRORDETAIL>
+                </HEADER>
+                <DATA>
+                    <SERVICEID>
+                        <xsl:value-of select="$Parse-XML/MSG/DATA/SERVICEID"/>
+                    </SERVICEID>
+                    <CHANNELID>
+                        <xsl:value-of select="$Parse-XML/MSG/DATA/CHANNELID"/>
+                    </CHANNELID>
+                    <SERVICEPROFILE>
+                        <xsl:value-of select="$Parse-XML/MSG/DATA/SERVICEPROFILE"/>
+                    </SERVICEPROFILE>
+                    <TRACENUMBER>
+                        <xsl:value-of select="$Parse-XML/MSG/DATA/TRACENUMBER"/>
+                    </TRACENUMBER>
+                    <PAYERID>
+                        <xsl:value-of select="$Parse-XML/MSG/DATA/PAYERID"/>
+                    </PAYERID>
+                    <PAYERNAME>
+                        <xsl:value-of select="''"/>
+                    </PAYERNAME>
+                    <PAYERADDRESS>
+                        <xsl:value-of select="''"/>
+                    </PAYERADDRESS>
+                    <OPTION>
+                        <xsl:value-of select="concat('{&quot;messageInfo&quot;:',$return/root/response,'}')"/>
+                    </OPTION>
+                </DATA>
+            </MSG>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Save Log_Provider">
+        <pd:type>com.tibco.plugin.jms.JMSQueueSendActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueSendActivity</pd:resourceType>
+        <pd:x>1046</pd:x>
+        <pd:y>271</pd:y>
+        <config>
+            <PermittedMessageType>Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>%%LandTax/Provider_Log/Qname%%</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>PERSISTENT</JMSDeliveryMode>
+                <JMSExpiration>0</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/ShareResource/Jms Connection/JMS-Connection-Log.sharedjmscon</ConnectionReference>
+            <ApplicationProperties>/ShareResource/Jms Connection/JMS_LOG_PROPERTIES.sharedjmsapp</ApplicationProperties>
+        </config>
+        <pd:inputBindings>
+            <ns4:ActivityInput>
+                <OtherProperties>
+                    <PROVIDER_ID>
+                        <xsl:value-of select="substring($_globalVariables/ns:GlobalVariables/LandTax/Provider_Log/SERVICE_ID, 1, 3)"/>
+                    </PROVIDER_ID>
+                    <SERVICE_ID>
+                        <xsl:value-of select="$_globalVariables/ns:GlobalVariables/LandTax/Provider_Log/SERVICE_ID"/>
+                    </SERVICE_ID>
+                    <RESPONSE>
+                        <xsl:value-of select="$return/root/response"/>
+                    </RESPONSE>
+                    <RESPONSE_DATE>
+                        <xsl:value-of select="current-dateTime()"/>
+                    </RESPONSE_DATE>
+                    <MSG_CODE>
+                        <xsl:value-of select="$Parse-XML/MSG/HEADER/MSGCODE"/>
+                    </MSG_CODE>
+                    <BILL_ID>
+                        <xsl:value-of select="$Parse-XML/MSG/DATA/LIST/ROW[1]/BILLID"/>
+                    </BILL_ID>
+                    <PROVIDER_TRANS_ID>
+                        <xsl:value-of select="$Parse-XML/MSG/HEADER/TRANSREF"/>
+                    </PROVIDER_TRANS_ID>
+                    <EORROR_CODE>
+                        <xsl:value-of select="$return/root/errorCode"/>
+                    </EORROR_CODE>
+                    <PRAYER_ID>
+                        <xsl:value-of select="$Parse-XML/MSG/DATA/PAYERID"/>
+                    </PRAYER_ID>
+                    <PERIOD>
+                        <xsl:value-of select="$Parse-XML/MSG/DATA/LIST/ROW[1]/PERIOD"/>
+                    </PERIOD>
+                    <REQUEST>
+                        <xsl:value-of select="concat('{&quot;transactionInfo&quot;: {&quot;transactionId&quot;: &quot;', $Parse-XML/MSG/HEADER/TRANSREF, '&quot;, &quot;timeStamp&quot;: &quot;', $Parse-XML/MSG/HEADER/TRANSDATE,'&quot;},  &quot;messageInfo&quot;: { &quot;PAYERID&quot;: &quot;',$Parse-XML/MSG/DATA/PAYERID,'&quot;, &quot;SERVICEID&quot;: &quot;',$Parse-XML/MSG/DATA/SERVICEID,', &quot;SERVICEPROFILE&quot;: &quot;',$Parse-XML/MSG/DATA/SERVICEPROFILE,'&quot;}}')"/>
+                    </REQUEST>
+                    <REQUEST_DATE>
+                        <xsl:value-of select="$requestDate/requestDate"/>
+                    </REQUEST_DATE>
+                    <OPTIONS>
+                        <xsl:value-of select="$Parse-XML/MSG/DATA/OPTION"/>
+                    </OPTIONS>
+                    <MSGLOG_ID>
+                        <xsl:value-of select="$Parse-XML/MSG/DATA/MSGLOG_ID"/>
+                    </MSGLOG_ID>
+                </OtherProperties>
+                <Body>
+                    <xsl:value-of select="''"/>
+                </Body>
+            </ns4:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Save Request Date">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>638</pd:x>
+        <pd:y>270</pd:y>
+        <config>
+            <variableName>requestDate</variableName>
+        </config>
+        <pd:inputBindings>
+            <requestDate>
+                <xsl:value-of select="current-dateTime()"/>
+            </requestDate>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Null">
+        <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+        <pd:resourceType>ae.activities.null</pd:resourceType>
+        <pd:x>376</pd:x>
+        <pd:y>268</pd:y>
+        <config/>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>380</pd:x>
+        <pd:y>123</pd:y>
+        <config>
+            <variableName>return</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorDesc>
+                    <xsl:value-of select="'SERVICE NOT FOUND'"/>
+                </errorDesc>
+                <errorCode>
+                    <xsl:value-of select="'04'"/>
+                </errorCode>
+                <sn>
+                    <xsl:value-of select="''"/>
+                </sn>
+                <barcode>
+                    <xsl:value-of select="''"/>
+                </barcode>
+                <subErrorDesc>
+                    <xsl:value-of select="''"/>
+                </subErrorDesc>
+                <subErrorCode>
+                    <xsl:value-of select="''"/>
+                </subErrorCode>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Render XML</pd:from>
+        <pd:to>Save Log_Provider</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1-1</pd:from>
+        <pd:to>Render XML</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Save Log_Provider</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>00 Parse XML</pd:from>
+        <pd:to>Assign-1-3-1</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1-3-1</pd:from>
+        <pd:to>Render XML</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>00 Parse XML</pd:from>
+        <pd:to>Null</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CreditPayment</pd:from>
+        <pd:to>Save Request Date</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Save Request Date</pd:from>
+        <pd:to>Assign-1-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Null</pd:from>
+        <pd:to>CreditPayment</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$Parse-XML/MSG/DATA/SERVICEPROFILE=$_globalVariables/ns:GlobalVariables/SERVICE/ATMCARD/SERVICEPF/creditPayment</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Null</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>Render XML</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>HTTP Receiver</pd:from>
+        <pd:to>00 Parse XML</pd:to>
+        <pd:lineType>Straight</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

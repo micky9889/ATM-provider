@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns="http://www.tibco.com/namespaces/tnt/plugins/json" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:pfx2="http://www.tibco.com/pe/DeployedVarsType" xmlns:pfx="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd" schemaLocation="/ShareResource/Schema/Common/MSG_IN_INQUIRY.xsd"/>
+    <pd:name>Function/ECOM/Ecom.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="In">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="InStr" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>106</pd:startX>
+    <pd:startY>335</pd:startY>
+    <pd:returnBindings>
+        <Out>
+            <errorCode>
+                <xsl:value-of select="$Response/root/ERRORCODE"/>
+            </errorCode>
+            <errorDes>
+                <xsl:value-of select="$Response/root/ERRODDES"/>
+            </errorDes>
+            <xsl:if test="$Response/root/DATA">
+                <data>
+                    <xsl:value-of select="$Response/root/DATA"/>
+                </data>
+            </xsl:if>
+        </Out>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="Out">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="errorCode" type="xsd:string"/>
+                    <xsd:element name="errorDes" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="data" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>1031</pd:endX>
+    <pd:endY>324</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <Response>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="ERRORCODE" type="xsd:string"/>
+                        <xsd:element name="ERRODDES" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DATA" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Response>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1735026357438</pd:targetNamespace>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>634</pd:x>
+        <pd:y>175</pd:y>
+        <config>
+            <variableName>Response</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="$LockEcom/Out/errorDes"/>
+                </ERRORCODE>
+                <ERRODDES>
+                    <xsl:value-of select="$LockEcom/Out/errorCode"/>
+                </ERRODDES>
+                <xsl:if test="$LockEcom/Out/data">
+                    <DATA>
+                        <xsl:value-of select="$LockEcom/Out/data"/>
+                    </DATA>
+                </xsl:if>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>626</pd:x>
+        <pd:y>466</pd:y>
+        <config>
+            <variableName>Response</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="$UnlockEcom/Out/errorDes"/>
+                </ERRORCODE>
+                <ERRODDES>
+                    <xsl:value-of select="$UnlockEcom/Out/errorCode"/>
+                </ERRODDES>
+                <xsl:if test="$UnlockEcom/Out/data">
+                    <DATA>
+                        <xsl:value-of select="$UnlockEcom/Out/data"/>
+                    </DATA>
+                </xsl:if>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1-2">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1015</pd:x>
+        <pd:y>64</pd:y>
+        <config>
+            <variableName>Response</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'02'"/>
+                </ERRORCODE>
+                <ERRODDES>
+                    <xsl:value-of select="'CARD SERVICE NOT MATCH'"/>
+                </ERRODDES>
+                <DATA>
+                    <xsl:value-of select="$Render-JSON/ns:ActivityOutputClass/jsonString"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-2">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1033</pd:x>
+        <pd:y>543</pd:y>
+        <config>
+            <variableName>Response</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'01'"/>
+                </ERRORCODE>
+                <ERRODDES>
+                    <xsl:value-of select="concat('{&quot;errorDes&quot;:',' &quot;', $Catch/exceptiondata/*,' &quot; ',&quot;}&quot;)"/>
+                </ERRODDES>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-3">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>628</pd:x>
+        <pd:y>321</pd:y>
+        <config>
+            <variableName>Response</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="$getEcomStatus/Out/errorCode"/>
+                </ERRORCODE>
+                <ERRODDES>
+                    <xsl:value-of select="$getEcomStatus/Out/errorDes"/>
+                </ERRODDES>
+                <DATA>
+                    <xsl:value-of select="$getEcomStatus/Out/data"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>859</pd:x>
+        <pd:y>539</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="getEcomStatus">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>447</pd:x>
+        <pd:y>322</pd:y>
+        <config>
+            <processName>/Function/ECOM/getEcomStatus.process</processName>
+        </config>
+        <pd:inputBindings>
+            <In>
+                <InStr>
+                    <xsl:value-of select="$Parse-XML/MSG/DATA/OPTION"/>
+                </InStr>
+            </In>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LockEcom">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>460</pd:x>
+        <pd:y>169</pd:y>
+        <config>
+            <processName>/Function/ECOM/LockEcom.process</processName>
+        </config>
+        <pd:inputBindings>
+            <In>
+                <InStr>
+                    <xsl:value-of select="$Parse-XML/MSG/DATA/OPTION"/>
+                </InStr>
+            </In>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Not Match">
+        <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+        <pd:resourceType>ae.activities.null</pd:resourceType>
+        <pd:x>267</pd:x>
+        <pd:y>64</pd:y>
+        <config/>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Parse XML">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>266</pd:x>
+        <pd:y>320</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>true</validateOutput>
+            <term ref="pfx:MSG"/>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$Start/In/InStr"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render-JSON">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>796</pd:x>
+        <pd:y>64</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <ActivityInputEditor>
+                <xsd:element name="Response">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="errorCode" type="xsd:string"/>
+                            <xsd:element name="errorDes" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="data" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </ActivityInputEditor>
+        </config>
+        <pd:inputBindings>
+            <ns:ActivityInputClass>
+                <Response>
+                    <errorCode>
+                        <xsl:value-of select="'02'"/>
+                    </errorCode>
+                    <errorDes>
+                        <xsl:value-of select="'CARD SERVICE NOT MATCH'"/>
+                    </errorDes>
+                    <data>
+                        <xsl:value-of select="concat($Parse-XML/MSG/DATA/SERVICEID,'|',$Parse-XML/MSG/DATA/SERVICEPROFILE)"/>
+                    </data>
+                </Response>
+            </ns:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="UnlockEcom">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>452</pd:x>
+        <pd:y>475</pd:y>
+        <config>
+            <processName>/Function/ECOM/UnlockEcom.process</processName>
+        </config>
+        <pd:inputBindings>
+            <In>
+                <InStr>
+                    <xsl:value-of select="$Parse-XML/MSG/DATA/OPTION"/>
+                </InStr>
+            </In>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Parse XML</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>LockEcom</pd:to>
+        <pd:lineType>Curved</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$Parse-XML/MSG/DATA/SERVICEPROFILE=$_globalVariables/pfx2:GlobalVariables/SERVICE/ECOM/SERVICEPF/LOCKECOM</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>UnlockEcom</pd:to>
+        <pd:lineType>Curved</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$Parse-XML/MSG/DATA/SERVICEPROFILE=$_globalVariables/pfx2:GlobalVariables/SERVICE/ECOM/SERVICEPF/UNLOCKECOM</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LockEcom</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>Assign-2</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-2</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>getEcomStatus</pd:from>
+        <pd:to>Assign-3</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-3</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>getEcomStatus</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$Parse-XML/MSG/DATA/SERVICEPROFILE=$_globalVariables/pfx2:GlobalVariables/SERVICE/ECOM/SERVICEPF/STATUSECOM</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>Not Match</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>otherwise</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Not Match</pd:from>
+        <pd:to>Render-JSON</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1-2</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-JSON</pd:from>
+        <pd:to>Assign-1-2</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>UnlockEcom</pd:from>
+        <pd:to>Assign-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

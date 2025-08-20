@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/sendIssuerApplication/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:iss="http://sv.bpc.in/SVAP/iss" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/sendIssuerApplication/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:import namespace="http://sv.bpc.in/SVAP/iss" schemaLocation="soap_30.xsd"/>
+  <xsd:element name="sendIssuerApplicationRequest" type="agc:sendIssuerApplicationRequestType"/>
+  <xsd:element name="sendIssuerApplicationResponse" type="agc:sendIssuerApplicationResponseType"/>
+  <xsd:complexType name="sendIssuerApplicationRequestType">
+    <xsd:sequence>
+      <xsd:element name="application" type="iss:applicationType"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="sendIssuerApplicationResponseType">
+    <xsd:sequence>
+      <xsd:element name="application" type="iss:applicationType"/>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

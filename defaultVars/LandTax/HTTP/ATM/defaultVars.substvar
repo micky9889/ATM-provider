@@ -1,0 +1,29 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>URL</name>
+			<value>/apigate/ws/soap</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1739780108982</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>host</name>
+			<value>10.1.254.50</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1739780134015</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>port</name>
+			<value>7031</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>Integer</type>
+			<modTime>1739780108967</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

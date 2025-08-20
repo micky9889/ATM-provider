@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns="http://www.bpc.ru/apigate/command/getCardData/" xmlns:pfx11="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/ecom/ecomEDResponse.xsd" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:pfx10="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/ecom/getEcomStatusResponse_Format.xsd" xmlns:ns5="http://www.bpc.ru/apigate/errors/" xmlns:pfx="http://www.bpc.ru/apigate-v1/" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns2="http://www.tibco.com/namespaces/tnt/plugins/json" xmlns:ns1="http://www.tibco.com/pe/EngineTypes" xmlns:ns4="http://www.bpc.ru/apigate/command/setTransactionSchemeAdditions/" xmlns:ns3="http://www.bpc.ru/apigate/command/blockCard/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:pfx5="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/CardInput.xsd" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:pfx4="http://ws.pg.fis.com" xmlns:pfx3="http://services.laotel.com/" xmlns:pfx2="http://www.bpc.ru/apigate/general/" xmlns:pfx9="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/lockCardResponse_fomat.xsd" xmlns:pfx8="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/lockCardRespone.xsd" xmlns:pfx7="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/messageInfoReq.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pfx6="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/getCardDataResponse_Format.xsd">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/CardInput.xsd"/>
+    <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="/ShareResource/Schema/Atm/atm/card/card_respone.xsd"/>
+    <xsd:import namespace="http://www.bpc.ru/apigate/command/getCardData/" schemaLocation="/ShareResource/Schema/Atm/atm/getCardData.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/getCardDataResponse_Format.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/getCardDataResponse_Format.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/messageInfoReq.xsd" schemaLocation="/ShareResource/Schema/Atm/messageInfoReq.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/lockCardRespone.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/lockCardRespone.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/lockCardResponse_fomat.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/lockCardResponse_fomat.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/ecom/getEcomStatusResponse_Format.xsd" schemaLocation="/ShareResource/Schema/Atm/ecom/getEcomStatusResponse_Format.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/ecom/ecomEDResponse.xsd" schemaLocation="/ShareResource/Schema/Atm/ecom/ecomEDResponse.xsd"/>
+    <wsdl:import namespace="http://www.bpc.ru/apigate-v1/" location="/ShareResource/WSDL/soap_1.wsdl"/>
+    <pd:name>Function/ECOM/UnlockEcom.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="In">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="InStr" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>98</pd:startX>
+    <pd:startY>231</pd:startY>
+    <pd:returnBindings>
+        <Out>
+            <errorDes>
+                <xsl:value-of select="$Respone/root/ERRODDES"/>
+            </errorDes>
+            <xsl:if test="$Respone/root/DATA">
+                <data>
+                    <xsl:value-of select="$Respone/root/DATA"/>
+                </data>
+            </xsl:if>
+            <errorCode>
+                <xsl:value-of select="$Respone/root/ERRORCODE"/>
+            </errorCode>
+        </Out>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="Out">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="errorDes" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="data" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="errorCode" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>1214</pd:endX>
+    <pd:endY>220</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <Respone>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="ERRORCODE" type="xsd:string"/>
+                        <xsd:element name="ERRODDES" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DATA" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Respone>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1734593296165</pd:targetNamespace>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1151</pd:x>
+        <pd:y>475</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'01'"/>
+                </ERRORCODE>
+                <ERRODDES>
+                    <xsl:value-of select="$Catch/exceptiondata/*"/>
+                </ERRODDES>
+                <DATA>
+                    <xsl:value-of select="$Catch/exceptiondata/*"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1087</pd:x>
+        <pd:y>216</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'00'"/>
+                </ERRORCODE>
+                <ERRODDES>
+                    <xsl:value-of select="'SUCCESS'"/>
+                </ERRODDES>
+                <DATA>
+                    <xsl:value-of select="$Render-JSON/ns2:ActivityOutputClass/jsonString"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-2">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>971</pd:x>
+        <pd:y>43</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="$errorHandler/out/errorCode"/>
+                </ERRORCODE>
+                <ERRODDES>
+                    <xsl:value-of select="$errorHandler/out/errorDesc"/>
+                </ERRODDES>
+                <xsl:if test="$errorHandler/out/data">
+                    <DATA>
+                        <xsl:value-of select="$errorHandler/out/data"/>
+                    </DATA>
+                </xsl:if>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>961</pd:x>
+        <pd:y>475</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="errorHandler">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>797</pd:x>
+        <pd:y>43</pd:y>
+        <config>
+            <processName>/Function/ATM/Card/errorHandler.process</processName>
+        </config>
+        <pd:inputBindings>
+            <In>
+                <msg>
+                    <xsl:value-of select="$_error/ns1:ErrorReport/Msg"/>
+                </msg>
+                <svfe_errorCode>
+                    <xsl:value-of select="$_error_SOAPRequestReply/ActivityErrors/svfeProcessingException/detail/ns5:svfeProcessingFault/ns5:responseCode"/>
+                </svfe_errorCode>
+                <svfe_errorDesc>
+                    <xsl:value-of select="concat($_error_SOAPRequestReply/ActivityErrors/svfeProcessingException/faultstring, '-',$_error_SOAPRequestReply/ActivityErrors/svfeProcessingException/detail/ns5:svfeProcessingFault/ns5:message)"/>
+                </svfe_errorDesc>
+                <service_errorCode>
+                    <xsl:value-of select="$_error_SOAPRequestReply/ActivityErrors/serviceLevelException/detail/ns5:serviceLevelFault/ns5:errorCode"/>
+                </service_errorCode>
+                <service_errorDesc>
+                    <xsl:value-of select="concat($_error_SOAPRequestReply/ActivityErrors/serviceLevelException/faultstring,'-', $_error_SOAPRequestReply/ActivityErrors/serviceLevelException/detail/ns5:serviceLevelFault/ns5:errorDesc)"/>
+                </service_errorDesc>
+            </In>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="getEcomStatus">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>478</pd:x>
+        <pd:y>224</pd:y>
+        <config>
+            <processName>/Function/ECOM/getEcomStatus.process</processName>
+        </config>
+        <pd:inputBindings>
+            <In>
+                <InStr>
+                    <xsl:value-of select="$Start/In/InStr"/>
+                </InStr>
+            </In>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="parse-messageInfo">
+        <pd:type>com.tibco.plugin.json.activities.JSONParserActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONParserActivity</pd:resourceType>
+        <pd:x>201</pd:x>
+        <pd:y>231</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <ActivityOutputEditor>
+                <xsd:element name="messageInfo">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="cardId" type="xsd:string"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </ActivityOutputEditor>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInputClass>
+                <jsonString>
+                    <xsl:value-of select="$Start/In/InStr"/>
+                </jsonString>
+            </ns2:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render JSON">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>943</pd:x>
+        <pd:y>216</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>true</removeRootElementForInput>
+            <ActivityInputEditor ref="pfx11:ecomEDResponse"/>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInputClass>
+                <ecomEDResponse>
+                    <responseCode>
+                        <xsl:value-of select="$SOAPRequestReply/outputMessage/ns4:setTransactionSchemeAdditionsResponse/pfx2:responseCode"/>
+                    </responseCode>
+                    <responseDes>
+                        <xsl:value-of select="'SUCCESS'"/>
+                    </responseDes>
+                </ecomEDResponse>
+            </ns2:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="SOAPRequestReply">
+        <pd:type>com.tibco.plugin.soap.SOAPSendReceiveActivity</pd:type>
+        <pd:resourceType>ae.activities.SOAPSendReceiveUI</pd:resourceType>
+        <pd:x>796</pd:x>
+        <pd:y>224</pd:y>
+        <config>
+            <timeout>0</timeout>
+            <soapAttachmentStyle>SwA</soapAttachmentStyle>
+            <timeoutType>Seconds</timeoutType>
+            <service>pfx:APIGate_v1_0</service>
+            <servicePort>APIGateSOAP</servicePort>
+            <operation>setTransactionSchemeAdditions</operation>
+            <soapAction>http://www.bpc.ru/apigate/setTransactionSchemeAdditions</soapAction>
+            <endpointURL>http://10.1.254.50:7031/apigate/ws/soap</endpointURL>
+            <authScheme>NONE</authScheme>
+        </config>
+        <pd:inputBindings>
+            <inputMessage>
+                <ns4:setTransactionSchemeAdditionsRequest>
+                    <ns4:cardIdentification>
+                        <pfx2:cardId>
+                            <xsl:value-of select="tib:trim($parse-messageInfo/ns2:ActivityOutputClass/messageInfo/cardId)"/>
+                        </pfx2:cardId>
+                        <pfx2:institutionId>
+                            <xsl:value-of select="'1001'"/>
+                        </pfx2:institutionId>
+                    </ns4:cardIdentification>
+                    <xsl:for-each select="$transactionSchemeAdditions/ns2:ActivityOutputClass/getEcomStatusResponse/transactionAdditions">
+                        <ns4:transactionSchemeAdditions>
+                            <xsl:for-each select="addition">
+                                <pfx2:addition>
+                                    <pfx2:id>
+                                        <xsl:value-of select="id"/>
+                                    </pfx2:id>
+                                    <pfx2:domain>
+                                        <xsl:value-of select="domain"/>
+                                    </pfx2:domain>
+                                    <pfx2:countryGroup>
+                                        <xsl:value-of select="countryGroup"/>
+                                    </pfx2:countryGroup>
+                                    <pfx2:mccGroup>
+                                        <xsl:value-of select="mccGroup"/>
+                                    </pfx2:mccGroup>
+                                    <pfx2:transactionType>
+                                        <xsl:value-of select="0"/>
+                                    </pfx2:transactionType>
+                                    <pfx2:posDataCode>
+                                        <xsl:value-of select="posDataCode"/>
+                                    </pfx2:posDataCode>
+                                    <pfx2:terminalType>
+                                        <xsl:value-of select="terminalType"/>
+                                    </pfx2:terminalType>
+                                </pfx2:addition>
+                            </xsl:for-each>
+                        </ns4:transactionSchemeAdditions>
+                    </xsl:for-each>
+                </ns4:setTransactionSchemeAdditionsRequest>
+            </inputMessage>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="transactionSchemeAdditions">
+        <pd:type>com.tibco.plugin.json.activities.JSONParserActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONParserActivity</pd:resourceType>
+        <pd:x>628</pd:x>
+        <pd:y>226</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <ActivityOutputEditor ref="pfx10:getEcomStatusResponse"/>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInputClass>
+                <jsonString>
+                    <xsl:value-of select="$getEcomStatus/Out/data"/>
+                </jsonString>
+            </ns2:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-2-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>478</pd:x>
+        <pd:y>363</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="$getEcomStatus/Out/errorCode"/>
+                </ERRORCODE>
+                <ERRODDES>
+                    <xsl:value-of select="$getEcomStatus/Out/errorDes"/>
+                </ERRODDES>
+                <xsl:if test="$getEcomStatus/Out/data">
+                    <DATA>
+                        <xsl:value-of select="$getEcomStatus/Out/data"/>
+                    </DATA>
+                </xsl:if>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>parse-messageInfo</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>parse-messageInfo</pd:from>
+        <pd:to>getEcomStatus</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render JSON</pd:from>
+        <pd:to>Assign-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>SOAPRequestReply</pd:from>
+        <pd:to>Render JSON</pd:to>
+        <pd:xpathDescription>SUCCESS</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>SOAPRequestReply</pd:from>
+        <pd:to>errorHandler</pd:to>
+        <pd:lineType>Straight</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-2</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>getEcomStatus</pd:from>
+        <pd:to>transactionSchemeAdditions</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>number($getEcomStatus/Out/errorCode)=0</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>transactionSchemeAdditions</pd:from>
+        <pd:to>SOAPRequestReply</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>errorHandler</pd:from>
+        <pd:to>Assign-2</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>getEcomStatus</pd:from>
+        <pd:to>Assign-2-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>otherwise</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-2-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

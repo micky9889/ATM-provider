@@ -1,0 +1,37 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>Cer</name>
+			<value>C:\tibco\bw\5.12\lib\Cert\CDMGW\lvb_cdm.cer</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1739953262567</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>Password</name>
+			<value>Bidv1234</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1739953262579</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>Pfx</name>
+			<value>C:\tibco\bw\5.12\lib\Cert\CDMGW\lvb_cdm.pfx</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1739953262592</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>Verify</name>
+			<value>1</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1739953262604</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:tns="http://www.bpc.ru/apigate/general/"
+	 xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://www.bpc.ru/apigate/general/"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="cardNumber" type="xs:string"/>
+	<xs:element name="expiryDate" type="xs:string"/>
+	<xs:element name="cardId" type="xs:string"/>
+	<xs:element name="hotCardStatus" type="xs:string"/>
+	<xs:element name="cardTypeName" type="xs:string"/>
+	<xs:element name="embossedName" type="xs:string"/>
+	<xs:element name="customerId" type="xs:string"/>
+	<xs:element name="personId" type="xs:string"/>
+	<xs:element name="pinDenialCounter" type="xs:string"/>
+	<xs:element name="plasticNumber" type="xs:string"/>
+	<xs:element name="hotCardStatusDescription" type="xs:string"/>
+	<xs:element name="cardIsPrimary" type="xs:string"/>
+	<xs:element name="cardBindToCustomer" type="xs:string"/>
+	<xs:element name="customerIsCardholder" type="xs:string"/>
+	<xs:element name="cardContractId" type="xs:string"/>
+	<xs:element name="email" type="xs:string"/>
+	<xs:element name="lastWrongPinDate" type="xs:string"/>
+	<xs:element name="cardCreationDate" type="xs:string"/>
+	<xs:element name="cardBlockingDate" type="xs:string"/>
+	<xs:element name="cardholderMobilePhoneNumber" type="xs:string"/>
+	<xs:element name="accounts">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="accountData" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="number" type="xs:string"/>
+							<xs:element name="accountType" type="xs:string"/>
+							<xs:element name="currency" type="xs:string"/>
+							<xs:element name="currencyAlphaCode" type="xs:string"/>
+							<xs:element name="balance" type="xs:string"/>
+							<xs:element name="creditLimit" type="xs:string"/>
+							<xs:element name="customerId" type="xs:string"/>
+							<xs:element name="defaultAccount" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

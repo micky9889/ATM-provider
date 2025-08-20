@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="operations">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="operation" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="oper_id" type="xs:string"/>
+							<xs:element name="oper_type" type="xs:string"/>
+							<xs:element name="msg_type" type="xs:string" minOccurs="0"/>
+							<xs:element name="sttl_type" type="xs:string" minOccurs="0"/>
+							<xs:element name="oper_date" type="xs:string" minOccurs="0"/>
+							<xs:element ref="posting_date" minOccurs="0"/>
+							<xs:element name="host_date" type="xs:string" minOccurs="0"/>
+							<xs:element name="oper_count" type="xs:string" minOccurs="0"/>
+							<xs:element name="oper_amount" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="amount_value" type="xs:string"/>
+										<xs:element name="currency" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="oper_request_amount" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="amount_value" type="xs:string"/>
+										<xs:element name="currency" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="oper_surcharge_amount" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="amount_value" type="xs:string"/>
+										<xs:element name="currency" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="originator_refnum" type="xs:string" minOccurs="0"/>
+							<xs:element name="acq_inst_bin" type="xs:string" minOccurs="0"/>
+							<xs:element name="status" type="xs:string" minOccurs="0"/>
+							<xs:element name="is_reversal" type="xs:string" minOccurs="0"/>
+							<xs:element name="merchant_number" type="xs:string" minOccurs="0"/>
+							<xs:element name="mcc" type="xs:string" minOccurs="0"/>
+							<xs:element name="merchant_name" type="xs:string" minOccurs="0"/>
+							<xs:element name="merchant_street" type="xs:string" minOccurs="0"/>
+							<xs:element name="merchant_city" type="xs:string" minOccurs="0"/>
+							<xs:element name="merchant_country" type="xs:string" minOccurs="0"/>
+							<xs:element name="terminal_type" type="xs:string" minOccurs="0"/>
+							<xs:element name="terminal_number" type="xs:string" minOccurs="0"/>
+							<xs:element name="sttl_date" type="xs:string" minOccurs="0"/>
+							<xs:element name="acq_sttl_date" type="xs:string" minOccurs="0"/>
+							<xs:element name="match_status" type="xs:string" minOccurs="0"/>
+							<xs:element name="issuer" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="client_id_type" type="xs:string"/>
+										<xs:element name="card_number" type="xs:string"/>
+										<xs:element name="card_id" type="xs:string"/>
+										<xs:element name="card_instance_id" type="xs:string"/>
+										<xs:element name="card_seq_number" type="xs:string"/>
+										<xs:element name="card_expir_date" type="xs:string"/>
+										<xs:element name="card_country" type="xs:string"/>
+										<xs:element name="inst_id" type="xs:string"/>
+										<xs:element name="network_id" type="xs:string"/>
+										<xs:element name="auth_code" type="xs:string" minOccurs="0"/>
+										<xs:element name="account_number" type="xs:string"/>
+										<xs:element name="account_amount" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="amount_value" type="xs:string"/>
+													<xs:element name="currency" type="xs:string"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="acquirer" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="client_id_type" type="xs:string" minOccurs="0"/>
+										<xs:element name="client_id_value" type="xs:string" minOccurs="0"/>
+										<xs:element name="inst_id" type="xs:string"/>
+										<xs:element name="network_id" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="auth_data" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="resp_code" type="xs:string"/>
+										<xs:element name="is_advice" type="xs:string"/>
+										<xs:element name="bin_cnvt_rate" type="xs:string"/>
+										<xs:element name="card_data_input_cap" type="xs:string"/>
+										<xs:element name="crdh_auth_cap" type="xs:string"/>
+										<xs:element name="card_capture_cap" type="xs:string"/>
+										<xs:element name="terminal_operating_env" type="xs:string"/>
+										<xs:element name="crdh_presence" type="xs:string"/>
+										<xs:element name="card_presence" type="xs:string"/>
+										<xs:element name="card_data_input_mode" type="xs:string"/>
+										<xs:element name="crdh_auth_method" type="xs:string"/>
+										<xs:element name="crdh_auth_entity" type="xs:string"/>
+										<xs:element name="card_data_output_cap" type="xs:string"/>
+										<xs:element name="terminal_output_cap" type="xs:string"/>
+										<xs:element name="pin_capture_cap" type="xs:string"/>
+										<xs:element name="pos_entry_mode" type="xs:string"/>
+										<xs:element name="pos_cond_code" type="xs:string"/>
+										<xs:element name="is_completed" type="xs:string"/>
+										<xs:element name="system_trace_audit_number" type="xs:string"/>
+										<xs:element name="external_auth_id" type="xs:string"/>
+										<xs:element name="external_orig_id" type="xs:string"/>
+										<xs:element name="trace_number" type="xs:string"/>
+										<xs:element name="auth_tag_data">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="auth_tag" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="tag_name" type="xs:string"/>
+																<xs:element name="tag_value" type="xs:string"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="additional_amount" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="amount_value" type="xs:string"/>
+										<xs:element name="currency" type="xs:string"/>
+										<xs:element name="amount_type" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="posting_date" type="xs:string"/>
+</xs:schema>

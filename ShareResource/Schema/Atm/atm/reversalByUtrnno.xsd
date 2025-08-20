@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/reversalByUtrnno/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/reversalByUtrnno/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="reversalByUtrnnoRequest" type="agc:reversalByUtrnnoRequestType"/>
+  <xsd:element name="reversalByUtrnnoResponse" type="agg:simpleResponseType"/>
+  <xsd:complexType name="reversalByUtrnnoRequestType">
+    <xsd:sequence>
+      <xsd:element name="utrnno" type="agg:utrnnoType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор транзакции в SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVFE transaction identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

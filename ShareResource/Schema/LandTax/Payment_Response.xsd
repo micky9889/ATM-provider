@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="root">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="reference" type="xs:string"/>
+				<xs:element name="time" type="xs:string"/>
+				<xs:element name="result" type="xs:string"/>
+				<xs:element name="originalmessage" type="xs:string"/>
+				<xs:element name="shouldrevert" type="xs:string"/>
+				<xs:element name="finlinkresponse">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="formid" type="xs:unsignedByte"/>
+							<xs:element name="sn" type="xs:unsignedShort"/>
+							<xs:element name="taxris_barcoce" type="xs:string"/>
+							<xs:element name="payment_receipt" type="xs:unsignedLong"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getCardLimits/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/getCardLimits/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="getCardLimitsRequest" type="agc:getCardLimitsRequestType"/>
+  <xsd:element name="getCardLimitsResponse" type="agc:getCardLimitsResponseType"/>
+  <xsd:complexType name="getCardLimitsRequestType">
+    <xsd:sequence>
+      <xsd:element name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Необходимо указать (номер карты)
+                        или (идентификатор карты) или (последние цифры номера карты и номер телефона) или (маскированный
+                        номер карты и номер мобильного телефона).</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                        allowed: (card number) or (card identifier) or (card number's last digits and mobile phone
+                        number) or (masked card number and mobile phone number).</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getCardLimitsResponseType">
+    <xsd:sequence>
+      <xsd:element name="limits" type="agg:limitsType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Лимиты карты.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card limits.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

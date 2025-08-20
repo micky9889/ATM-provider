@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getCreditStatementReport/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:cre="http://bpc.ru/sv/creditWS/" xmlns:agc="http://www.bpc.ru/apigate/command/getCreditStatementReport/">
+  <xsd:import namespace="http://bpc.ru/sv/creditWS/" schemaLocation="soap_23.xsd"/>
+  <xsd:element name="getCreditStatementReportRequest" type="cre:getCreditStatementRequestType"/>
+  <xsd:element name="getCreditStatementReportResponse" type="cre:getCreditStatementResponseType"/>
+</xsd:schema>

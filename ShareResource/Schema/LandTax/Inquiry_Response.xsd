@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="root">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="result" type="xs:string"/>
+				<xs:element name="time" type="xs:string"/>
+				<xs:element name="landInfo">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="PROV_CD_NM" type="xs:string"/>
+							<xs:element name="LD_OWNR_DST_CD_NM" type="xs:string"/>
+							<xs:element name="LD_OWNR_VLG_CD" type="xs:string"/>
+							<xs:element name="LD_NO" type="xs:string"/>
+							<xs:element name="LD_OWNR_PROV_CD" type="xs:string"/>
+							<xs:element name="VLG_CD" type="xs:string"/>
+							<xs:element name="LD_SIZE" type="xs:string"/>
+							<xs:element name="LD_CERT_NO" type="xs:string"/>
+							<xs:element name="PROV_CD" type="xs:string"/>
+							<xs:element name="LD_CERT_SRNO" type="xs:string"/>
+							<xs:element name="LD_OWNR_DST_CD" type="xs:string"/>
+							<xs:element name="DST_CD_NM" type="xs:string"/>
+							<xs:element name="LD_MAP_NO" type="xs:string"/>
+							<xs:element name="DST_CD" type="xs:string"/>
+							<xs:element name="LD_CERT_ISSU_DD" type="xs:string"/>
+							<xs:element name="LandKind" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="LD_KIND_TP_NM" type="xs:string"/>
+										<xs:element name="LD_CATG_TP_NM" type="xs:string"/>
+										<xs:element name="LD_SIZE" type="xs:string"/>
+										<xs:element name="LD_ZONE_TP_NM" type="xs:string"/>
+										<xs:element name="DTL_NO" type="xs:string"/>
+										<xs:element name="LD_SUB_CATG_TP_NM" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="LD_OWNR_FUL_NM" type="xs:string"/>
+							<xs:element name="VLG_CD_NM" type="xs:string"/>
+							<xs:element name="LD_OWNR_VLG_CD_NM" type="xs:string"/>
+							<xs:element name="LD_OWNR_PROV_CD_NM" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="reference" type="xs:string"/>
+				<xs:element name="landTaxPayments" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="PAID" type="xs:string"/>
+							<xs:element name="TIN" type="xs:string"/>
+							<xs:element name="TAXAMOUNT" type="xs:string"/>
+							<xs:element name="FINEAMOUNT" type="xs:string"/>
+							<xs:element name="ORG_CD" type="xs:string"/>
+							<xs:element name="TRY_RECT_DD" type="xs:string"/>
+							<xs:element name="DETAIL" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="LD_CATG_TP_NM" type="xs:string"/>
+										<xs:element name="LD_SUB_CATG_TP_NM" type="xs:string"/>
+										<xs:element name="LD_KIND_TP_NM" type="xs:string"/>
+										<xs:element name="LD_ZONE_TP_NM" type="xs:string"/>
+										<xs:element name="LD_SIZE" type="xs:string"/>
+										<xs:element name="TAX_RATE" type="xs:string"/>
+										<xs:element name="CAL_TAX_AMT" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="BARCD" type="xs:string"/>
+							<xs:element name="YEAR" type="xs:string"/>
+							<xs:element name="CONF_DD" type="xs:string"/>
+							<xs:element name="TRY_RECT_NO" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

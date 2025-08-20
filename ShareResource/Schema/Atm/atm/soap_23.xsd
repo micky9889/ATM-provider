@@ -1,0 +1,812 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema elementFormDefault="qualified" targetNamespace="http://bpc.ru/sv/creditWS/" xmlns:tns="http://bpc.ru/sv/creditWS/" xmlns="http://www.w3.org/2001/XMLSchema">
+  <complexType name="fault">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="code" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="description" type="string"/>
+    </sequence>
+  </complexType>
+  <complexType name="getCreditStatementRequestType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="inst_id" type="tns:instType"/>
+      <element maxOccurs="1" minOccurs="1" name="account_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="invoice_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="mode" type="tns:modeType"/>
+      <element maxOccurs="1" minOccurs="0" name="lang" type="tns:langType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getInstantCreditStatementRequestType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="inst_id" type="tns:instType"/>
+      <element maxOccurs="1" minOccurs="1" name="account_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="settlement_date" type="dateTime"/>
+      <element maxOccurs="1" minOccurs="0" name="lang" type="tns:langType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getInvoicesRequestType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="inst_id" type="tns:instType"/>
+      <element maxOccurs="1" minOccurs="1" name="account_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="date_from" type="dateTime"/>
+      <element maxOccurs="1" minOccurs="0" name="date_to" type="dateTime"/>
+      <element maxOccurs="1" minOccurs="0" name="export_operations" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" name="mode" type="tns:modeType"/>
+      <element maxOccurs="1" minOccurs="0" name="lang" type="tns:langType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getCreditStatementResponseType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="report" type="tns:reportType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getInstantCreditStatementResponseType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="account_credit_statement" type="tns:statementType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getInvoicesResponseType">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="0" name="report" type="tns:reportType"/>
+    </sequence>
+  </complexType>
+  <complexType name="statementType">
+    <complexContent>
+      <extension base="tns:reportType">
+        <sequence>
+          <element maxOccurs="1" minOccurs="0" name="account" type="tns:accountType"/>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="accountType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="account_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="currency" type="tns:currencyType"/>
+      <element maxOccurs="1" minOccurs="0" name="currency_name" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_type" type="tns:acctType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_status" type="tns:acctStatus"/>
+      <element maxOccurs="1" minOccurs="0" name="inst_id" type="tns:instType"/>
+      <element maxOccurs="1" minOccurs="0" name="inst_name" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="agent_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="customer" type="tns:customerType"/>
+      <element maxOccurs="1" minOccurs="0" name="contract" type="tns:contractType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_flexible_data" type="tns:flexibleDataType"/>
+      <element maxOccurs="1" minOccurs="0" name="invoice_flexible_data" type="tns:flexibleDataType"/>
+    </sequence>
+  </complexType>
+  <complexType name="customerType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="customer_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="customer_category" type="tns:customerCategoryType"/>
+      <element maxOccurs="1" minOccurs="0" name="resident" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" name="customer_relation" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="nationality" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="is_person" type="boolean"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="person" type="tns:personType"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="company" type="tns:companyType"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="contact" type="tns:contactType"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="address" type="tns:addressType"/>
+    </sequence>
+  </complexType>
+  <complexType name="personType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="person_name" type="tns:personNameType"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="identity_card" type="tns:identityType"/>
+    </sequence>
+  </complexType>
+  <complexType name="personNameType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="surname" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="first_name" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="second_name" type="tns:nameType"/>
+    </sequence>
+  </complexType>
+  <complexType name="identityType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="id_type" type="tns:idTypeType"/>
+      <element maxOccurs="1" minOccurs="0" name="id_series" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="id_number" type="tns:nameType"/>
+    </sequence>
+  </complexType>
+  <complexType name="contactType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="contact_type" type="tns:cnttType"/>
+      <element maxOccurs="1" minOccurs="0" name="preferred_lang" type="tns:langType"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="contact_data" type="tns:contactDataType"/>
+    </sequence>
+  </complexType>
+  <complexType name="contactDataType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="commun_method" type="tns:communMethodType"/>
+      <element maxOccurs="1" minOccurs="0" name="commun_address" type="tns:nameType"/>
+    </sequence>
+  </complexType>
+  <complexType name="companyType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="company_name" type="tns:nameType"/>
+    </sequence>
+  </complexType>
+  <complexType name="addressType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="address_type" type="tns:addrType"/>
+      <element maxOccurs="1" minOccurs="0" name="country" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="address_name" type="tns:addressNameType"/>
+    </sequence>
+  </complexType>
+  <complexType name="contractType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="contract_type" type="tns:cntrType"/>
+      <element maxOccurs="1" minOccurs="0" name="product_id" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="contract_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="contract_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="opening_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="closing_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="total_income" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="total_expence" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="overdue" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="overdue_interest" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="interest_sum" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="exceed_limit" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="own_funds" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="invoice_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="due_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="grace_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="penalty_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="available_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="serial_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="invoice_type" type="tns:invoiceType"/>
+      <element maxOccurs="1" minOccurs="0" name="total_amount_due" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="min_amount_due" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="overdraft" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="aging_period" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" name="day_past_due" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" name="is_mad_paid" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" name="is_tad_paid" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" name="total_mad_payments" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="total_tad_payments" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="customer_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_currency" type="tns:currencyType"/>
+      <element maxOccurs="1" minOccurs="0" name="customer_name" type="tns:customerNameType"/>
+      <element maxOccurs="1" minOccurs="0" name="card_number" type="tns:cardNumberType"/>
+      <element maxOccurs="1" minOccurs="0" name="card_mask" type="tns:cardNumberType"/>
+      <element maxOccurs="1" minOccurs="0" name="network_id" type="tns:networkType"/>
+      <element maxOccurs="1" minOccurs="0" name="delivery_address" type="tns:addressNameType"/>
+      <element maxOccurs="1" minOccurs="0" name="credit_limit" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="incoming_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="payment_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="expense_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="interest_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="fee_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="hold_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="deposit_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="outgoing_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="loyalty_incoming" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="loyalty_earned" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="loyalty_spent" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="loyalty_expired" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="loyalty_outgoing" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="total_dpp_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="dpp_incoming_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="dpp_outgoing_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="total_instalment_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="delivery_method" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_flexible_data" type="tns:flexibleDataType"/>
+      <element maxOccurs="1" minOccurs="0" name="invoice_flexible_data" type="tns:flexibleDataType"/>
+      <element maxOccurs="1" minOccurs="0" name="operations" type="tns:operationsType"/>
+    </sequence>
+  </complexType>
+  <complexType name="reportType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="customer_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_currency" type="tns:currencyType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_status" type="tns:acctStatus"/>
+      <element maxOccurs="1" minOccurs="0" name="customer_name" type="tns:customerNameType"/>
+      <element maxOccurs="1" minOccurs="0" name="card_number" type="tns:cardNumberType"/>
+      <element maxOccurs="1" minOccurs="0" name="card_mask" type="tns:cardNumberType"/>
+      <element maxOccurs="1" minOccurs="0" name="network_id" type="tns:networkType"/>
+      <element maxOccurs="1" minOccurs="0" name="delivery_address" type="tns:addressNameType"/>
+      <element maxOccurs="1" minOccurs="0" name="credit_limit" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="incoming_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="payment_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="expense_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="interest_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="fee_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="own_funds" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="hold_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="deposit_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="outgoing_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="loyalty_incoming" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="loyalty_earned" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="loyalty_spent" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="loyalty_expired" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="loyalty_outgoing" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="total_dpp_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="dpp_incoming_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="dpp_outgoing_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="total_instalment_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="is_mad_paid" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" name="is_tad_paid" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" name="delivery_method" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_flexible_data" type="tns:flexibleDataType"/>
+      <element maxOccurs="1" minOccurs="0" name="invoice_flexible_data" type="tns:flexibleDataType"/>
+      <element maxOccurs="1" minOccurs="0" name="operations" type="tns:operationsType"/>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="invoice_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="due_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="grace_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="penalty_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="available_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="serial_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="invoice_type" type="tns:invoiceType"/>
+      <element maxOccurs="1" minOccurs="0" name="total_amount_due" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="min_amount_due" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="aging_period" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" name="day_past_due" type="integer"/>
+    </sequence>
+  </complexType>
+  <complexType name="operationType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="oper_id" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="oper_type" type="tns:operType"/>
+      <element maxOccurs="1" minOccurs="0" name="oper_description" type="tns:descriptionType"/>
+      <element maxOccurs="1" minOccurs="0" name="debt_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="merchant_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="card_mask" type="tns:cardNumberType"/>
+      <element maxOccurs="1" minOccurs="0" name="card_number" type="tns:cardNumberType"/>
+      <element maxOccurs="1" minOccurs="0" name="card_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="posting_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="oper_date" type="dateTime"/>
+      <element maxOccurs="1" minOccurs="0" name="oper_currency" type="tns:currencyType"/>
+      <element maxOccurs="1" minOccurs="0" name="oper_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="credit_oper_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="debit_oper_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="overdraft_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="repayment_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="interest_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="oper_type_interest" type="integer"/>
+    </sequence>
+  </complexType>
+  <complexType name="operationsType">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="0" name="operation" type="tns:operationType"/>
+    </sequence>
+  </complexType>
+  <complexType name="flexibleDataType">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="1" name="flexible_data" type="tns:flexibleFieldType"/>
+    </sequence>
+  </complexType>
+  <complexType name="flexibleFieldType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="field_name" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="field_value" type="tns:nameType"/>
+    </sequence>
+  </complexType>
+  <complexType name="addressNameType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="country" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="region" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="city" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="street" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="house" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="apartment" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="postal_code" type="tns:nameType"/>
+    </sequence>
+  </complexType>
+  <complexType name="customerNameType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="surname" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="first_name" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="second_name" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="person_title" type="tns:nameType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getCreditInfoRequestType">
+    <sequence>
+      <choice maxOccurs="1" minOccurs="1">
+        <element maxOccurs="1" minOccurs="1" name="account_id" type="long"/>
+        <sequence>
+          <element maxOccurs="1" minOccurs="1" name="account_number" type="string"/>
+          <element maxOccurs="1" minOccurs="1" name="inst_id" type="tns:instType"/>
+        </sequence>
+      </choice>
+      <element maxOccurs="1" minOccurs="1" name="payoff_date" type="dateTime"/>
+    </sequence>
+  </complexType>
+  <complexType name="getCreditInfoResponseType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="due_balance" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="not_charged_interests" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="closing_balance" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="own_funds_balance" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="unsettled_amount" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="cumulative_interest_due" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="cumulative_interest_overdue" type="string"/>
+    </sequence>
+  </complexType>
+  <complexType name="closeCreditResponseType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="result" type="string"/>
+    </sequence>
+  </complexType>
+  <complexType name="valueCycleType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="cycle_length_type" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="1" name="cycle_length" type="tns:shortIdType"/>
+      <element maxOccurs="1" minOccurs="0" name="cycle_trunc_type" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="0" name="workdays_only">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0"/>
+            <maxInclusive value="1"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="shift" type="tns:shiftType"/>
+    </sequence>
+  </complexType>
+  <complexType name="valueLimitType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="limit_sum_value" type="int"/>
+      <element maxOccurs="1" minOccurs="0" name="limit_count_value" type="nonNegativeInteger"/>
+      <element maxOccurs="1" minOccurs="0" name="limit_check_type">
+        <simpleType>
+          <restriction base="tns:symbolCode8Type">
+            <enumeration value="LCHT0001">
+              <!--Both thresholds are exceeded (sum and count)-->
+            </enumeration>
+            <enumeration value="LCHT0002">
+              <!--One of the thresholds is exceeded (sum or count)-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="currency" type="tns:currencyType"/>
+      <element maxOccurs="1" minOccurs="0" name="limit_base" type="tns:symbolCode8Type"/>
+      <element maxOccurs="1" minOccurs="0" name="limit_rate" type="decimal"/>
+      <element maxOccurs="1" minOccurs="0" name="value_cycle" type="tns:valueCycleType"/>
+    </sequence>
+  </complexType>
+  <complexType name="shiftType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="shift_type">
+        <simpleType>
+          <restriction base="string">
+            <enumeration value="CSHTENDM">
+              <!--End of month-->
+            </enumeration>
+            <enumeration value="CSHTMDAY">
+              <!--Shift to exact day of month-->
+            </enumeration>
+            <enumeration value="CSHTPERD">
+              <!--Shift by period-->
+            </enumeration>
+            <enumeration value="CSHTWDAY">
+              <!--Shift to exact day of week-->
+            </enumeration>
+            <enumeration value="CSHTWRKD">
+              <!--Shift to certain workday-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="shift_priority" type="tns:shortIdType"/>
+      <element maxOccurs="1" minOccurs="1" name="shift_sign">
+        <simpleType>
+          <restriction base="int">
+            <enumeration value="1"/>
+            <!--Forward-->
+            <enumeration value="-1"/>
+            <!--Backward-->
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="shift_length_type" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="1" name="shift_length" type="tns:shortIdType"/>
+    </sequence>
+  </complexType>
+  <complexType name="attributeValueType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="attribute_name" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <choice maxOccurs="1" minOccurs="0">
+        <element name="value_char" type="string"/>
+        <element name="value_num" type="decimal"/>
+        <element name="value_date" type="date"/>
+        <element name="value_cycle" type="tns:valueCycleType"/>
+        <element name="value_limit" type="tns:valueLimitType"/>
+        <element name="value_fee" type="tns:valueFeeType"/>
+      </choice>
+      <element maxOccurs="1" minOccurs="0" name="modifier_flag" type="tns:boolType"/>
+      <element maxOccurs="1" minOccurs="0" name="definition_level" type="tns:symbolCode8Type"/>
+      <element maxOccurs="1" minOccurs="0" name="entity_type" type="tns:symbolCode8Type"/>
+      <element maxOccurs="1" minOccurs="0" name="object_id" type="tns:shortIdType"/>
+      <element maxOccurs="1" minOccurs="0" name="object_number" type="string"/>
+    </sequence>
+  </complexType>
+  <complexType name="productServiceNameType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="name" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="description" type="tns:descriptionType"/>
+    </sequence>
+    <attribute name="language" type="tns:langType" use="required"/>
+  </complexType>
+  <complexType name="productServiceType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="service_number" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="service_type_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="service_status" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="1" name="min_count" type="tns:shortIdType"/>
+      <element maxOccurs="1" minOccurs="1" name="max_count" type="tns:shortIdType"/>
+      <element maxOccurs="999" minOccurs="0" name="service_name" type="tns:productServiceNameType"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="attribute_value" type="tns:attributeValueType"/>
+    </sequence>
+  </complexType>
+  <complexType name="dppSchemeType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="campaign_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="1" name="campaign_number" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="1" name="campaign_name" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="campaign_description" type="string"/>
+      <element maxOccurs="1" minOccurs="1" name="campaign_type" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="1" name="campaign_category" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="date"/>
+      <element maxOccurs="1" minOccurs="1" name="inst_id" type="tns:instType"/>
+      <element maxOccurs="1" minOccurs="1" name="seq_number" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="cycle_id" type="tns:idType"/>
+    </sequence>
+  </complexType>
+  <complexType name="campaignType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="campaign_number" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="1" name="campaign_name">
+        <complexType>
+          <sequence>
+            <element maxOccurs="1" minOccurs="1" name="campaign_short_name" type="string"/>
+          </sequence>
+          <attribute name="language" type="tns:langType"/>
+        </complexType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="start_date" type="dateTime"/>
+      <element maxOccurs="1" minOccurs="0" name="end_date" type="dateTime"/>
+      <element maxOccurs="1" minOccurs="1" name="campaign_type" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="1" name="campaign_category" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="1" name="product_service" type="tns:productServiceType"/>
+    </sequence>
+  </complexType>
+  <complexType name="campaignsType">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="0" name="campaign" type="tns:campaignType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getDppRequestType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="account_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="1" name="inst_id" type="tns:instType"/>
+      <element maxOccurs="1" minOccurs="0" name="card_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="card_number" type="tns:cardNumberType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getDppResponseType">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="0" name="dpp" type="tns:dppType"/>
+    </sequence>
+  </complexType>
+  <complexType name="dppType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="1" name="oper_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="1" name="account_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="1" name="card_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="product_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="1" name="inst_id" type="tns:instType"/>
+      <element maxOccurs="1" minOccurs="0" name="oper_type" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="1" name="oper_date" type="dateTime"/>
+      <element maxOccurs="1" minOccurs="1" name="dpp_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="1" name="dpp_currency" type="tns:currencyType"/>
+      <element maxOccurs="1" minOccurs="1" name="status" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="0" name="oper_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="oper_currency" type="tns:currencyType"/>
+      <element maxOccurs="1" minOccurs="0" name="installment_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="interest_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="installment_initial" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="installment_total" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="installment_billed" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="next_installment_date" type="dateTime"/>
+      <element maxOccurs="1" minOccurs="0" name="debt_balance" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="reg_oper_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="posting_date" type="dateTime"/>
+      <element maxOccurs="1" minOccurs="0" name="campaign_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="campaign_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="calc_algorithm" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="0" name="interest_fee_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="annual_interest_rate" type="decimal"/>
+      <element maxOccurs="1" minOccurs="0" name="additional_fee_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="annual_additional_rate" type="decimal"/>
+    </sequence>
+  </complexType>
+  <complexType name="getInstallmentsRequestType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="dpp_id" type="tns:idType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getInstallmentsResponseType">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="0" name="installment" type="tns:installmentType"/>
+    </sequence>
+  </complexType>
+  <complexType name="installmentType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="1" name="installment_number" type="int"/>
+      <element maxOccurs="1" minOccurs="1" name="installment_date" type="dateTime"/>
+      <element maxOccurs="1" minOccurs="1" name="installment_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="interest_amount" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="installment_fee" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="installment_principal" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="0" name="principal_remainder" type="tns:amountType"/>
+      <element maxOccurs="1" minOccurs="1" name="is_billed" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" name="acceleration_type" type="tns:dictType"/>
+      <element maxOccurs="1" minOccurs="0" name="acceleration_reason" type="tns:dictType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getDppSchemesRequestType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="inst_id" type="tns:instType"/>
+      <choice>
+        <element name="product_id" type="long"/>
+        <element name="product_number" type="string"/>
+      </choice>
+      <element maxOccurs="1" minOccurs="0" name="effective_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="lang" type="tns:langType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getDppSchemesResponseType">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="0" name="dpp_scheme" type="tns:dppSchemeType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getDppSchemeDataRequestType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="inst_id" type="tns:instType"/>
+      <choice>
+        <element name="product_id" type="long"/>
+        <element name="product_number" type="string"/>
+      </choice>
+      <element maxOccurs="1" minOccurs="0" name="campaign_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="campaign_number" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="effective_date" type="date"/>
+      <element maxOccurs="1" minOccurs="0" name="lang" type="tns:langType"/>
+    </sequence>
+  </complexType>
+  <complexType name="getDppSchemeDataResponseType">
+    <sequence>
+      <element minOccurs="0" name="campaigns" type="tns:campaignsType"/>
+    </sequence>
+  </complexType>
+  <complexType name="isOperationBilledRequestType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="oper_id" type="tns:idType"/>
+      <element maxOccurs="1" minOccurs="0" name="inst_id" type="tns:instType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_number" type="tns:nameType"/>
+      <element maxOccurs="1" minOccurs="0" name="account_id" type="tns:idType"/>
+    </sequence>
+  </complexType>
+  <complexType name="isOperationBilledResponseType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="is_billed" type="boolean"/>
+    </sequence>
+  </complexType>
+  <complexType name="valueFeeType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="1" name="fee_rate_calc">
+        <simpleType>
+          <restriction base="string">
+            <enumeration value="FEEM0001">
+              <!--Percentage value-->
+            </enumeration>
+            <enumeration value="FEEM0002">
+              <!--Fixed value-->
+            </enumeration>
+            <enumeration value="FEEM0003">
+              <!--Minimum between percent and fixed value-->
+            </enumeration>
+            <enumeration value="FEEM0004">
+              <!--Maximum between percent and fixed value-->
+            </enumeration>
+            <enumeration value="FEEM0005">
+              <!--Sum of percent and fixed value-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="fee_base_calc">
+        <simpleType>
+          <restriction base="string">
+            <enumeration value="FEEB0001">
+              <!--Incoming amount-->
+            </enumeration>
+            <enumeration value="FEEB0002">
+              <!--Difference between incoming amount and lower threshold-->
+            </enumeration>
+            <enumeration value="FEEB0003">
+              <!--Lower threshold-->
+            </enumeration>
+            <enumeration value="FEEB0004">
+              <!--Tired basis-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+      <element maxOccurs="1" minOccurs="1" name="currency" type="tns:currencyType"/>
+      <element maxOccurs="unbounded" minOccurs="1" name="tier" type="tns:fee_tier"/>
+      <element maxOccurs="1" minOccurs="0" name="value_limit" type="tns:valueLimitType"/>
+      <element maxOccurs="1" minOccurs="0" name="value_cycle" type="tns:valueCycleType"/>
+    </sequence>
+  </complexType>
+  <complexType name="fee_tier">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="fixed_rate" type="long"/>
+      <element maxOccurs="1" minOccurs="0" name="percent_rate" type="float"/>
+      <element maxOccurs="1" minOccurs="0" name="min_value" type="long"/>
+      <element maxOccurs="1" minOccurs="0" name="max_value" type="long"/>
+      <element maxOccurs="1" minOccurs="0" name="length_type" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="sum_threshold" type="long"/>
+      <element maxOccurs="1" minOccurs="0" name="count_threshold" type="long"/>
+      <element maxOccurs="1" minOccurs="0" name="length_type_algorithm">
+        <simpleType>
+          <restriction base="string">
+            <enumeration value="NDYR0001">
+              <!--The actual quantity-->
+            </enumeration>
+            <enumeration value="NDYR0002">
+              <!--365 days-->
+            </enumeration>
+            <enumeration value="NDYR0003">
+              <!--360 days-->
+            </enumeration>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+  <simpleType name="idTypeType">
+    <restriction base="tns:dictType">
+      <pattern value="IDTP([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="communMethodType">
+    <restriction base="tns:dictType">
+      <pattern value="CMNM([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="cnttType">
+    <restriction base="tns:dictType">
+      <pattern value="CNTT([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="addrType">
+    <restriction base="tns:dictType">
+      <pattern value="ADTP([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="customerCategoryType">
+    <restriction base="tns:dictType">
+      <pattern value="CCTG([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="cntrType">
+    <restriction base="tns:dictType">
+      <pattern value="CNTP([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="acctType">
+    <restriction base="tns:dictType">
+      <pattern value="ACTP([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="acctStatus">
+    <restriction base="tns:dictType">
+      <pattern value="ACST([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="operType">
+    <restriction base="tns:dictType">
+      <pattern value="OPTP([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="invoiceType">
+    <restriction base="tns:dictType">
+      <pattern value="IVTP([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="modeType">
+    <restriction base="tns:dictType">
+      <pattern value="CRMD([A-Z0-9])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="langType">
+    <restriction base="tns:dictType">
+      <pattern value="LANG([A-Z])+"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="idType">
+    <restriction base="long">
+      <minInclusive value="0"/>
+      <maxInclusive value="9999999999999999"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="amountType">
+    <restriction base="decimal"/>
+  </simpleType>
+  <simpleType name="instType">
+    <restriction base="int">
+      <minInclusive value="1000"/>
+      <maxInclusive value="9999"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="networkType">
+    <restriction base="int">
+      <minInclusive value="1"/>
+      <maxInclusive value="9999"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="descriptionType">
+    <restriction base="string">
+      <minLength value="1"/>
+      <maxLength value="4000"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="cardNumberType">
+    <restriction base="string">
+      <minLength value="10"/>
+      <maxLength value="32"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="nameType">
+    <restriction base="string">
+      <minLength value="0"/>
+      <maxLength value="200"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="currencyType">
+    <restriction base="string">
+      <length value="3"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="dictType">
+    <restriction base="string">
+      <minLength value="5"/>
+      <maxLength value="8"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="symbolCode8Type">
+    <restriction base="string">
+      <length value="8"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="shortIdType">
+    <restriction base="int">
+      <minInclusive value="0"/>
+      <maxInclusive value="99999999"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="amountValueType">
+    <restriction base="long">
+      <minInclusive value="0"/>
+      <maxInclusive value="9999999999999999"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="boolType">
+    <restriction base="int">
+      <minInclusive value="0"/>
+      <maxInclusive value="1"/>
+    </restriction>
+  </simpleType>
+</schema>

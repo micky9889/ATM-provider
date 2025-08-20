@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:ns="http://www.bpc.ru/apigate/command/getCardData/" xmlns:pfx14="http://www.bpc.ru/apigate/command/setTransactionSchemeAdditions/" xmlns:pfx13="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/TransferInternal_reqGW.xsd" xmlns:pfx12="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atmFault.xsd" xmlns:pfx11="http://sv.bpc.in/SVAP/iss" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:pfx10="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/test.xsd" xmlns:pfx5="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/CardInput.xsd" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:pfx4="http://ws.pg.fis.com" xmlns:pfx3="http://services.laotel.com/" xmlns:pfx2="http://www.bpc.ru/apigate/general/" xmlns:pfx9="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/getCreditStatementResponse_format.xsd" xmlns:pfx8="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/unlockCardResponse_fomat.xsd" xmlns:pfx7="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/unlockCardRespone.xsd" xmlns:pfx6="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/getCardDataResponse_Format.xsd" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns5="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns6="http://schemas.tibco.com/bw/plugins/http/5.0/cio" xmlns:pfx="http://www.bpc.ru/apigate-v1/" xmlns:ns7="http://schemas.tibco.com/bw/plugins/http/5.0/httpExceptions" xmlns:ns2="http://www.tibco.com/namespaces/tnt/plugins/json" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns1="http://xmlns.tibco.com/encodings/mime" xmlns:ns4="http://www.bpc.ru/apigate/command/getCreditStatement/" xmlns:ns3="http://www.bpc.ru/apigate/command/activateCard/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/CardInput.xsd"/>
+    <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="/ShareResource/Schema/Atm/atm/card/card_respone.xsd"/>
+    <xsd:import namespace="http://www.bpc.ru/apigate/command/getCardData/" schemaLocation="/ShareResource/Schema/Atm/atm/getCardData.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/getCardDataResponse_Format.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/getCardDataResponse_Format.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/unlockCardRespone.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/unlockCardRespone.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/unlockCardResponse_fomat.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/unlockCardResponse_fomat.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/getCreditStatementResponse_format.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/getCreditStatementResponse_format.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/test.xsd" schemaLocation="/ShareResource/Schema/test.xsd"/>
+    <xsd:import namespace="http://sv.bpc.in/SVAP/iss" schemaLocation="/ShareResource/Schema/Atm/atm/soap_30.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/TransferInternal_reqGW.xsd" schemaLocation="/ShareResource/Schema/Atm/TransferInternal_reqGW.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atmFault.xsd" schemaLocation="/ShareResource/Schema/Atm/atmFault.xsd"/>
+    <xsd:import namespace="http://www.bpc.ru/apigate/command/setTransactionSchemeAdditions/" schemaLocation="/ShareResource/Schema/Atm/atm/setTransactionSchemeAdditions.xsd"/>
+    <xsd:import namespace="http://www.bpc.ru/apigate/command/getCreditStatement/" schemaLocation="/ShareResource/Schema/Atm/atm_via_Http/Schema.xsd"/>
+    <wsdl:import namespace="http://www.bpc.ru/apigate-v1/" location="/ShareResource/WSDL/ATM_APIv2.wsdl"/>
+    <pd:name>Function/ATM/Card/getCreditStatement.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="In">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="InStr" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>46</pd:startX>
+    <pd:startY>204</pd:startY>
+    <pd:returnBindings>
+        <Out>
+            <errorDes>
+                <xsl:value-of select="$Respone/root/ERRORDESC"/>
+            </errorDes>
+            <xsl:if test="$Respone/root/DATA">
+                <data>
+                    <xsl:value-of select="$Respone/root/DATA"/>
+                </data>
+            </xsl:if>
+            <errorCode>
+                <xsl:value-of select="$Respone/root/ERRORCODE"/>
+            </errorCode>
+        </Out>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="Out">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="errorDes" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="data" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="errorCode" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>1175</pd:endX>
+    <pd:endY>204</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <Respone>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="ERRORCODE" type="xsd:string"/>
+                        <xsd:element name="ERRORDESC" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DATA" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Respone>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1734593296165</pd:targetNamespace>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1053</pd:x>
+        <pd:y>468</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'01'"/>
+                </ERRORCODE>
+                <ERRORDESC>
+                    <xsl:value-of select="concat('{&quot;errorDesc&quot;:',' &quot;', $Catch/exceptiondata/*,' &quot; ',&quot;}&quot;)"/>
+                </ERRORDESC>
+                <DATA>
+                    <xsl:value-of select="concat('{&quot;errorDesc&quot;:',' &quot;', $Catch/exceptiondata/*,' &quot; ',&quot;}&quot;)"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1025</pd:x>
+        <pd:y>201</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'00'"/>
+                </ERRORCODE>
+                <ERRORDESC>
+                    <xsl:value-of select="'SUCCESS'"/>
+                </ERRORDESC>
+                <DATA>
+                    <xsl:value-of select="tib:substring-before-last(substring-after($Render-JSON/ns2:ActivityOutputClass/jsonString, &quot;:&quot;), &quot;}&quot;)"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>173</pd:x>
+        <pd:y>58</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'04'"/>
+                </ERRORCODE>
+                <ERRORDESC>
+                    <xsl:value-of select="'BAD REQUEST'"/>
+                </ERRORDESC>
+                <DATA>
+                    <xsl:value-of select="concat('{&quot;errorDesc&quot;:',' &quot;', &quot;04 BAD REQUEST&quot;,' &quot; ',&quot;}&quot;)"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-2">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>889</pd:x>
+        <pd:y>339</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'01'"/>
+                </ERRORCODE>
+                <ERRORDESC>
+                    <xsl:value-of select="concat('{&quot;errorDes&quot;:',' &quot;', concat($Parse-XML-1/Envelope/Body/Fault/detail/serviceLevelFault/errorCode, '-',$Parse-XML-1/Envelope/Body/Fault/faultstring ),' &quot; ',&quot;}&quot;)"/>
+                </ERRORDESC>
+                <DATA>
+                    <xsl:value-of select="$Render-JSON-1/ns2:ActivityOutputClass/jsonString"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Java Code-Remove-namespace">
+        <pd:type>com.tibco.plugin.java.JavaActivity</pd:type>
+        <pd:resourceType>ae.javapalette.javaActivity</pd:resourceType>
+        <pd:x>614</pd:x>
+        <pd:y>200</pd:y>
+        <config>
+            <fileName>getCreditStatementJavaCodeRemovenamespace</fileName>
+            <packageName>Function.ATM.Card.getCreditStatement</packageName>
+            <fullsource>package Function.ATM.Card.getCreditStatement;
+import java.util.*;
+import java.io.*;
+public class getCreditStatementJavaCodeRemovenamespace{
+/****** START SET/GET METHOD, DO NOT MODIFY *****/
+	protected String InputXML = "";
+	protected String OutputXML = "";
+	public String getInputXML() {
+		return InputXML;
+	}
+	public void setInputXML(String val) {
+		InputXML = val;
+	}
+	public String getOutputXML() {
+		return OutputXML;
+	}
+	public void setOutputXML(String val) {
+		OutputXML = val;
+	}
+/****** END SET/GET METHOD, DO NOT MODIFY *****/
+	public getCreditStatementJavaCodeRemovenamespace() {
+	}
+	public void invoke() throws Exception {
+	 if (InputXML == null || InputXML.isEmpty()) {
+            throw new Exception("Input XML is null or empty!");
+        }
+    OutputXML = removeNamespaces(InputXML);
+
+/* Available Variables: DO NOT MODIFY
+	In  : String InputXML
+	Out : String OutputXML
+* Available Variables: DO NOT MODIFY *****/
+
+}
+  private String removeNamespaces(String xml) {
+        return xml.replaceAll("xmlns[^\"]+\"[^\"]+\"", "")  // Remove xmlns attributes
+                  .replaceAll("(&lt;)(\\w+:)(\\w+)", "&lt;$3")    // Remove namespace prefixes in opening tags
+                  .replaceAll("(&lt;/)(\\w+:)(\\w+)", "&lt;/$3"); // Remove namespace prefixes in closing tags
+    }
+}
+</fullsource>
+            <inputData>
+                <row>
+                    <fieldName>InputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </inputData>
+            <outputData>
+                <row>
+                    <fieldName>OutputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </outputData>
+            <byteCode>
+                <class>
+                    <name>getCreditStatementJavaCodeRemovenamespace</name>
+                    <byteCode>yv66vgAAADMAPQkAEAAmCQAQACcKABEAKAgAKQoAKgArBwAsCAAtCgAGAC4KABAALwgAMAoAKgAxCAAyCAAzCAA0CAA1BwA2BwA3AQAISW5wdXRYTUwBABJMamF2YS9sYW5nL1N0cmluZzsBAAlPdXRwdXRYTUwBAAtnZXRJbnB1dFhNTAEAFCgpTGphdmEvbGFuZy9TdHJpbmc7AQAEQ29kZQEAD0xpbmVOdW1iZXJUYWJsZQEAC3NldElucHV0WE1MAQAVKExqYXZhL2xhbmcvU3RyaW5nOylWAQAMZ2V0T3V0cHV0WE1MAQAMc2V0T3V0cHV0WE1MAQAGPGluaXQ+AQADKClWAQAGaW52b2tlAQANU3RhY2tNYXBUYWJsZQEACkV4Y2VwdGlvbnMBABByZW1vdmVOYW1lc3BhY2VzAQAmKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZzsBAApTb3VyY2VGaWxlAQAuZ2V0Q3JlZGl0U3RhdGVtZW50SmF2YUNvZGVSZW1vdmVuYW1lc3BhY2UuamF2YQwAEgATDAAUABMMAB0AHgEAAAcAOAwAOQA6AQATamF2YS9sYW5nL0V4Y2VwdGlvbgEAG0lucHV0IFhNTCBpcyBudWxsIG9yIGVtcHR5IQwAHQAaDAAiACMBABF4bWxuc1teIl0rIlteIl0rIgwAOwA8AQAOKDwpKFx3KzopKFx3KykBAAM8JDMBAA8oPC8pKFx3KzopKFx3KykBAAQ8LyQzAQBORnVuY3Rpb24vQVRNL0NhcmQvZ2V0Q3JlZGl0U3RhdGVtZW50L2dldENyZWRpdFN0YXRlbWVudEphdmFDb2RlUmVtb3ZlbmFtZXNwYWNlAQAQamF2YS9sYW5nL09iamVjdAEAEGphdmEvbGFuZy9TdHJpbmcBAAdpc0VtcHR5AQADKClaAQAKcmVwbGFjZUFsbAEAOChMamF2YS9sYW5nL1N0cmluZztMamF2YS9sYW5nL1N0cmluZzspTGphdmEvbGFuZy9TdHJpbmc7ACEAEAARAAAAAgAEABIAEwAAAAQAFAATAAAABwABABUAFgABABcAAAAdAAEAAQAAAAUqtAABsAAAAAEAGAAAAAYAAQAAAAkAAQAZABoAAQAXAAAAIgACAAIAAAAGKiu1AAGxAAAAAQAYAAAACgACAAAADAAFAA0AAQAbABYAAQAXAAAAHQABAAEAAAAFKrQAArAAAAABABgAAAAGAAEAAAAPAAEAHAAaAAEAFwAAACIAAgACAAAABiortQACsQAAAAEAGAAAAAoAAgAAABIABQATAAEAHQAeAAEAFwAAADUAAgABAAAAESq3AAMqEgS1AAEqEgS1AAKxAAAAAQAYAAAAEgAEAAAAFQAEAAYACgAHABAAFgABAB8AHgACABcAAABWAAMAAQAAACgqtAABxgANKrQAAbYABZkADbsABlkSB7cACL8qKiq0AAG3AAm1AAKxAAAAAgAYAAAAEgAEAAAAGAARABkAGwAbACcAIgAgAAAABAACEQkAIQAAAAQAAQAGAAIAIgAjAAEAFwAAAC8AAwACAAAAFysSChIEtgALEgwSDbYACxIOEg+2AAuwAAAAAQAYAAAABgABAAAAJAABACQAAAACACU=</byteCode>
+                </class>
+            </byteCode>
+        </config>
+        <pd:inputBindings>
+            <javaCodeActivityInput>
+                <xsl:if test="$Send-HTTP-Request/RequestActivityOutput/asciiContent">
+                    <InputXML>
+                        <xsl:value-of select="$Send-HTTP-Request/RequestActivityOutput/asciiContent"/>
+                    </InputXML>
+                </xsl:if>
+            </javaCodeActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Java-Code-Remove-namespace-1">
+        <pd:type>com.tibco.plugin.java.JavaActivity</pd:type>
+        <pd:resourceType>ae.javapalette.javaActivity</pd:resourceType>
+        <pd:x>466</pd:x>
+        <pd:y>335</pd:y>
+        <config>
+            <fileName>getCreditStatementJavaCodeRemovenamespace1</fileName>
+            <packageName>Function.ATM.Card.getCreditStatement</packageName>
+            <fullsource>package Function.ATM.Card.getCreditStatement;
+import java.util.*;
+import java.io.*;
+public class getCreditStatementJavaCodeRemovenamespace1{
+/****** START SET/GET METHOD, DO NOT MODIFY *****/
+	protected String InputXML = "";
+	protected String OutputXML = "";
+	public String getInputXML() {
+		return InputXML;
+	}
+	public void setInputXML(String val) {
+		InputXML = val;
+	}
+	public String getOutputXML() {
+		return OutputXML;
+	}
+	public void setOutputXML(String val) {
+		OutputXML = val;
+	}
+/****** END SET/GET METHOD, DO NOT MODIFY *****/
+	public getCreditStatementJavaCodeRemovenamespace1() {
+	}
+	public void invoke() throws Exception {
+	 if (InputXML == null || InputXML.isEmpty()) {
+            throw new Exception("Input XML is null or empty!");
+        }
+    OutputXML = removeNamespaces(InputXML);
+
+/* Available Variables: DO NOT MODIFY
+	In  : String InputXML
+	Out : String OutputXML
+* Available Variables: DO NOT MODIFY *****/
+
+}
+  private String removeNamespaces(String xml) {
+        return xml.replaceAll("xmlns[^\"]+\"[^\"]+\"", "")  // Remove xmlns attributes
+                  .replaceAll("(&lt;)(\\w+:)(\\w+)", "&lt;$3")    // Remove namespace prefixes in opening tags
+                  .replaceAll("(&lt;/)(\\w+:)(\\w+)", "&lt;/$3"); // Remove namespace prefixes in closing tags
+    }
+}
+</fullsource>
+            <inputData>
+                <row>
+                    <fieldName>InputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </inputData>
+            <outputData>
+                <row>
+                    <fieldName>OutputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </outputData>
+            <byteCode>
+                <class>
+                    <name>getCreditStatementJavaCodeRemovenamespace1</name>
+                    <byteCode>yv66vgAAADMAPQkAEAAmCQAQACcKABEAKAgAKQoAKgArBwAsCAAtCgAGAC4KABAALwgAMAoAKgAxCAAyCAAzCAA0CAA1BwA2BwA3AQAISW5wdXRYTUwBABJMamF2YS9sYW5nL1N0cmluZzsBAAlPdXRwdXRYTUwBAAtnZXRJbnB1dFhNTAEAFCgpTGphdmEvbGFuZy9TdHJpbmc7AQAEQ29kZQEAD0xpbmVOdW1iZXJUYWJsZQEAC3NldElucHV0WE1MAQAVKExqYXZhL2xhbmcvU3RyaW5nOylWAQAMZ2V0T3V0cHV0WE1MAQAMc2V0T3V0cHV0WE1MAQAGPGluaXQ+AQADKClWAQAGaW52b2tlAQANU3RhY2tNYXBUYWJsZQEACkV4Y2VwdGlvbnMBABByZW1vdmVOYW1lc3BhY2VzAQAmKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZzsBAApTb3VyY2VGaWxlAQAvZ2V0Q3JlZGl0U3RhdGVtZW50SmF2YUNvZGVSZW1vdmVuYW1lc3BhY2UxLmphdmEMABIAEwwAFAATDAAdAB4BAAAHADgMADkAOgEAE2phdmEvbGFuZy9FeGNlcHRpb24BABtJbnB1dCBYTUwgaXMgbnVsbCBvciBlbXB0eSEMAB0AGgwAIgAjAQAReG1sbnNbXiJdKyJbXiJdKyIMADsAPAEADig8KShcdys6KShcdyspAQADPCQzAQAPKDwvKShcdys6KShcdyspAQAEPC8kMwEAT0Z1bmN0aW9uL0FUTS9DYXJkL2dldENyZWRpdFN0YXRlbWVudC9nZXRDcmVkaXRTdGF0ZW1lbnRKYXZhQ29kZVJlbW92ZW5hbWVzcGFjZTEBABBqYXZhL2xhbmcvT2JqZWN0AQAQamF2YS9sYW5nL1N0cmluZwEAB2lzRW1wdHkBAAMoKVoBAApyZXBsYWNlQWxsAQA4KExqYXZhL2xhbmcvU3RyaW5nO0xqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZzsAIQAQABEAAAACAAQAEgATAAAABAAUABMAAAAHAAEAFQAWAAEAFwAAAB0AAQABAAAABSq0AAGwAAAAAQAYAAAABgABAAAACQABABkAGgABABcAAAAiAAIAAgAAAAYqK7UAAbEAAAABABgAAAAKAAIAAAAMAAUADQABABsAFgABABcAAAAdAAEAAQAAAAUqtAACsAAAAAEAGAAAAAYAAQAAAA8AAQAcABoAAQAXAAAAIgACAAIAAAAGKiu1AAKxAAAAAQAYAAAACgACAAAAEgAFABMAAQAdAB4AAQAXAAAANQACAAEAAAARKrcAAyoSBLUAASoSBLUAArEAAAABABgAAAASAAQAAAAVAAQABgAKAAcAEAAWAAEAHwAeAAIAFwAAAFYAAwABAAAAKCq0AAHGAA0qtAABtgAFmQANuwAGWRIHtwAIvyoqKrQAAbcACbUAArEAAAACABgAAAASAAQAAAAYABEAGQAbABsAJwAiACAAAAAEAAIRCQAhAAAABAABAAYAAgAiACMAAQAXAAAALwADAAIAAAAXKxIKEgS2AAsSDBINtgALEg4SD7YAC7AAAAABABgAAAAGAAEAAAAkAAEAJAAAAAIAJQ==</byteCode>
+                </class>
+            </byteCode>
+        </config>
+        <pd:inputBindings>
+            <javaCodeActivityInput>
+                <InputXML>
+                    <xsl:value-of select="tib:base64-to-string($_error_Send-HTTP-Request/ActivityErrors/ns7:HttpServerException/ns6:httpMessage/binaryContent)"/>
+                </InputXML>
+            </javaCodeActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse XML">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>737</pd:x>
+        <pd:y>199</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term>
+                <xsd:element name="Envelope">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Body">
+                                <xsd:complexType>
+                                    <xsd:sequence>
+                                        <xsd:element name="getCreditStatementResponse">
+                                            <xsd:complexType>
+                                                <xsd:sequence>
+                                                    <xsd:element name="customerName" type="xsd:string"/>
+                                                    <xsd:element name="creditLimit" type="xsd:string"/>
+                                                    <xsd:element name="availableBalance" type="xsd:string"/>
+                                                    <xsd:element name="totalAmountDue" type="xsd:string"/>
+                                                    <xsd:element name="minAmountDue" type="xsd:string"/>
+                                                </xsd:sequence>
+                                            </xsd:complexType>
+                                        </xsd:element>
+                                    </xsd:sequence>
+                                </xsd:complexType>
+                            </xsd:element>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </term>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$Java-Code-Remove-namespace/javaCodeActivityOutput/OutputXML"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="parse-messageInfo">
+        <pd:type>com.tibco.plugin.json.activities.JSONParserActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONParserActivity</pd:resourceType>
+        <pd:x>175</pd:x>
+        <pd:y>202</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <ValidateOutputEnable>true</ValidateOutputEnable>
+            <ActivityOutputEditor>
+                <xsd:element name="messageInfo">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="accountNumber" type="xsd:string"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </ActivityOutputEditor>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInputClass>
+                <jsonString>
+                    <xsl:value-of select="$Start/In/InStr"/>
+                </jsonString>
+            </ns2:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse-XML-1">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>621</pd:x>
+        <pd:y>334</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term ref="pfx12:Envelope"/>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$Java-Code-Remove-namespace-1/javaCodeActivityOutput/OutputXML"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render JSON">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>866</pd:x>
+        <pd:y>199</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>true</removeRootElementForInput>
+            <ValidateIntputEnable>false</ValidateIntputEnable>
+            <ActivityInputEditor>
+                <xsd:element name="Envelope">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="getCreditStatementResponse">
+                                <xsd:complexType>
+                                    <xsd:sequence>
+                                        <xsd:element name="customerName" type="xsd:string"/>
+                                        <xsd:element name="creditLimit" type="xsd:string"/>
+                                        <xsd:element name="availableBalance" type="xsd:string"/>
+                                        <xsd:element name="totalAmountDue" type="xsd:string"/>
+                                        <xsd:element name="minAmountDue" type="xsd:string"/>
+                                    </xsd:sequence>
+                                </xsd:complexType>
+                            </xsd:element>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </ActivityInputEditor>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInputClass>
+                <Envelope>
+                    <xsl:for-each select="$Parse-XML/Envelope/Body/getCreditStatementResponse">
+                        <getCreditStatementResponse>
+                            <customerName>
+                                <xsl:value-of select="customerName"/>
+                            </customerName>
+                            <creditLimit>
+                                <xsl:value-of select="creditLimit"/>
+                            </creditLimit>
+                            <availableBalance>
+                                <xsl:value-of select="availableBalance"/>
+                            </availableBalance>
+                            <totalAmountDue>
+                                <xsl:value-of select="totalAmountDue"/>
+                            </totalAmountDue>
+                            <minAmountDue>
+                                <xsl:value-of select="minAmountDue"/>
+                            </minAmountDue>
+                        </getCreditStatementResponse>
+                    </xsl:for-each>
+                </Envelope>
+            </ns2:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Send HTTP Request">
+        <pd:type>com.tibco.plugin.http.client.HttpRequestActivity</pd:type>
+        <pd:resourceType>httppalette.httpRequest</pd:resourceType>
+        <pd:x>462</pd:x>
+        <pd:y>198</pd:y>
+        <config>
+            <inputOutputVersion>5.3.0</inputOutputVersion>
+            <newMimeSupport>true</newMimeSupport>
+            <authScheme>NONE</authScheme>
+            <InputHeaders>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Accept" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Accept-Charset" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Accept-Encoding" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Type" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Cookie" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Pragma" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </InputHeaders>
+            <OutputHeaders>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Allow" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Type" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Length" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Encoding" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Date" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Location" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Set-Cookie" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Pragma" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </OutputHeaders>
+        </config>
+        <pd:inputBindings>
+            <RequestActivityInput>
+                <Host>
+                    <xsl:value-of select="$_globalVariables/ns5:GlobalVariables/LandTax/HTTP/ATM/host"/>
+                </Host>
+                <Port>
+                    <xsl:value-of select="$_globalVariables/ns5:GlobalVariables/LandTax/HTTP/ATM/port"/>
+                </Port>
+                <Method>
+                    <xsl:value-of select="'POST'"/>
+                </Method>
+                <RequestURI>
+                    <xsl:value-of select="$_globalVariables/ns5:GlobalVariables/LandTax/HTTP/ATM/URL"/>
+                </RequestURI>
+                <PostData>
+                    <xsl:value-of select="concat('&lt;soapenv:Envelope xmlns:soapenv=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; xmlns:get=&quot;http://www.bpc.ru/apigate/command/getCreditStatement/&quot;>&#xA;   &lt;soapenv:Header/>&#xA;   &lt;soapenv:Body>&#xA;      &lt;get:getCreditStatementRequest>&#xA;         &lt;get:accountNumber>',$parse-messageInfo/ns2:ActivityOutputClass/messageInfo/accountNumber,'&lt;/get:accountNumber>&#xA;         &lt;get:institutionId>1001&lt;/get:institutionId>&#xA;      &lt;/get:getCreditStatementRequest>&#xA;   &lt;/soapenv:Body>&#xA;&lt;/soapenv:Envelope>')"/>
+                </PostData>
+                <Timeout>
+                    <xsl:value-of select="$_globalVariables/ns5:GlobalVariables/SERVICE/Timeout/InquiryHTTP"/>
+                </Timeout>
+            </RequestActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>879</pd:x>
+        <pd:y>466</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Render-JSON-1">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>752</pd:x>
+        <pd:y>335</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <ActivityInputEditor>
+                <xsd:element name="error">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="errorCode" type="xsd:string"/>
+                            <xsd:element name="errorDesc" type="xsd:string"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </ActivityInputEditor>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInputClass>
+                <error>
+                    <errorCode>
+                        <xsl:value-of select="$Parse-XML-1/Envelope/Body/Fault/detail/serviceLevelFault/errorCode"/>
+                    </errorCode>
+                    <errorDesc>
+                        <xsl:value-of select="$Parse-XML-1/Envelope/Body/Fault/detail/serviceLevelFault/errorDesc"/>
+                    </errorDesc>
+                </error>
+            </ns2:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render JSON</pd:from>
+        <pd:to>Assign-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>parse-messageInfo</pd:from>
+        <pd:to>Assign-1-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>parse-messageInfo</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>Render JSON</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Send HTTP Request</pd:from>
+        <pd:to>Java Code-Remove-namespace</pd:to>
+        <pd:xpathDescription>200</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$Send-HTTP-Request/RequestActivityOutput/statusLine/statusCode=200</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Java Code-Remove-namespace</pd:from>
+        <pd:to>Parse XML</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Send HTTP Request</pd:from>
+        <pd:to>Java-Code-Remove-namespace-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Java-Code-Remove-namespace-1</pd:from>
+        <pd:to>Parse-XML-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-2</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse-XML-1</pd:from>
+        <pd:to>Render-JSON-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-JSON-1</pd:from>
+        <pd:to>Assign-2</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>parse-messageInfo</pd:from>
+        <pd:to>Send HTTP Request</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

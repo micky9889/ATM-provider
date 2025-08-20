@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns="http://www.bpc.ru/apigate/command/getCardData/" xmlns:pfx11="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/returnToOption.xsd" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:pfx10="http://www.bpc.ru/apigate/command/getTransactions/" xmlns:ns5="http://www.tibco.com/pe/EngineTypes" xmlns:ns6="http://www.bpc.ru/apigate/errors/" xmlns:pfx="http://www.bpc.ru/apigate-v1/" xmlns:ns2="http://www.tibco.com/namespaces/tnt/plugins/json" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns1="http://xmlns.tibco.com/encodings/mime" xmlns:ns4="http://www.bpc.ru/apigate/command/getCreditStatement/" xmlns:ns3="http://www.bpc.ru/apigate/command/activateCard/" xmlns:pfx5="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/CardInput.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:pfx4="http://ws.pg.fis.com" xmlns:pfx3="http://services.laotel.com/" xmlns:pfx2="http://www.bpc.ru/apigate/general/" xmlns:pfx9="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/getCreditStatementResponse_format.xsd" xmlns:pfx8="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/unlockCardResponse_fomat.xsd" xmlns:pfx7="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/unlockCardRespone.xsd" xmlns:pfx6="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/getCardDataResponse_Format.xsd">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/CardInput.xsd"/>
+    <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="/ShareResource/Schema/Atm/atm/card/card_respone.xsd"/>
+    <xsd:import namespace="http://www.bpc.ru/apigate/command/getCardData/" schemaLocation="/ShareResource/Schema/Atm/atm/getCardData.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/getCardDataResponse_Format.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/getCardDataResponse_Format.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/unlockCardRespone.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/unlockCardRespone.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/unlockCardResponse_fomat.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/unlockCardResponse_fomat.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atm/card/getCreditStatementResponse_format.xsd" schemaLocation="/ShareResource/Schema/Atm/atm/card/getCreditStatementResponse_format.xsd"/>
+    <xsd:import namespace="http://www.bpc.ru/apigate/command/getTransactions/" schemaLocation="/ShareResource/Schema/Atm/atm/getTransactions.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/returnToOption.xsd" schemaLocation="/ShareResource/Schema/returnToOption.xsd"/>
+    <wsdl:import namespace="http://www.bpc.ru/apigate-v1/" location="/ShareResource/WSDL/ATM_APIv2.wsdl"/>
+    <pd:name>Function/ATM/Card/test_pagination.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="In">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="InStr" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>201</pd:startX>
+    <pd:startY>221</pd:startY>
+    <pd:returnBindings>
+        <Out>
+            <errorDes>
+                <xsl:value-of select="$Respone/root/ERRORDESC"/>
+            </errorDes>
+            <xsl:if test="$Respone/root/DATA">
+                <data>
+                    <xsl:value-of select="$Respone/root/DATA"/>
+                </data>
+            </xsl:if>
+            <errorCode>
+                <xsl:value-of select="$Respone/root/ERRORCODE"/>
+            </errorCode>
+        </Out>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="Out">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="errorDes" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="data" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="errorCode" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>956</pd:endX>
+    <pd:endY>221</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <Respone>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="ERRORCODE" type="xsd:string"/>
+                        <xsd:element name="ERRORDESC" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DATA" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Respone>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1734593296165</pd:targetNamespace>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>959</pd:x>
+        <pd:y>649</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'01'"/>
+                </ERRORCODE>
+                <ERRORDESC>
+                    <xsl:value-of select="concat('{&quot;errorDesc&quot;:',' &quot;', $Catch/exceptiondata/*,' &quot; ',&quot;}&quot;)"/>
+                </ERRORDESC>
+                <DATA>
+                    <xsl:value-of select="concat('{&quot;errorDesc&quot;:',' &quot;', $Catch/exceptiondata/*,' &quot; ',&quot;}&quot;)"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>807</pd:x>
+        <pd:y>221</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'00'"/>
+                </ERRORCODE>
+                <ERRORDESC>
+                    <xsl:value-of select="'SUCCESS'"/>
+                </ERRORDESC>
+                <DATA>
+                    <xsl:value-of select="$Render-JSON/ns2:ActivityOutputClass/jsonString"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>467</pd:x>
+        <pd:y>59</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="'04'"/>
+                </ERRORCODE>
+                <ERRORDESC>
+                    <xsl:value-of select="'BAD REQUEST'"/>
+                </ERRORDESC>
+                <DATA>
+                    <xsl:value-of select="$Render-JSON-1/ns2:ActivityOutputClass/jsonString"/>
+                </DATA>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-2">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>725</pd:x>
+        <pd:y>383</pd:y>
+        <config>
+            <variableName>Respone</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ERRORCODE>
+                    <xsl:value-of select="$errorHandler/out/errorCode"/>
+                </ERRORCODE>
+                <ERRORDESC>
+                    <xsl:value-of select="$errorHandler/out/errorDesc"/>
+                </ERRORDESC>
+                <xsl:if test="$errorHandler/out/data">
+                    <DATA>
+                        <xsl:value-of select="$errorHandler/out/data"/>
+                    </DATA>
+                </xsl:if>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>792</pd:x>
+        <pd:y>647</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="errorHandler">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>506</pd:x>
+        <pd:y>384</pd:y>
+        <config>
+            <processName>/Function/ATM/Card/errorHandler.process</processName>
+        </config>
+        <pd:inputBindings>
+            <In>
+                <msg>
+                    <xsl:value-of select="$_error/ns5:ErrorReport/Msg"/>
+                </msg>
+                <svfe_errorCode>
+                    <xsl:value-of select="$_error_statmentList/ActivityErrors/svfeProcessingException/detail/ns6:svfeProcessingFault/ns6:responseCode"/>
+                </svfe_errorCode>
+                <svfe_errorDesc>
+                    <xsl:value-of select="concat($_error_statmentList/ActivityErrors/svfeProcessingException/faultstring,'-', $_error_statmentList/ActivityErrors/svfeProcessingException/detail/ns6:svfeProcessingFault/ns6:message)"/>
+                </svfe_errorDesc>
+                <service_errorCode>
+                    <xsl:value-of select="$_error_statmentList/ActivityErrors/serviceLevelException/detail/ns6:serviceLevelFault/ns6:errorCode"/>
+                </service_errorCode>
+                <service_errorDesc>
+                    <xsl:value-of select="concat($_error_statmentList/ActivityErrors/serviceLevelException/faultstring,'-', $_error_statmentList/ActivityErrors/serviceLevelException/detail/ns6:serviceLevelFault/ns6:errorDesc)"/>
+                </service_errorDesc>
+            </In>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="parse-messageInfo">
+        <pd:type>com.tibco.plugin.json.activities.JSONParserActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONParserActivity</pd:resourceType>
+        <pd:x>361</pd:x>
+        <pd:y>221</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <ActivityOutputEditor>
+                <xsd:element name="messageInfo">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="cardNumber" type="xsd:string"/>
+                            <xsd:element name="period">
+                                <xsd:complexType>
+                                    <xsd:sequence>
+                                        <xsd:element name="start" type="xsd:string"/>
+                                        <xsd:element name="end" type="xsd:string"/>
+                                    </xsd:sequence>
+                                </xsd:complexType>
+                            </xsd:element>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </ActivityOutputEditor>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInputClass>
+                <jsonString>
+                    <xsl:value-of select="$Start/In/InStr"/>
+                </jsonString>
+            </ns2:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render JSON">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>660</pd:x>
+        <pd:y>133</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>true</removeRootElementForInput>
+            <ActivityInputEditor ref="pfx10:getTransactionsResponse"/>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInputClass>
+                <xsl:for-each select="$statmentList/outputMessage/pfx10:getTransactionsResponse">
+                    <pfx10:getTransactionsResponse>
+                        <xsl:for-each select="pfx10:transactions">
+                            <pfx10:transactions>
+                                <xsl:for-each select="pfx2:transaction">
+                                    <xsl:if test="pfx2:amount > 0">
+                                        <pfx2:transaction>
+                                            <xsl:if test="pfx2:boWriteOffDate">
+                                                <pfx2:boWriteOffDate>
+                                                    <xsl:value-of select="pfx2:boWriteOffDate"/>
+                                                </pfx2:boWriteOffDate>
+                                            </xsl:if>
+                                            <pfx2:authorizationDate>
+                                                <xsl:value-of select="pfx2:authorizationDate"/>
+                                            </pfx2:authorizationDate>
+                                            <pfx2:transactionType>
+                                                <xsl:value-of select="pfx2:transactionType"/>
+                                            </pfx2:transactionType>
+                                            <pfx2:operationDirection>
+                                                <xsl:value-of select="pfx2:operationDirection"/>
+                                            </pfx2:operationDirection>
+                                            <pfx2:amount>
+                                                <xsl:value-of select="pfx2:amount  div 100"/>
+                                            </pfx2:amount>
+                                            <pfx2:currency>
+                                                <xsl:value-of select="pfx2:currency"/>
+                                            </pfx2:currency>
+                                            <pfx2:amountInAccountCurrency>
+                                                <xsl:value-of select="pfx2:amountInAccountCurrency div 100"/>
+                                            </pfx2:amountInAccountCurrency>
+                                            <pfx2:utrnno>
+                                                <xsl:value-of select="pfx2:utrnno"/>
+                                            </pfx2:utrnno>
+                                            <xsl:if test="pfx2:boUtrnno">
+                                                <pfx2:boUtrnno>
+                                                    <xsl:value-of select="pfx2:boUtrnno"/>
+                                                </pfx2:boUtrnno>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:transactionDescription">
+                                                <pfx2:transactionDescription>
+                                                    <xsl:value-of select="pfx2:transactionDescription"/>
+                                                </pfx2:transactionDescription>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:feeDirection">
+                                                <pfx2:feeDirection>
+                                                    <xsl:value-of select="pfx2:feeDirection"/>
+                                                </pfx2:feeDirection>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:acquireFeeAmount">
+                                                <pfx2:acquireFeeAmount>
+                                                    <xsl:value-of select="pfx2:acquireFeeAmount"/>
+                                                </pfx2:acquireFeeAmount>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:feIssuerFeeAmount">
+                                                <pfx2:feIssuerFeeAmount>
+                                                    <xsl:value-of select="pfx2:feIssuerFeeAmount"/>
+                                                </pfx2:feIssuerFeeAmount>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:boIssuerFeeAmount">
+                                                <pfx2:boIssuerFeeAmount>
+                                                    <xsl:value-of select="pfx2:boIssuerFeeAmount"/>
+                                                </pfx2:boIssuerFeeAmount>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:mcc">
+                                                <pfx2:mcc>
+                                                    <xsl:value-of select="pfx2:mcc"/>
+                                                </pfx2:mcc>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:merchantCountry">
+                                                <pfx2:merchantCountry>
+                                                    <xsl:value-of select="pfx2:merchantCountry"/>
+                                                </pfx2:merchantCountry>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:merchantCity">
+                                                <pfx2:merchantCity>
+                                                    <xsl:value-of select="pfx2:merchantCity"/>
+                                                </pfx2:merchantCity>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:merchantName">
+                                                <pfx2:merchantName>
+                                                    <xsl:value-of select="pfx2:merchantName"/>
+                                                </pfx2:merchantName>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:merchantId">
+                                                <pfx2:merchantId>
+                                                    <xsl:value-of select="pfx2:merchantId"/>
+                                                </pfx2:merchantId>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:terminalAddress">
+                                                <pfx2:terminalAddress>
+                                                    <xsl:value-of select="pfx2:terminalAddress"/>
+                                                </pfx2:terminalAddress>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:posDataCode">
+                                                <pfx2:posDataCode>
+                                                    <xsl:value-of select="pfx2:posDataCode"/>
+                                                </pfx2:posDataCode>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:authorizationIdResponse">
+                                                <pfx2:authorizationIdResponse>
+                                                    <xsl:value-of select="pfx2:authorizationIdResponse"/>
+                                                </pfx2:authorizationIdResponse>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:reversalDate">
+                                                <pfx2:reversalDate>
+                                                    <xsl:value-of select="pfx2:reversalDate"/>
+                                                </pfx2:reversalDate>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:reversal">
+                                                <pfx2:reversal>
+                                                    <xsl:value-of select="pfx2:reversal"/>
+                                                </pfx2:reversal>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:reversalAllowed">
+                                                <pfx2:reversalAllowed>
+                                                    <xsl:value-of select="pfx2:reversalAllowed"/>
+                                                </pfx2:reversalAllowed>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:requestAmount">
+                                                <pfx2:requestAmount>
+                                                    <xsl:value-of select="pfx2:requestAmount div 100"/>
+                                                </pfx2:requestAmount>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:terminalId">
+                                                <pfx2:terminalId>
+                                                    <xsl:value-of select="pfx2:terminalId"/>
+                                                </pfx2:terminalId>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:payId">
+                                                <pfx2:payId>
+                                                    <xsl:value-of select="pfx2:payId"/>
+                                                </pfx2:payId>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:internalResponseCode">
+                                                <pfx2:internalResponseCode>
+                                                    <xsl:value-of select="pfx2:internalResponseCode"/>
+                                                </pfx2:internalResponseCode>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:internalResponseCodeDescription">
+                                                <pfx2:internalResponseCodeDescription>
+                                                    <xsl:value-of select="pfx2:internalResponseCodeDescription"/>
+                                                </pfx2:internalResponseCodeDescription>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:systemTraceAuditNumber">
+                                                <pfx2:systemTraceAuditNumber>
+                                                    <xsl:value-of select="pfx2:systemTraceAuditNumber"/>
+                                                </pfx2:systemTraceAuditNumber>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:issuerInstitutionId">
+                                                <pfx2:issuerInstitutionId>
+                                                    <xsl:value-of select="pfx2:issuerInstitutionId"/>
+                                                </pfx2:issuerInstitutionId>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:acquirerInstitutionId">
+                                                <pfx2:acquirerInstitutionId>
+                                                    <xsl:value-of select="pfx2:acquirerInstitutionId"/>
+                                                </pfx2:acquirerInstitutionId>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:operationType">
+                                                <pfx2:operationType>
+                                                    <xsl:value-of select="pfx2:operationType"/>
+                                                </pfx2:operationType>
+                                            </xsl:if>
+                                            <xsl:if test="pfx2:accountNumber">
+                                                <pfx2:accountNumber>
+                                                    <xsl:value-of select="pfx2:accountNumber"/>
+                                                </pfx2:accountNumber>
+                                            </xsl:if>
+                                        </pfx2:transaction>
+                                    </xsl:if>
+                                </xsl:for-each>
+                            </pfx10:transactions>
+                        </xsl:for-each>
+                    </pfx10:getTransactionsResponse>
+                </xsl:for-each>
+            </ns2:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render-JSON-1">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>358</pd:x>
+        <pd:y>59</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>true</removeRootElementForInput>
+            <ActivityInputEditor ref="pfx11:root"/>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInputClass>
+                <root>
+                    <errorCode>
+                        <xsl:value-of select="'04'"/>
+                    </errorCode>
+                    <errorDesc>
+                        <xsl:value-of select="'BAD REQUEST'"/>
+                    </errorDesc>
+                    <data>
+                        <xsl:value-of select="'BAD REQUEST'"/>
+                    </data>
+                </root>
+            </ns2:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="statmentList">
+        <pd:type>com.tibco.plugin.soap.SOAPSendReceiveActivity</pd:type>
+        <pd:resourceType>ae.activities.SOAPSendReceiveUI</pd:resourceType>
+        <pd:x>513</pd:x>
+        <pd:y>221</pd:y>
+        <config>
+            <timeout>0</timeout>
+            <soapAttachmentStyle>SwA</soapAttachmentStyle>
+            <timeoutType>Seconds</timeoutType>
+            <service>pfx:APIGate_v1_0</service>
+            <servicePort>APIGateSOAP</servicePort>
+            <operation>getTransactions</operation>
+            <soapAction>http://www.bpc.ru/apigate/getTransactions</soapAction>
+            <endpointURL>http://10.1.254.50:7031/apigate/ws/soap</endpointURL>
+            <authScheme>NONE</authScheme>
+        </config>
+        <pd:inputBindings>
+            <inputMessage>
+                <pfx10:getTransactionsRequest>
+                    <xsl:for-each select="$parse-messageInfo/ns2:ActivityOutputClass/messageInfo/cardNumber">
+                        <pfx10:cardIdentification>
+                            <pfx2:cardNumber>
+                                <xsl:value-of select="."/>
+                            </pfx2:cardNumber>
+                        </pfx10:cardIdentification>
+                    </xsl:for-each>
+                    <pfx10:period>
+                        <pfx2:start>
+                            <xsl:value-of select="$parse-messageInfo/ns2:ActivityOutputClass/messageInfo/period/start"/>
+                        </pfx2:start>
+                        <pfx2:end>
+                            <xsl:value-of select="$parse-messageInfo/ns2:ActivityOutputClass/messageInfo/period/end"/>
+                        </pfx2:end>
+                    </pfx10:period>
+                </pfx10:getTransactionsRequest>
+            </inputMessage>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>statmentList</pd:from>
+        <pd:to>Render JSON</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>parse-messageInfo</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>parse-messageInfo</pd:from>
+        <pd:to>statmentList</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render JSON</pd:from>
+        <pd:to>Assign-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>parse-messageInfo</pd:from>
+        <pd:to>Render-JSON-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-JSON-1</pd:from>
+        <pd:to>Assign-1-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>statmentList</pd:from>
+        <pd:to>errorHandler</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>errorHandler</pd:from>
+        <pd:to>Assign-2</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-2</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

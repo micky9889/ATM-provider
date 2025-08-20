@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns1="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:pfx5="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/SOA/SOAResponse.xsd" xmlns:pfx4="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/SOAResponse.xsd" xmlns:pfx3="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/SOAInquiry.xsd" xmlns:pfx2="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOAResponse.xsd" xmlns:pfx="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOAInquiry.xsd">
+    <xs:import xmlns:xs="http://www.w3.org/2001/XMLSchema" namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOAInquiry.xsd" schemaLocation="/SharedResources/Schema/SOAInquiry.xsd"/>
+    <xs:import xmlns:xs="http://www.w3.org/2001/XMLSchema" namespace="http://www.tibco.com/ns/no_namespace_schema_location/SharedResources/Schema/SOAResponse.xsd" schemaLocation="/SharedResources/Schema/SOAResponse.xsd"/>
+    <xs:import xmlns:xs="http://www.w3.org/2001/XMLSchema" namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/SOAInquiry.xsd" schemaLocation="/ShareResource/Schema/SOAInquiry.xsd"/>
+    <xs:import xmlns:xs="http://www.w3.org/2001/XMLSchema" namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/SOAResponse.xsd" schemaLocation="/ShareResource/Schema/SOAResponse.xsd"/>
+    <xs:import xmlns:xs="http://www.w3.org/2001/XMLSchema" namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/SOA/SOAResponse.xsd" schemaLocation="/ShareResource/Schema/SOA/SOAResponse.xsd"/>
+    <pd:name>Function/OTP/VerifyOTP_SMS.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="pfx3:Request"/>
+    <pd:startX>150</pd:startX>
+    <pd:startY>64</pd:startY>
+    <pd:returnBindings>
+        <xsl:copy-of select="$Variable_Res/Response"/>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType ref="pfx4:Response"/>
+    <pd:endX>537</pd:endX>
+    <pd:endY>61</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <Variable_Res ref="pfx5:Response"/>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1578283415063</pd:targetNamespace>
+    <pd:activity name="Verify SMS OTP 210000">
+        <pd:type>com.tibco.plugin.jms.JMSQueueRequestReplyActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueRequestReplyActivity</pd:resourceType>
+        <pd:x>297</pd:x>
+        <pd:y>69</pd:y>
+        <config>
+            <PermittedMessageType>Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>lvb.pmgw.210000</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>PERSISTENT</JMSDeliveryMode>
+                <JMSExpiration>0</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/ShareResource/Jms Connection/JMS_PMGW_Connection.sharedjmscon</ConnectionReference>
+            <ApplicationProperties>/ShareResource/Jms Connection/Response_Properties.sharedjmsapp</ApplicationProperties>
+        </config>
+        <pd:inputBindings>
+            <ns:ActivityInput>
+                <requestTimeout>
+                    <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/LandTax/JMS/PMGW/TimeOut"/>
+                </requestTimeout>
+                <Body>
+                    <xsl:value-of select="$Start/Request/XmlReq"/>
+                </Body>
+            </ns:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>429</pd:x>
+        <pd:y>63</pd:y>
+        <config>
+            <variableName>Variable_Res</variableName>
+        </config>
+        <pd:inputBindings>
+            <Response>
+                <XmlRes>
+                    <xsl:value-of select="$Verify-SMS-OTP-210000/ns:ActivityOutput/OtherProperties/XmlRes"/>
+                </XmlRes>
+                <xsl:if test="$Verify-SMS-OTP-210000/ns:ActivityOutput/OtherProperties/SourceApp">
+                    <SourceApp>
+                        <xsl:value-of select="$Verify-SMS-OTP-210000/ns:ActivityOutput/OtherProperties/SourceApp"/>
+                    </SourceApp>
+                </xsl:if>
+                <xsl:if test="$Verify-SMS-OTP-210000/ns:ActivityOutput/OtherProperties/ErrorCode">
+                    <ErrorCode>
+                        <xsl:value-of select="$Verify-SMS-OTP-210000/ns:ActivityOutput/OtherProperties/ErrorCode"/>
+                    </ErrorCode>
+                </xsl:if>
+                <xsl:if test="$Verify-SMS-OTP-210000/ns:ActivityOutput/OtherProperties/ErrorDesc">
+                    <ErrorDesc>
+                        <xsl:value-of select="$Verify-SMS-OTP-210000/ns:ActivityOutput/OtherProperties/ErrorDesc"/>
+                    </ErrorDesc>
+                </xsl:if>
+            </Response>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>298</pd:x>
+        <pd:y>210</pd:y>
+        <config>
+            <variableName>Variable_Res</variableName>
+        </config>
+        <pd:inputBindings>
+            <Response>
+                <XmlRes>
+                    <xsl:value-of select="''"/>
+                </XmlRes>
+                <SourceApp>
+                    <xsl:value-of select="$Start/Request/SourceID"/>
+                </SourceApp>
+                <ErrorCode>
+                    <xsl:value-of select="&quot;07&quot;"/>
+                </ErrorCode>
+                <ErrorDesc>
+                    <xsl:value-of select="&quot;Error Verify Smart OTP&quot;"/>
+                </ErrorDesc>
+            </Response>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Verify SMS OTP 210000</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Verify SMS OTP 210000</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Verify SMS OTP 210000</pd:from>
+        <pd:to>Assign-1</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

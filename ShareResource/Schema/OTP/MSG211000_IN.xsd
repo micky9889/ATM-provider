@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="DATA">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="USERID" type="xs:string" minOccurs="0"/>
+				<xs:element name="CIF" type="xs:string" minOccurs="0"/>
+				<xs:element name="PHONENUMBER" type="xs:string" minOccurs="0"/>
+				<xs:element name="APPCODE" type="xs:string" minOccurs="0"/>
+				<xs:element name="TRANSID" type="xs:string" minOccurs="0"/>
+				<xs:element name="OTP" type="xs:string" minOccurs="0"/>
+				<xs:element name="TELLER" type="xs:string" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

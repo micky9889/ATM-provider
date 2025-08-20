@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource>
+    <name>Smart-OTP-DN-JDBCConnection</name>
+    <resourceType>ae.shared.JDBCSharedResource</resourceType>
+    <config>
+        <driver>oracle.jdbc.driver.OracleDriver (thin)</driver>
+        <maxConnections>%%LandTax/DATABASE/DB_SmartOTP_DN/Maxcon%%</maxConnections>
+        <loginTimeout>%%LandTax/DATABASE/DB_SmartOTP_DN/Timeout%%</loginTimeout>
+        <connectionType>JDBC</connectionType>
+        <UseSharedJndiConfig>false</UseSharedJndiConfig>
+        <location>%%LandTax/DATABASE/DB_SmartOTP_DN/URL%%</location>
+        <user>%%LandTax/DATABASE/DB_SmartOTP_DN/Username%%</user>
+        <password>%%LandTax/DATABASE/DB_SmartOTP_DN/Password%%</password>
+    </config>
+</BWSharedResource>

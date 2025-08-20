@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource>
+    <name>JMS-Connection-Log</name>
+    <resourceType>ae.shared.JMSConnectionKey</resourceType>
+    <config>
+        <NamingEnvironment>
+            <UseJNDI>false</UseJNDI>
+            <ProviderURL>%%LandTax/JMS/JMS_URL%%</ProviderURL>
+            <NamingURL>%%LandTax/JMS/JMS_URL%%</NamingURL>
+            <NamingInitialContextFactory>com.tibco.tibjms.naming.TibjmsInitialContextFactory</NamingInitialContextFactory>
+            <TopicFactoryName>%%LandTax/Provider_Log/Provider_Log_TopicFactory%%</TopicFactoryName>
+            <QueueFactoryName>%%LandTax/Provider_Log/Provider_Log_QueueFactory%%</QueueFactoryName>
+            <NamingPrincipal>%%LandTax/JMS/JMS_USER%%</NamingPrincipal>
+            <NamingCredential>%%LandTax/JMS/JMS_PASS%%</NamingCredential>
+        </NamingEnvironment>
+        <ConnectionAttributes>
+            <username>%%LandTax/JMS/JMS_USER%%</username>
+            <password>%%LandTax/JMS/JMS_PASS%%</password>
+            <clientID/>
+            <autoGenClientID>true</autoGenClientID>
+        </ConnectionAttributes>
+        <UseXACF>false</UseXACF>
+    </config>
+</BWSharedResource>

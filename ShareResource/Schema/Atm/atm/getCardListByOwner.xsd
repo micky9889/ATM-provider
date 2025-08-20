@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getCardListByOwner/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/getCardListByOwner/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="getCardListByOwnerRequest" type="agc:getCardListByOwnerRequestType"/>
+  <xsd:element name="getCardListByOwnerResponse" type="agc:getCardListByOwnerResponseType"/>
+  <xsd:complexType name="getCardListByOwnerRequestType">
+    <xsd:sequence>
+      <xsd:element maxOccurs="1" minOccurs="1" name="cardIdentification" type="agg:cardIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры идентификации карты. Необходимо указать идентификатор
+                        клиента (customerId) или (phoneNumber) или (email). Дополнительно, при наличии клиентов с
+                        одинаковыми идентификаторами в разных институтах, может быть указан идентификатор института
+                        (institutionId).</xsd:documentation>
+          <xsd:documentation xml:lang="en">Card identification parameters. The following combinations are
+                        allowed: (customerId) or (phoneNumber) or (email). Institution identifier (institutionId) could
+                        be specified in addition, in cases when customers with the same number exist in different
+                        institutions.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getCardListByOwnerResponseType">
+    <xsd:sequence>
+      <xsd:element ref="agc:cards"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="cards">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Перечень карт.</xsd:documentation>
+      <xsd:documentation xml:lang="en">Card list.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element maxOccurs="unbounded" minOccurs="0" name="card" type="agg:cardDataDetailedType"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>

@@ -1,0 +1,899 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns2="http://schemas.tibco.com/bw/plugins/http/5.0/cio" xmlns:ns1="http://www.tibco.com/namespaces/tnt/plugins/json" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns3="http://schemas.tibco.com/bw/plugins/http/5.0/httpExceptions" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:pfx5="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/operDetailFil.xsd" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:pfx4="http://www.tibco.com/schemas/ATM-PROVIDER_v2HTTP/ShareResource/Schema/Atm/Schema1.xsd2" xmlns:pfx3="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/operationDetail.xsd" xmlns:pfx2="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atmFault.xsd" xmlns:pfx="http://www.bpc.ru/apigate-v1/" xmlns:pfx6="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/oper_detail1.xsd">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/atmFault.xsd" schemaLocation="/ShareResource/Schema/Atm/atmFault.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/operationDetail.xsd" schemaLocation="/ShareResource/Schema/Atm/operationDetail.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/operDetailFil.xsd" schemaLocation="/ShareResource/Schema/Atm/operDetailFil.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/ShareResource/Schema/Atm/oper_detail1.xsd" schemaLocation="/ShareResource/Schema/Atm/oper_detail1.xsd"/>
+    <wsdl:import namespace="http://www.bpc.ru/apigate-v1/"/>
+    <pd:name>Function/ATM/Card/OpereationDetail.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="In">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="InStr" type="xsd:string"/>
+                    <xsd:element name="posting_date" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>149</pd:startX>
+    <pd:startY>59</pd:startY>
+    <pd:returnBindings>
+        <Output>
+            <errorCode>
+                <xsl:value-of select="$response/root/errorCode"/>
+            </errorCode>
+            <xsl:if test="$response/root/errorDesc">
+                <errorDesc>
+                    <xsl:value-of select="$response/root/errorDesc"/>
+                </errorDesc>
+            </xsl:if>
+            <xsl:if test="$response/root/content">
+                <content>
+                    <xsl:value-of select="$response/root/content"/>
+                </content>
+            </xsl:if>
+        </Output>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="Output">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="errorCode" type="xsd:string"/>
+                    <xsd:element name="errorDesc" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="content" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>1177</pd:endX>
+    <pd:endY>61</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <response>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="errorCode" type="xsd:string"/>
+                        <xsd:element name="errorDesc" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="content" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </response>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1750739550384</pd:targetNamespace>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1345</pd:x>
+        <pd:y>62</pd:y>
+        <config>
+            <variableName>response</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorCode>
+                    <xsl:value-of select="$_error_Send-HTTP-Request/ActivityErrors/ns3:HttpServerException/ns2:statusLine/statusCode"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="'error catch'"/>
+                </errorDesc>
+                <content>
+                    <xsl:value-of select="$_error_Send-HTTP-Request/ActivityErrors/ns3:HttpServerException/ns2:statusLine/reasonPhrase"/>
+                </content>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1034</pd:x>
+        <pd:y>62</pd:y>
+        <config>
+            <variableName>response</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorCode>
+                    <xsl:value-of select="'00'"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="'success'"/>
+                </errorDesc>
+                <content>
+                    <xsl:value-of select="$Render-JSON/ns1:ActivityOutputClass/jsonString"/>
+                </content>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Assign-1-1">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>1176</pd:x>
+        <pd:y>222</pd:y>
+        <config>
+            <variableName>response</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <errorCode>
+                    <xsl:value-of select="'02'"/>
+                </errorCode>
+                <errorDesc>
+                    <xsl:value-of select="'error http request'"/>
+                </errorDesc>
+                <content>
+                    <xsl:value-of select="concat($Parse-XML-1/Envelope/Body/Fault/faultcode,':', $Parse-XML-1/Envelope/Body/Fault/faultstring)"/>
+                </content>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>1345</pd:x>
+        <pd:y>222</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Java Code">
+        <pd:type>com.tibco.plugin.java.JavaActivity</pd:type>
+        <pd:resourceType>ae.javapalette.javaActivity</pd:resourceType>
+        <pd:x>323</pd:x>
+        <pd:y>217</pd:y>
+        <config>
+            <fileName>OpereationDetailJavaCode</fileName>
+            <packageName>Function.ATM.Card.OpereationDetail</packageName>
+            <fullsource>package Function.ATM.Card.OpereationDetail;
+import java.util.*;
+import java.io.*;
+public class OpereationDetailJavaCode{
+/****** START SET/GET METHOD, DO NOT MODIFY *****/
+	protected String InputXML = "";
+	protected String OutputXML = "";
+	public String getInputXML() {
+		return InputXML;
+	}
+	public void setInputXML(String val) {
+		InputXML = val;
+	}
+	public String getOutputXML() {
+		return OutputXML;
+	}
+	public void setOutputXML(String val) {
+		OutputXML = val;
+	}
+/****** END SET/GET METHOD, DO NOT MODIFY *****/
+	public OpereationDetailJavaCode() {
+	}
+	public void invoke() throws Exception {
+	 if (InputXML == null || InputXML.isEmpty()) {
+            throw new Exception("Input XML is null or empty!");
+        }
+    OutputXML = removeNamespaces(InputXML);
+/* Available Variables: DO NOT MODIFY
+	In  : String InputXML
+	Out : String OutputXML
+* Available Variables: DO NOT MODIFY *****/
+
+}
+ private String removeNamespaces(String xml) {
+        return xml.replaceAll("xmlns[^\"]+\"[^\"]+\"", "")  // Remove xmlns attributes
+                  .replaceAll("(&lt;)(\\w+:)(\\w+)", "&lt;$3")    // Remove namespace prefixes in opening tags
+                  .replaceAll("(&lt;/)(\\w+:)(\\w+)", "&lt;/$3"); // Remove namespace prefixes in closing tags
+    }
+}
+</fullsource>
+            <inputData>
+                <row>
+                    <fieldName>InputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </inputData>
+            <outputData>
+                <row>
+                    <fieldName>OutputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </outputData>
+            <byteCode>
+                <class>
+                    <name>OpereationDetailJavaCode</name>
+                    <byteCode>yv66vgAAADMAPQkAEAAmCQAQACcKABEAKAgAKQoAKgArBwAsCAAtCgAGAC4KABAALwgAMAoAKgAxCAAyCAAzCAA0CAA1BwA2BwA3AQAISW5wdXRYTUwBABJMamF2YS9sYW5nL1N0cmluZzsBAAlPdXRwdXRYTUwBAAtnZXRJbnB1dFhNTAEAFCgpTGphdmEvbGFuZy9TdHJpbmc7AQAEQ29kZQEAD0xpbmVOdW1iZXJUYWJsZQEAC3NldElucHV0WE1MAQAVKExqYXZhL2xhbmcvU3RyaW5nOylWAQAMZ2V0T3V0cHV0WE1MAQAMc2V0T3V0cHV0WE1MAQAGPGluaXQ+AQADKClWAQAGaW52b2tlAQANU3RhY2tNYXBUYWJsZQEACkV4Y2VwdGlvbnMBABByZW1vdmVOYW1lc3BhY2VzAQAmKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZzsBAApTb3VyY2VGaWxlAQAdT3BlcmVhdGlvbkRldGFpbEphdmFDb2RlLmphdmEMABIAEwwAFAATDAAdAB4BAAAHADgMADkAOgEAE2phdmEvbGFuZy9FeGNlcHRpb24BABtJbnB1dCBYTUwgaXMgbnVsbCBvciBlbXB0eSEMAB0AGgwAIgAjAQAReG1sbnNbXiJdKyJbXiJdKyIMADsAPAEADig8KShcdys6KShcdyspAQADPCQzAQAPKDwvKShcdys6KShcdyspAQAEPC8kMwEAO0Z1bmN0aW9uL0FUTS9DYXJkL09wZXJlYXRpb25EZXRhaWwvT3BlcmVhdGlvbkRldGFpbEphdmFDb2RlAQAQamF2YS9sYW5nL09iamVjdAEAEGphdmEvbGFuZy9TdHJpbmcBAAdpc0VtcHR5AQADKClaAQAKcmVwbGFjZUFsbAEAOChMamF2YS9sYW5nL1N0cmluZztMamF2YS9sYW5nL1N0cmluZzspTGphdmEvbGFuZy9TdHJpbmc7ACEAEAARAAAAAgAEABIAEwAAAAQAFAATAAAABwABABUAFgABABcAAAAdAAEAAQAAAAUqtAABsAAAAAEAGAAAAAYAAQAAAAkAAQAZABoAAQAXAAAAIgACAAIAAAAGKiu1AAGxAAAAAQAYAAAACgACAAAADAAFAA0AAQAbABYAAQAXAAAAHQABAAEAAAAFKrQAArAAAAABABgAAAAGAAEAAAAPAAEAHAAaAAEAFwAAACIAAgACAAAABiortQACsQAAAAEAGAAAAAoAAgAAABIABQATAAEAHQAeAAEAFwAAADUAAgABAAAAESq3AAMqEgS1AAEqEgS1AAKxAAAAAQAYAAAAEgAEAAAAFQAEAAYACgAHABAAFgABAB8AHgACABcAAABWAAMAAQAAACgqtAABxgANKrQAAbYABZkADbsABlkSB7cACL8qKiq0AAG3AAm1AAKxAAAAAgAYAAAAEgAEAAAAGAARABkAGwAbACcAIQAgAAAABAACEQkAIQAAAAQAAQAGAAIAIgAjAAEAFwAAAC8AAwACAAAAFysSChIEtgALEgwSDbYACxIOEg+2AAuwAAAAAQAYAAAABgABAAAAIwABACQAAAACACU=</byteCode>
+                </class>
+            </byteCode>
+        </config>
+        <pd:inputBindings>
+            <javaCodeActivityInput>
+                <InputXML>
+                    <xsl:value-of select="tib:base64-to-string($_error_Send-HTTP-Request/ActivityErrors/ns3:HttpServerException/ns2:httpMessage/binaryContent)"/>
+                </InputXML>
+            </javaCodeActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse XML">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>744</pd:x>
+        <pd:y>56</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term ref="pfx3:Envelope"/>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$filter-code/javaCodeActivityOutput/outputXML"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse-XML-1">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>469</pd:x>
+        <pd:y>217</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term ref="pfx2:Envelope"/>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$Java-Code/javaCodeActivityOutput/OutputXML"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="remove-namespaces">
+        <pd:type>com.tibco.plugin.java.JavaActivity</pd:type>
+        <pd:resourceType>ae.javapalette.javaActivity</pd:resourceType>
+        <pd:x>465</pd:x>
+        <pd:y>56</pd:y>
+        <config>
+            <fileName>OpereationDetailremovenamespaces</fileName>
+            <packageName>Function.ATM.Card.OpereationDetail</packageName>
+            <fullsource>package Function.ATM.Card.OpereationDetail;
+import java.util.*;
+import java.io.*;
+public class OpereationDetailremovenamespaces{
+/****** START SET/GET METHOD, DO NOT MODIFY *****/
+	protected String InputXML = "";
+	protected String OutputXML = "";
+	public String getInputXML() {
+		return InputXML;
+	}
+	public void setInputXML(String val) {
+		InputXML = val;
+	}
+	public String getOutputXML() {
+		return OutputXML;
+	}
+	public void setOutputXML(String val) {
+		OutputXML = val;
+	}
+/****** END SET/GET METHOD, DO NOT MODIFY *****/
+	public OpereationDetailremovenamespaces() {
+	}
+	public void invoke() throws Exception {
+	 if (InputXML == null || InputXML.isEmpty()) {
+            throw new Exception("Input XML is null or empty!");
+        }
+    OutputXML = removeNamespaces(InputXML);
+/* Available Variables: DO NOT MODIFY
+	In  : String InputXML
+	Out : String OutputXML
+* Available Variables: DO NOT MODIFY *****/
+
+}
+  private String removeNamespaces(String xml) {
+        return xml.replaceAll("xmlns[^\"]+\"[^\"]+\"", "")  // Remove xmlns attributes
+                  .replaceAll("(&lt;)(\\w+:)(\\w+)", "&lt;$3")    // Remove namespace prefixes in opening tags
+                  .replaceAll("(&lt;/)(\\w+:)(\\w+)", "&lt;/$3"); // Remove namespace prefixes in closing tags
+    }
+}
+</fullsource>
+            <inputData>
+                <row>
+                    <fieldName>InputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </inputData>
+            <outputData>
+                <row>
+                    <fieldName>OutputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </outputData>
+            <byteCode>
+                <class>
+                    <name>OpereationDetailremovenamespaces</name>
+                    <byteCode>yv66vgAAADMAPQkAEAAmCQAQACcKABEAKAgAKQoAKgArBwAsCAAtCgAGAC4KABAALwgAMAoAKgAxCAAyCAAzCAA0CAA1BwA2BwA3AQAISW5wdXRYTUwBABJMamF2YS9sYW5nL1N0cmluZzsBAAlPdXRwdXRYTUwBAAtnZXRJbnB1dFhNTAEAFCgpTGphdmEvbGFuZy9TdHJpbmc7AQAEQ29kZQEAD0xpbmVOdW1iZXJUYWJsZQEAC3NldElucHV0WE1MAQAVKExqYXZhL2xhbmcvU3RyaW5nOylWAQAMZ2V0T3V0cHV0WE1MAQAMc2V0T3V0cHV0WE1MAQAGPGluaXQ+AQADKClWAQAGaW52b2tlAQANU3RhY2tNYXBUYWJsZQEACkV4Y2VwdGlvbnMBABByZW1vdmVOYW1lc3BhY2VzAQAmKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZzsBAApTb3VyY2VGaWxlAQAlT3BlcmVhdGlvbkRldGFpbHJlbW92ZW5hbWVzcGFjZXMuamF2YQwAEgATDAAUABMMAB0AHgEAAAcAOAwAOQA6AQATamF2YS9sYW5nL0V4Y2VwdGlvbgEAG0lucHV0IFhNTCBpcyBudWxsIG9yIGVtcHR5IQwAHQAaDAAiACMBABF4bWxuc1teIl0rIlteIl0rIgwAOwA8AQAOKDwpKFx3KzopKFx3KykBAAM8JDMBAA8oPC8pKFx3KzopKFx3KykBAAQ8LyQzAQBDRnVuY3Rpb24vQVRNL0NhcmQvT3BlcmVhdGlvbkRldGFpbC9PcGVyZWF0aW9uRGV0YWlscmVtb3ZlbmFtZXNwYWNlcwEAEGphdmEvbGFuZy9PYmplY3QBABBqYXZhL2xhbmcvU3RyaW5nAQAHaXNFbXB0eQEAAygpWgEACnJlcGxhY2VBbGwBADgoTGphdmEvbGFuZy9TdHJpbmc7TGphdmEvbGFuZy9TdHJpbmc7KUxqYXZhL2xhbmcvU3RyaW5nOwAhABAAEQAAAAIABAASABMAAAAEABQAEwAAAAcAAQAVABYAAQAXAAAAHQABAAEAAAAFKrQAAbAAAAABABgAAAAGAAEAAAAJAAEAGQAaAAEAFwAAACIAAgACAAAABiortQABsQAAAAEAGAAAAAoAAgAAAAwABQANAAEAGwAWAAEAFwAAAB0AAQABAAAABSq0AAKwAAAAAQAYAAAABgABAAAADwABABwAGgABABcAAAAiAAIAAgAAAAYqK7UAArEAAAABABgAAAAKAAIAAAASAAUAEwABAB0AHgABABcAAAA1AAIAAQAAABEqtwADKhIEtQABKhIEtQACsQAAAAEAGAAAABIABAAAABUABAAGAAoABwAQABYAAQAfAB4AAgAXAAAAVgADAAEAAAAoKrQAAcYADSq0AAG2AAWZAA27AAZZEge3AAi/KioqtAABtwAJtQACsQAAAAIAGAAAABIABAAAABgAEQAZABsAGwAnACEAIAAAAAQAAhEJACEAAAAEAAEABgACACIAIwABABcAAAAvAAMAAgAAABcrEgoSBLYACxIMEg22AAsSDhIPtgALsAAAAAEAGAAAAAYAAQAAACMAAQAkAAAAAgAl</byteCode>
+                </class>
+            </byteCode>
+        </config>
+        <pd:inputBindings>
+            <javaCodeActivityInput>
+                <InputXML>
+                    <xsl:value-of select="$Send-HTTP-Request/RequestActivityOutput/asciiContent"/>
+                </InputXML>
+            </javaCodeActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render JSON">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>911</pd:x>
+        <pd:y>61</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <removeRootElementForInput>true</removeRootElementForInput>
+            <ActivityInputEditor ref="pfx5:root"/>
+        </config>
+        <pd:inputBindings>
+            <ns1:ActivityInputClass>
+                <xsl:for-each select="$Parse-XML/Envelope/Body/getOperationDetailsResponse/operation">
+                    <root>
+                        <oper_id>
+                            <xsl:value-of select="oper_id"/>
+                        </oper_id>
+                        <oper_type>
+                            <xsl:value-of select="oper_type"/>
+                        </oper_type>
+                        <msg_type>
+                            <xsl:value-of select="msg_type"/>
+                        </msg_type>
+                        <sttl_type>
+                            <xsl:value-of select="sttl_type"/>
+                        </sttl_type>
+                        <oper_date>
+                            <xsl:value-of select="oper_date"/>
+                        </oper_date>
+                        <host_date>
+                            <xsl:value-of select="host_date"/>
+                        </host_date>
+                        <xsl:if test="$Start/In/posting_date">
+                            <posting_date>
+                                <xsl:value-of select="$Start/In/posting_date"/>
+                            </posting_date>
+                        </xsl:if>
+                        <oper_count>
+                            <xsl:value-of select="oper_count"/>
+                        </oper_count>
+                        <xsl:for-each select="oper_amount">
+                            <oper_amount>
+                                <amount_value>
+                                    <xsl:value-of select="amount_value"/>
+                                </amount_value>
+                                <currency>
+                                    <xsl:value-of select="currency"/>
+                                </currency>
+                            </oper_amount>
+                        </xsl:for-each>
+                        <originator_refnum>
+                            <xsl:value-of select="originator_refnum"/>
+                        </originator_refnum>
+                        <oper_reason>
+                            <xsl:value-of select="oper_reason"/>
+                        </oper_reason>
+                        <status>
+                            <xsl:value-of select="status"/>
+                        </status>
+                        <is_reversal>
+                            <xsl:value-of select="is_reversal"/>
+                        </is_reversal>
+                        <xsl:for-each select="issuer">
+                            <issuer>
+                                <client_id_type>
+                                    <xsl:value-of select="client_id_type"/>
+                                </client_id_type>
+                                <client_id_value>
+                                    <xsl:value-of select="client_id_value"/>
+                                </client_id_value>
+                                <inst_id>
+                                    <xsl:value-of select="inst_id"/>
+                                </inst_id>
+                                <account_number>
+                                    <xsl:value-of select="account_number"/>
+                                </account_number>
+                            </issuer>
+                        </xsl:for-each>
+                        <xsl:for-each select="additional_amount">
+                            <additional_amount>
+                                <amount_value>
+                                    <xsl:value-of select="amount_value"/>
+                                </amount_value>
+                                <currency>
+                                    <xsl:value-of select="currency"/>
+                                </currency>
+                                <amount_type>
+                                    <xsl:value-of select="amount_type"/>
+                                </amount_type>
+                            </additional_amount>
+                        </xsl:for-each>
+                    </root>
+                </xsl:for-each>
+            </ns1:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render-JSON-1">
+        <pd:type>com.tibco.plugin.json.activities.JSONRenderActivity</pd:type>
+        <pd:resourceType>ae.activities.JSONRenderActivity</pd:resourceType>
+        <pd:x>712</pd:x>
+        <pd:y>219</pd:y>
+        <config>
+            <SchemaType>xsdType</SchemaType>
+            <BadgerfishCheck>false</BadgerfishCheck>
+            <ActivityInputEditor ref="pfx2:Envelope"/>
+        </config>
+        <pd:inputBindings>
+            <ns1:ActivityInputClass>
+                <xsl:for-each select="$Parse-XML-1/Envelope">
+                    <Envelope>
+                        <xsl:for-each select="Body">
+                            <Body>
+                                <xsl:for-each select="Fault">
+                                    <Fault>
+                                        <faultcode>
+                                            <xsl:value-of select="faultcode"/>
+                                        </faultcode>
+                                        <faultstring>
+                                            <xsl:value-of select="faultstring"/>
+                                        </faultstring>
+                                        <xsl:for-each select="detail">
+                                            <detail>
+                                                <xsl:for-each select="serviceLevelFault">
+                                                    <serviceLevelFault>
+                                                        <errorCode>
+                                                            <xsl:value-of select="errorCode"/>
+                                                        </errorCode>
+                                                        <errorDesc>
+                                                            <xsl:value-of select="errorDesc"/>
+                                                        </errorDesc>
+                                                    </serviceLevelFault>
+                                                </xsl:for-each>
+                                            </detail>
+                                        </xsl:for-each>
+                                    </Fault>
+                                </xsl:for-each>
+                            </Body>
+                        </xsl:for-each>
+                    </Envelope>
+                </xsl:for-each>
+            </ns1:ActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Send HTTP Request">
+        <pd:type>com.tibco.plugin.http.client.HttpRequestActivity</pd:type>
+        <pd:resourceType>httppalette.httpRequest</pd:resourceType>
+        <pd:x>323</pd:x>
+        <pd:y>57</pd:y>
+        <config>
+            <inputOutputVersion>5.3.0</inputOutputVersion>
+            <newMimeSupport>true</newMimeSupport>
+            <authScheme>NONE</authScheme>
+            <InputHeaders>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Accept" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Accept-Charset" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Accept-Encoding" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Type" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Cookie" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Pragma" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </InputHeaders>
+            <OutputHeaders>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Allow" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Type" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Length" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Content-Encoding" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Date" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Location" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Set-Cookie" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="Pragma" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </OutputHeaders>
+        </config>
+        <pd:inputBindings>
+            <RequestActivityInput>
+                <Host>
+                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/LandTax/HTTP/ATM/host"/>
+                </Host>
+                <Port>
+                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/LandTax/HTTP/ATM/port"/>
+                </Port>
+                <Method>
+                    <xsl:value-of select="'POST'"/>
+                </Method>
+                <RequestURI>
+                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/LandTax/HTTP/ATM/URL"/>
+                </RequestURI>
+                <PostData>
+                    <xsl:value-of select="concat(&#xA;  '&lt;soapenv:Envelope xmlns:soapenv=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; xmlns:get=&quot;http://www.bpc.ru/apigate/command/getOperationDetails/&quot;>',&#xA;    '&lt;soapenv:Header/>',&#xA;    '&lt;soapenv:Body>',&#xA;      '&lt;get:getOperationDetailsRequest>',&#xA;        '&lt;get:operationId>',$Start/In/InStr, '&lt;/get:operationId>',&#xA;      '&lt;/get:getOperationDetailsRequest>',&#xA;    '&lt;/soapenv:Body>',&#xA;  '&lt;/soapenv:Envelope>'&#xA;)"/>
+                </PostData>
+                <Timeout>
+                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/LandTax/HTTP/timeout"/>
+                </Timeout>
+            </RequestActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="filter code">
+        <pd:type>com.tibco.plugin.java.JavaActivity</pd:type>
+        <pd:resourceType>ae.javapalette.javaActivity</pd:resourceType>
+        <pd:x>597</pd:x>
+        <pd:y>59</pd:y>
+        <config>
+            <fileName>OpereationDetailfiltercode</fileName>
+            <packageName>Function.ATM.Card.OpereationDetail</packageName>
+            <fullsource>package Function.ATM.Card.OpereationDetail;
+import java.util.*;
+import java.io.*;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public class OpereationDetailfiltercode{
+/****** START SET/GET METHOD, DO NOT MODIFY *****/
+	protected String inputXML = "";
+	protected String outputXML = "";
+	public String getinputXML() {
+		return inputXML;
+	}
+	public void setinputXML(String val) {
+		inputXML = val;
+	}
+	public String getoutputXML() {
+		return outputXML;
+	}
+	public void setoutputXML(String val) {
+		outputXML = val;
+	}
+/****** END SET/GET METHOD, DO NOT MODIFY *****/
+	public OpereationDetailfiltercode() {
+	}
+	public void invoke() throws Exception {
+/* Available Variables: DO NOT MODIFY
+	In  : String inputXML
+	Out : String outputXML
+* Available Variables: DO NOT MODIFY *****/
+
+
+HashMap&lt;String, String&gt; operTypeMap = new HashMap&lt;&gt;();
+
+// Populate mapping (sample shown — paste your full list here)
+operTypeMap.put("OPTP0803", "ATM settlement");
+operTypeMap.put("OPTP0804", "ATM reset");
+operTypeMap.put("OPTP0805", "ATM receipts setup");
+operTypeMap.put("OPTP0801", "ATM cassettes setup 1");
+operTypeMap.put("OPTP0802", "ATM cassettes setup 2");
+operTypeMap.put("OPTP0806", "ATM cash adjustment");
+operTypeMap.put("OPTP0177", "Create issuer account");
+operTypeMap.put("OPTP0250", "Settlement totals of the terminal");
+operTypeMap.put("OPTP0251", "Clerk totals of the terminal");
+operTypeMap.put("OPTP0252", "Change terminal status");
+operTypeMap.put("OPTP0253", "Change merchant status");
+operTypeMap.put("OPTP0000", "Purchase");
+operTypeMap.put("OPTP0001", "ATM Cash withdrawal");
+operTypeMap.put("OPTP0009", "Purchase with cashback");
+operTypeMap.put("OPTP0012", "POS Cash advance");
+operTypeMap.put("OPTP0018", "Unique Transaction (Quasi Cash)");
+operTypeMap.put("OPTP0020", "Purchase return (Credit)");
+operTypeMap.put("OPTP0028", "Payment transaction");
+operTypeMap.put("OPTP0119", "Issuer fee");
+operTypeMap.put("OPTP0219", "Acquirer fee");
+operTypeMap.put("OPTP0319", "Institution fee");
+operTypeMap.put("OPTP0010", "P2P Debit");
+operTypeMap.put("OPTP0011", "P2P");
+operTypeMap.put("OPTP0022", "Cash-In");
+operTypeMap.put("OPTP0026", "P2P Credit");
+operTypeMap.put("OPTP0030", "Balance inquiry");
+operTypeMap.put("OPTP0031", "Customer inquiry");
+operTypeMap.put("OPTP0039", "Mini statement request");
+operTypeMap.put("OPTP0040", "Customer account funds transfer");
+operTypeMap.put("OPTP0041", "Internal account funds transfer");
+operTypeMap.put("OPTP0042", "Foreign account funds transfer");
+operTypeMap.put("OPTP0070", "PIN Change");
+operTypeMap.put("OPTP0060", "Service provider payment");
+operTypeMap.put("OPTP0029", "Fee collection (debit to originator)");
+operTypeMap.put("OPTP0027", "Payment notification");
+operTypeMap.put("OPTP0171", "Change card status");
+operTypeMap.put("OPTP0173", "Attach service");
+operTypeMap.put("OPTP0174", "Detach service");
+operTypeMap.put("OPTP0402", "Account debit adjustment");
+operTypeMap.put("OPTP0422", "Account credit adjustment");
+operTypeMap.put("OPTP0401", "Set account balance");
+operTypeMap.put("OPTP0043", "Funds transfer credit");
+operTypeMap.put("OPTP0038", "Statement request");
+operTypeMap.put("OPTP0071", "PIN unblock");
+operTypeMap.put("OPTP0403", "Set entity limit");
+operTypeMap.put("OPTP0690", "Create virtual card");
+operTypeMap.put("OPTP0032", "Customer check");
+operTypeMap.put("OPTP0244", "Currency exchange");
+operTypeMap.put("OPTP0412", "Cash withdrawal from account");
+operTypeMap.put("OPTP0432", "Counterparty account debit adjustment");
+operTypeMap.put("OPTP0019", "Fee collection (credit to originator)");
+operTypeMap.put("OPTP0400", "Debit account");
+operTypeMap.put("OPTP0428", "Credit account");
+operTypeMap.put("OPTP0172", "Change account status");
+operTypeMap.put("OPTP0025", "Envelope deposit");
+operTypeMap.put("OPTP0691", "Card token registration");
+operTypeMap.put("OPTP0061", "Service provider payment by agent");
+operTypeMap.put("OPTP0044", "Fund transfer to other bank");
+operTypeMap.put("OPTP0045", "Fund transfer to cash by card");
+operTypeMap.put("OPTP0046", "Fund transfer to cash by cash");
+operTypeMap.put("OPTP0047", "Cash deposit by cash");
+operTypeMap.put("OPTP0048", "Cash by code (Remittance cash withdrawal)");
+operTypeMap.put("OPTP0111", "Fund transfer to external");
+operTypeMap.put("OPTP0110", "Fund transfer to external debit");
+operTypeMap.put("OPTP0126", "Fund transfer to external credit");
+operTypeMap.put("OPTP0080", "Transaction Cost Inquiry");
+operTypeMap.put("OPTP0073", "PIN Setup (change)");
+operTypeMap.put("OPTP0130", "Account to account funds transfer inquiry");
+operTypeMap.put("OPTP0074", "PIN counter reset");
+operTypeMap.put("OPTP0075", "Invalid PIN");
+operTypeMap.put("OPTP0050", "Sale of goods or services");
+operTypeMap.put("OPTP0051", "Cash-out at agent");
+operTypeMap.put("OPTP0052", "Cash-in by agent");
+operTypeMap.put("OPTP0176", "Set default account");
+operTypeMap.put("OPTP0175", "Attach account");
+operTypeMap.put("OPTP0580", "Activate pool account");
+operTypeMap.put("OPTP0579", "Return pool account");
+operTypeMap.put("OPTP0558", "MDES/VDEP PAN update");
+operTypeMap.put("OPTP0559", "MDES/VDEP Token suspend");
+operTypeMap.put("OPTP0560", "MDES/VDEP Token deactivate");
+operTypeMap.put("OPTP0561", "MDES/VDEP Token resume");
+operTypeMap.put("OPTP0049", "Fund transfer from operator");
+operTypeMap.put("OPTP0462", "GL account debit adjustment");
+operTypeMap.put("OPTP0463", "GL account credit adjustment");
+operTypeMap.put("OPTP1900", "Increase arrested amount");
+operTypeMap.put("OPTP1901", "Decrease arrested amount");
+operTypeMap.put("OPTP0034", "Tips");
+operTypeMap.put("OPTP1700", "Referral points earning");
+operTypeMap.put("OPTP0037", "Offline statement request");
+operTypeMap.put("OPTP1600", "Priority Pass Lounge Visit");
+operTypeMap.put("OPTP0002", "Debit notification");
+operTypeMap.put("OPTP1810", "Network interchange value");
+operTypeMap.put("OPTP1820", "Network interchange fee");
+operTypeMap.put("OPTP1830", "Network charges");
+operTypeMap.put("OPTP1001", "Providing credit limit");
+operTypeMap.put("OPTP1010", "Credit reserve");
+operTypeMap.put("OPTP0423", "Debit the Assigned exceed limit");
+operTypeMap.put("OPTP1002", "Temporary increase credit limit");
+operTypeMap.put("OPTP1035", "Credit balance transfer");
+operTypeMap.put("OPTP1003", "Temporary reduce credit limit");
+operTypeMap.put("OPTP1004", "Restore temporary increased credit limit");
+operTypeMap.put("OPTP1005", "Restore temporary reduced credit limit");
+operTypeMap.put("OPTP1501", "DPP registration");
+operTypeMap.put("OPTP1500", "DPP purchase");
+operTypeMap.put("OPTP1502", "Debt restructuring into DPP");
+operTypeMap.put("OPTP1503", "Providing DPP limit");
+operTypeMap.put("OPTP1504", "DPP cancellation");
+operTypeMap.put("OPTP1505", "DPP modification");
+operTypeMap.put("OPTP1506", "DPP re-creation");
+operTypeMap.put("OPTP1102", "Manual loyalty points redemption");
+operTypeMap.put("OPTP1122", "Manual loyalty points enrollment");
+operTypeMap.put("OPTP1100", "Loyalty points purchase");
+operTypeMap.put("OPTP1128", "Loyalty points earning");
+operTypeMap.put("OPTP1138", "Loyalty points transfer");
+operTypeMap.put("OPTP1148", "Rewards loyalty to cardholder");
+operTypeMap.put("OPTP0900", "Purchase for Electronic Certificate (only)");
+operTypeMap.put("OPTP0920", "Refund of Electronic Certificate (only)");
+operTypeMap.put("OPTP2100", "Fund Transfer");
+operTypeMap.put("OPTP2101", "Account verify");
+operTypeMap.put("OPTP2102", "Fund Transfer IN");
+operTypeMap.put("OPTP2103", "Fund Transfer OUT");
+operTypeMap.put("OPTP2104", "Pin Verify");
+operTypeMap.put("OPTP1910", "Reporting");
+operTypeMap.put("OPTP1911", "Recharge advice");
+operTypeMap.put("OPTP6001", "Account merchant debit adjustment");
+operTypeMap.put("OPTP0930", "Cheque deposit");
+operTypeMap.put("OPTP6002", "Fund in Lapnet");
+operTypeMap.put("OPTP6003", "Fund out at Laps ATM");
+operTypeMap.put("OPTP6004", "Fund out at LVB ATM");
+operTypeMap.put("OPTP6005", "IBFT Tranfer Lapnet");
+operTypeMap.put("OPTP0178", "Detach account");
+operTypeMap.put("OPTP1912", "Merchant credit\\debit amounts");
+operTypeMap.put("OPTP1913", "Total movement by member bank");
+operTypeMap.put("OPTP1914", "Bearer fees");
+operTypeMap.put("OPTP1917", "Merchant payment incident");
+operTypeMap.put("OPTP1918", "Rebate notice");
+operTypeMap.put("OPTP1915", "Delegation card info");
+operTypeMap.put("OPTP1916", "Delegation account info");
+operTypeMap.put("OPTP1919", "Self-service operation");
+operTypeMap.put("OPTP1920", "Card Perso Request Acknowledgement");
+operTypeMap.put("OPTP0404", "IP: Net Position balance reset (debit and credit)");
+operTypeMap.put("OPTP1921", "Card notice expiration");
+operTypeMap.put("OPTP1924", "Opposition (Card block request)");
+operTypeMap.put("OPTP1925", "Real-time activity notice");
+operTypeMap.put("OPTP1926", "LIS Message");
+operTypeMap.put("OPTP1922", "Card personalization request Prepaid");
+operTypeMap.put("OPTP1923", "Request return prepaid card");
+operTypeMap.put("OPTP1927", "Information request for check book");
+operTypeMap.put("OPTP1928", "Information request for carrier reading");
+operTypeMap.put("OPTP1929", "Information from mini-reader carrier");
+operTypeMap.put("OPTP1507", "Merchant Installment");
+operTypeMap.put("OPTP0901", "Purchase for own funds and for Electronic Certificate (both)");
+operTypeMap.put("OPTP0921", "Refund of own funds and Electronic Certificate (both)");
+operTypeMap.put("OPTP1930", "VISA Authorization Notice");
+operTypeMap.put("OPTP0405", "IP: Bill payment");
+operTypeMap.put("OPTP0406", "IP: Government payment");
+operTypeMap.put("OPTP0407", "IP: Merchant payment");
+operTypeMap.put("OPTP0470", "Instant payment return operation");
+operTypeMap.put("OPTP0320", "Portal Fee Originator");
+operTypeMap.put("OPTP0321", "Portal Fee Receiver");
+operTypeMap.put("OPTP0701", "Reject credit");
+operTypeMap.put("OPTP0702", "Reject debit");
+
+// Add the full list here as needed
+
+// Pattern to extract the oper_type value
+Pattern pattern = Pattern.compile("&lt;oper_type&gt;(.*?)&lt;/oper_type&gt;");
+Matcher matcher = pattern.matcher(inputXML);
+StringBuffer sb = new StringBuffer();
+
+while (matcher.find()) {
+    String code = matcher.group(1);
+    String description = operTypeMap.get(code);
+    
+    if (description != null) {
+        matcher.appendReplacement(sb, "&lt;oper_type&gt;" + code + " - " + description + "&lt;/oper_type&gt;");
+    } else {
+        matcher.appendReplacement(sb, "&lt;oper_type&gt;" + code + "&lt;/oper_type&gt;"); // no change
+    }
+}
+
+matcher.appendTail(sb);
+
+outputXML = sb.toString();
+;}
+}
+</fullsource>
+            <inputData>
+                <row>
+                    <fieldName>inputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </inputData>
+            <outputData>
+                <row>
+                    <fieldName>outputXML</fieldName>
+                    <fieldType>string</fieldType>
+                    <fieldRequired>optional</fieldRequired>
+                </row>
+            </outputData>
+            <byteCode>
+                <class>
+                    <name>OpereationDetailfiltercode</name>
+                    <byteCode>yv66vgAAADMC7gkBXwF6CQFfAXsKAWABfAgBfQcBfgoABQF8CAF/CAGACgAFAYEIAYIIAYMIAYQIAYUIAYYIAYcIAYgIAYkIAYoIAYsIAYwIAY0IAY4IAY8IAZAIAZEIAZIIAZMIAZQIAZUIAZYIAZcIAZgIAZkIAZoIAZsIAZwIAZ0IAZ4IAZ8IAaAIAaEIAaIIAaMIAaQIAaUIAaYIAacIAagIAakIAaoIAasIAawIAa0IAa4IAa8IAbAIAbEIAbIIAbMIAbQIAbUIAbYIAbcIAbgIAbkIAboIAbsIAbwIAb0IAb4IAb8IAcAIAcEIAcIIAcMIAcQIAcUIAcYIAccIAcgIAckIAcoIAcsIAcwIAc0IAc4IAc8IAdAIAdEIAdIIAdMIAdQIAdUIAdYIAdcIAdgIAdkIAdoIAdsIAdwIAd0IAd4IAd8IAeAIAeEIAeIIAeMIAeQIAeUIAeYIAecIAegIAekIAeoIAesIAewIAe0IAe4IAe8IAfAIAfEIAfIIAfMIAfQIAfUIAfYIAfcIAfgIAfkIAfoIAfsIAfwIAf0IAf4IAf8IAgAIAgEIAgIIAgMIAgQIAgUIAgYIAgcIAggIAgkIAgoIAgsIAgwIAg0IAg4IAg8IAhAIAhEIAhIIAhMIAhQIAhUIAhYIAhcIAhgIAhkIAhoIAhsIAhwIAh0IAh4IAh8IAiAIAiEIAiIIAiMIAiQIAiUIAiYIAicIAigIAikIAioIAisIAiwIAi0IAi4IAi8IAjAIAjEIAjIIAjMIAjQIAjUIAjYIAjcIAjgIAjkIAjoIAjsIAjwIAj0IAj4IAj8IAkAIAkEIAkIIAkMIAkQIAkUIAkYIAkcIAkgIAkkIAkoIAksIAkwIAk0IAk4IAk8IAlAIAlEIAlIIAlMIAlQIAlUIAlYIAlcIAlgIAlkIAloIAlsIAlwIAl0IAl4IAl8IAmAIAmEIAmIIAmMIAmQIAmUIAmYIAmcIAmgIAmkIAmoIAmsIAmwIAm0IAm4IAm8IAnAIAnEIAnIIAnMIAnQIAnUIAnYIAncIAngIAnkIAnoIAnsIAnwIAn0IAn4IAn8IAoAIAoEIAoIIAoMIAoQIAoUIAoYIAocIAogIAokIAooIAosIAowIAo0IAo4IAo8IApAIApEIApIIApMIApQIApUIApYIApcIApgIApkIApoIApsIApwIAp0IAp4IAp8IAqAIAqEIAqIIAqMIAqQIAqUIAqYIAqcIAqgIAqkIAqoIAqsIAqwIAq0IAq4IAq8IArAIArEIArIIArMIArQIArUIArYIArcIArgIArkIAroIArsIArwIAr0IAr4IAr8IAsAIAsEIAsIIAsMIAsQKAsUCxgoCxQLHBwLICgFPAXwKAskCygoCyQLLCgAFAswHAs0HAs4KAVUBfAgCzwoBVQLQCALRCALSCgFVAtMKAskC1AoCyQLVCgFPAtMHAtYHAtcBAAhpbnB1dFhNTAEAEkxqYXZhL2xhbmcvU3RyaW5nOwEACW91dHB1dFhNTAEAC2dldGlucHV0WE1MAQAUKClMamF2YS9sYW5nL1N0cmluZzsBAARDb2RlAQAPTGluZU51bWJlclRhYmxlAQALc2V0aW5wdXRYTUwBABUoTGphdmEvbGFuZy9TdHJpbmc7KVYBAAxnZXRvdXRwdXRYTUwBAAxzZXRvdXRwdXRYTUwBAAY8aW5pdD4BAAMoKVYBAAZpbnZva2UBAA1TdGFja01hcFRhYmxlBwLWBwF+BwLYBwLZBwLIBwLNAQAKRXhjZXB0aW9ucwcC2gEAClNvdXJjZUZpbGUBAB9PcGVyZWF0aW9uRGV0YWlsZmlsdGVyY29kZS5qYXZhDAFhAWIMAWMBYgwBbAFtAQAAAQARamF2YS91dGlsL0hhc2hNYXABAAhPUFRQMDgwMwEADkFUTSBzZXR0bGVtZW50DALbAtwBAAhPUFRQMDgwNAEACUFUTSByZXNldAEACE9QVFAwODA1AQASQVRNIHJlY2VpcHRzIHNldHVwAQAIT1BUUDA4MDEBABVBVE0gY2Fzc2V0dGVzIHNldHVwIDEBAAhPUFRQMDgwMgEAFUFUTSBjYXNzZXR0ZXMgc2V0dXAgMgEACE9QVFAwODA2AQATQVRNIGNhc2ggYWRqdXN0bWVudAEACE9QVFAwMTc3AQAVQ3JlYXRlIGlzc3VlciBhY2NvdW50AQAIT1BUUDAyNTABACFTZXR0bGVtZW50IHRvdGFscyBvZiB0aGUgdGVybWluYWwBAAhPUFRQMDI1MQEAHENsZXJrIHRvdGFscyBvZiB0aGUgdGVybWluYWwBAAhPUFRQMDI1MgEAFkNoYW5nZSB0ZXJtaW5hbCBzdGF0dXMBAAhPUFRQMDI1MwEAFkNoYW5nZSBtZXJjaGFudCBzdGF0dXMBAAhPUFRQMDAwMAEACFB1cmNoYXNlAQAIT1BUUDAwMDEBABNBVE0gQ2FzaCB3aXRoZHJhd2FsAQAIT1BUUDAwMDkBABZQdXJjaGFzZSB3aXRoIGNhc2hiYWNrAQAIT1BUUDAwMTIBABBQT1MgQ2FzaCBhZHZhbmNlAQAIT1BUUDAwMTgBAB9VbmlxdWUgVHJhbnNhY3Rpb24gKFF1YXNpIENhc2gpAQAIT1BUUDAwMjABABhQdXJjaGFzZSByZXR1cm4gKENyZWRpdCkBAAhPUFRQMDAyOAEAE1BheW1lbnQgdHJhbnNhY3Rpb24BAAhPUFRQMDExOQEACklzc3VlciBmZWUBAAhPUFRQMDIxOQEADEFjcXVpcmVyIGZlZQEACE9QVFAwMzE5AQAPSW5zdGl0dXRpb24gZmVlAQAIT1BUUDAwMTABAAlQMlAgRGViaXQBAAhPUFRQMDAxMQEAA1AyUAEACE9QVFAwMDIyAQAHQ2FzaC1JbgEACE9QVFAwMDI2AQAKUDJQIENyZWRpdAEACE9QVFAwMDMwAQAPQmFsYW5jZSBpbnF1aXJ5AQAIT1BUUDAwMzEBABBDdXN0b21lciBpbnF1aXJ5AQAIT1BUUDAwMzkBABZNaW5pIHN0YXRlbWVudCByZXF1ZXN0AQAIT1BUUDAwNDABAB9DdXN0b21lciBhY2NvdW50IGZ1bmRzIHRyYW5zZmVyAQAIT1BUUDAwNDEBAB9JbnRlcm5hbCBhY2NvdW50IGZ1bmRzIHRyYW5zZmVyAQAIT1BUUDAwNDIBAB5Gb3JlaWduIGFjY291bnQgZnVuZHMgdHJhbnNmZXIBAAhPUFRQMDA3MAEAClBJTiBDaGFuZ2UBAAhPUFRQMDA2MAEAGFNlcnZpY2UgcHJvdmlkZXIgcGF5bWVudAEACE9QVFAwMDI5AQAkRmVlIGNvbGxlY3Rpb24gKGRlYml0IHRvIG9yaWdpbmF0b3IpAQAIT1BUUDAwMjcBABRQYXltZW50IG5vdGlmaWNhdGlvbgEACE9QVFAwMTcxAQASQ2hhbmdlIGNhcmQgc3RhdHVzAQAIT1BUUDAxNzMBAA5BdHRhY2ggc2VydmljZQEACE9QVFAwMTc0AQAORGV0YWNoIHNlcnZpY2UBAAhPUFRQMDQwMgEAGEFjY291bnQgZGViaXQgYWRqdXN0bWVudAEACE9QVFAwNDIyAQAZQWNjb3VudCBjcmVkaXQgYWRqdXN0bWVudAEACE9QVFAwNDAxAQATU2V0IGFjY291bnQgYmFsYW5jZQEACE9QVFAwMDQzAQAVRnVuZHMgdHJhbnNmZXIgY3JlZGl0AQAIT1BUUDAwMzgBABFTdGF0ZW1lbnQgcmVxdWVzdAEACE9QVFAwMDcxAQALUElOIHVuYmxvY2sBAAhPUFRQMDQwMwEAEFNldCBlbnRpdHkgbGltaXQBAAhPUFRQMDY5MAEAE0NyZWF0ZSB2aXJ0dWFsIGNhcmQBAAhPUFRQMDAzMgEADkN1c3RvbWVyIGNoZWNrAQAIT1BUUDAyNDQBABFDdXJyZW5jeSBleGNoYW5nZQEACE9QVFAwNDEyAQAcQ2FzaCB3aXRoZHJhd2FsIGZyb20gYWNjb3VudAEACE9QVFAwNDMyAQAlQ291bnRlcnBhcnR5IGFjY291bnQgZGViaXQgYWRqdXN0bWVudAEACE9QVFAwMDE5AQAlRmVlIGNvbGxlY3Rpb24gKGNyZWRpdCB0byBvcmlnaW5hdG9yKQEACE9QVFAwNDAwAQANRGViaXQgYWNjb3VudAEACE9QVFAwNDI4AQAOQ3JlZGl0IGFjY291bnQBAAhPUFRQMDE3MgEAFUNoYW5nZSBhY2NvdW50IHN0YXR1cwEACE9QVFAwMDI1AQAQRW52ZWxvcGUgZGVwb3NpdAEACE9QVFAwNjkxAQAXQ2FyZCB0b2tlbiByZWdpc3RyYXRpb24BAAhPUFRQMDA2MQEAIVNlcnZpY2UgcHJvdmlkZXIgcGF5bWVudCBieSBhZ2VudAEACE9QVFAwMDQ0AQAbRnVuZCB0cmFuc2ZlciB0byBvdGhlciBiYW5rAQAIT1BUUDAwNDUBAB1GdW5kIHRyYW5zZmVyIHRvIGNhc2ggYnkgY2FyZAEACE9QVFAwMDQ2AQAdRnVuZCB0cmFuc2ZlciB0byBjYXNoIGJ5IGNhc2gBAAhPUFRQMDA0NwEAFENhc2ggZGVwb3NpdCBieSBjYXNoAQAIT1BUUDAwNDgBAClDYXNoIGJ5IGNvZGUgKFJlbWl0dGFuY2UgY2FzaCB3aXRoZHJhd2FsKQEACE9QVFAwMTExAQAZRnVuZCB0cmFuc2ZlciB0byBleHRlcm5hbAEACE9QVFAwMTEwAQAfRnVuZCB0cmFuc2ZlciB0byBleHRlcm5hbCBkZWJpdAEACE9QVFAwMTI2AQAgRnVuZCB0cmFuc2ZlciB0byBleHRlcm5hbCBjcmVkaXQBAAhPUFRQMDA4MAEAGFRyYW5zYWN0aW9uIENvc3QgSW5xdWlyeQEACE9QVFAwMDczAQASUElOIFNldHVwIChjaGFuZ2UpAQAIT1BUUDAxMzABAClBY2NvdW50IHRvIGFjY291bnQgZnVuZHMgdHJhbnNmZXIgaW5xdWlyeQEACE9QVFAwMDc0AQARUElOIGNvdW50ZXIgcmVzZXQBAAhPUFRQMDA3NQEAC0ludmFsaWQgUElOAQAIT1BUUDAwNTABABlTYWxlIG9mIGdvb2RzIG9yIHNlcnZpY2VzAQAIT1BUUDAwNTEBABFDYXNoLW91dCBhdCBhZ2VudAEACE9QVFAwMDUyAQAQQ2FzaC1pbiBieSBhZ2VudAEACE9QVFAwMTc2AQATU2V0IGRlZmF1bHQgYWNjb3VudAEACE9QVFAwMTc1AQAOQXR0YWNoIGFjY291bnQBAAhPUFRQMDU4MAEAFUFjdGl2YXRlIHBvb2wgYWNjb3VudAEACE9QVFAwNTc5AQATUmV0dXJuIHBvb2wgYWNjb3VudAEACE9QVFAwNTU4AQAUTURFUy9WREVQIFBBTiB1cGRhdGUBAAhPUFRQMDU1OQEAF01ERVMvVkRFUCBUb2tlbiBzdXNwZW5kAQAIT1BUUDA1NjABABpNREVTL1ZERVAgVG9rZW4gZGVhY3RpdmF0ZQEACE9QVFAwNTYxAQAWTURFUy9WREVQIFRva2VuIHJlc3VtZQEACE9QVFAwMDQ5AQAbRnVuZCB0cmFuc2ZlciBmcm9tIG9wZXJhdG9yAQAIT1BUUDA0NjIBABtHTCBhY2NvdW50IGRlYml0IGFkanVzdG1lbnQBAAhPUFRQMDQ2MwEAHEdMIGFjY291bnQgY3JlZGl0IGFkanVzdG1lbnQBAAhPUFRQMTkwMAEAGEluY3JlYXNlIGFycmVzdGVkIGFtb3VudAEACE9QVFAxOTAxAQAYRGVjcmVhc2UgYXJyZXN0ZWQgYW1vdW50AQAIT1BUUDAwMzQBAARUaXBzAQAIT1BUUDE3MDABABdSZWZlcnJhbCBwb2ludHMgZWFybmluZwEACE9QVFAwMDM3AQAZT2ZmbGluZSBzdGF0ZW1lbnQgcmVxdWVzdAEACE9QVFAxNjAwAQAaUHJpb3JpdHkgUGFzcyBMb3VuZ2UgVmlzaXQBAAhPUFRQMDAwMgEAEkRlYml0IG5vdGlmaWNhdGlvbgEACE9QVFAxODEwAQAZTmV0d29yayBpbnRlcmNoYW5nZSB2YWx1ZQEACE9QVFAxODIwAQAXTmV0d29yayBpbnRlcmNoYW5nZSBmZWUBAAhPUFRQMTgzMAEAD05ldHdvcmsgY2hhcmdlcwEACE9QVFAxMDAxAQAWUHJvdmlkaW5nIGNyZWRpdCBsaW1pdAEACE9QVFAxMDEwAQAOQ3JlZGl0IHJlc2VydmUBAAhPUFRQMDQyMwEAH0RlYml0IHRoZSBBc3NpZ25lZCBleGNlZWQgbGltaXQBAAhPUFRQMTAwMgEAH1RlbXBvcmFyeSBpbmNyZWFzZSBjcmVkaXQgbGltaXQBAAhPUFRQMTAzNQEAF0NyZWRpdCBiYWxhbmNlIHRyYW5zZmVyAQAIT1BUUDEwMDMBAB1UZW1wb3JhcnkgcmVkdWNlIGNyZWRpdCBsaW1pdAEACE9QVFAxMDA0AQAoUmVzdG9yZSB0ZW1wb3JhcnkgaW5jcmVhc2VkIGNyZWRpdCBsaW1pdAEACE9QVFAxMDA1AQAmUmVzdG9yZSB0ZW1wb3JhcnkgcmVkdWNlZCBjcmVkaXQgbGltaXQBAAhPUFRQMTUwMQEAEERQUCByZWdpc3RyYXRpb24BAAhPUFRQMTUwMAEADERQUCBwdXJjaGFzZQEACE9QVFAxNTAyAQAbRGVidCByZXN0cnVjdHVyaW5nIGludG8gRFBQAQAIT1BUUDE1MDMBABNQcm92aWRpbmcgRFBQIGxpbWl0AQAIT1BUUDE1MDQBABBEUFAgY2FuY2VsbGF0aW9uAQAIT1BUUDE1MDUBABBEUFAgbW9kaWZpY2F0aW9uAQAIT1BUUDE1MDYBAA9EUFAgcmUtY3JlYXRpb24BAAhPUFRQMTEwMgEAIE1hbnVhbCBsb3lhbHR5IHBvaW50cyByZWRlbXB0aW9uAQAIT1BUUDExMjIBACBNYW51YWwgbG95YWx0eSBwb2ludHMgZW5yb2xsbWVudAEACE9QVFAxMTAwAQAXTG95YWx0eSBwb2ludHMgcHVyY2hhc2UBAAhPUFRQMTEyOAEAFkxveWFsdHkgcG9pbnRzIGVhcm5pbmcBAAhPUFRQMTEzOAEAF0xveWFsdHkgcG9pbnRzIHRyYW5zZmVyAQAIT1BUUDExNDgBAB1SZXdhcmRzIGxveWFsdHkgdG8gY2FyZGhvbGRlcgEACE9QVFAwOTAwAQAqUHVyY2hhc2UgZm9yIEVsZWN0cm9uaWMgQ2VydGlmaWNhdGUgKG9ubHkpAQAIT1BUUDA5MjABACdSZWZ1bmQgb2YgRWxlY3Ryb25pYyBDZXJ0aWZpY2F0ZSAob25seSkBAAhPUFRQMjEwMAEADUZ1bmQgVHJhbnNmZXIBAAhPUFRQMjEwMQEADkFjY291bnQgdmVyaWZ5AQAIT1BUUDIxMDIBABBGdW5kIFRyYW5zZmVyIElOAQAIT1BUUDIxMDMBABFGdW5kIFRyYW5zZmVyIE9VVAEACE9QVFAyMTA0AQAKUGluIFZlcmlmeQEACE9QVFAxOTEwAQAJUmVwb3J0aW5nAQAIT1BUUDE5MTEBAA9SZWNoYXJnZSBhZHZpY2UBAAhPUFRQNjAwMQEAIUFjY291bnQgbWVyY2hhbnQgZGViaXQgYWRqdXN0bWVudAEACE9QVFAwOTMwAQAOQ2hlcXVlIGRlcG9zaXQBAAhPUFRQNjAwMgEADkZ1bmQgaW4gTGFwbmV0AQAIT1BUUDYwMDMBABRGdW5kIG91dCBhdCBMYXBzIEFUTQEACE9QVFA2MDA0AQATRnVuZCBvdXQgYXQgTFZCIEFUTQEACE9QVFA2MDA1AQATSUJGVCBUcmFuZmVyIExhcG5ldAEACE9QVFAwMTc4AQAORGV0YWNoIGFjY291bnQBAAhPUFRQMTkxMgEAHU1lcmNoYW50IGNyZWRpdFxkZWJpdCBhbW91bnRzAQAIT1BUUDE5MTMBAB1Ub3RhbCBtb3ZlbWVudCBieSBtZW1iZXIgYmFuawEACE9QVFAxOTE0AQALQmVhcmVyIGZlZXMBAAhPUFRQMTkxNwEAGU1lcmNoYW50IHBheW1lbnQgaW5jaWRlbnQBAAhPUFRQMTkxOAEADVJlYmF0ZSBub3RpY2UBAAhPUFRQMTkxNQEAFERlbGVnYXRpb24gY2FyZCBpbmZvAQAIT1BUUDE5MTYBABdEZWxlZ2F0aW9uIGFjY291bnQgaW5mbwEACE9QVFAxOTE5AQAWU2VsZi1zZXJ2aWNlIG9wZXJhdGlvbgEACE9QVFAxOTIwAQAiQ2FyZCBQZXJzbyBSZXF1ZXN0IEFja25vd2xlZGdlbWVudAEACE9QVFAwNDA0AQAxSVA6IE5ldCBQb3NpdGlvbiBiYWxhbmNlIHJlc2V0IChkZWJpdCBhbmQgY3JlZGl0KQEACE9QVFAxOTIxAQAWQ2FyZCBub3RpY2UgZXhwaXJhdGlvbgEACE9QVFAxOTI0AQAfT3Bwb3NpdGlvbiAoQ2FyZCBibG9jayByZXF1ZXN0KQEACE9QVFAxOTI1AQAZUmVhbC10aW1lIGFjdGl2aXR5IG5vdGljZQEACE9QVFAxOTI2AQALTElTIE1lc3NhZ2UBAAhPUFRQMTkyMgEAJENhcmQgcGVyc29uYWxpemF0aW9uIHJlcXVlc3QgUHJlcGFpZAEACE9QVFAxOTIzAQAbUmVxdWVzdCByZXR1cm4gcHJlcGFpZCBjYXJkAQAIT1BUUDE5MjcBACJJbmZvcm1hdGlvbiByZXF1ZXN0IGZvciBjaGVjayBib29rAQAIT1BUUDE5MjgBACdJbmZvcm1hdGlvbiByZXF1ZXN0IGZvciBjYXJyaWVyIHJlYWRpbmcBAAhPUFRQMTkyOQEAJEluZm9ybWF0aW9uIGZyb20gbWluaS1yZWFkZXIgY2FycmllcgEACE9QVFAxNTA3AQAUTWVyY2hhbnQgSW5zdGFsbG1lbnQBAAhPUFRQMDkwMQEAPFB1cmNoYXNlIGZvciBvd24gZnVuZHMgYW5kIGZvciBFbGVjdHJvbmljIENlcnRpZmljYXRlIChib3RoKQEACE9QVFAwOTIxAQA1UmVmdW5kIG9mIG93biBmdW5kcyBhbmQgRWxlY3Ryb25pYyBDZXJ0aWZpY2F0ZSAoYm90aCkBAAhPUFRQMTkzMAEAGVZJU0EgQXV0aG9yaXphdGlvbiBOb3RpY2UBAAhPUFRQMDQwNQEAEElQOiBCaWxsIHBheW1lbnQBAAhPUFRQMDQwNgEAFklQOiBHb3Zlcm5tZW50IHBheW1lbnQBAAhPUFRQMDQwNwEAFElQOiBNZXJjaGFudCBwYXltZW50AQAIT1BUUDA0NzABACBJbnN0YW50IHBheW1lbnQgcmV0dXJuIG9wZXJhdGlvbgEACE9QVFAwMzIwAQAVUG9ydGFsIEZlZSBPcmlnaW5hdG9yAQAIT1BUUDAzMjEBABNQb3J0YWwgRmVlIFJlY2VpdmVyAQAIT1BUUDA3MDEBAA1SZWplY3QgY3JlZGl0AQAIT1BUUDA3MDIBAAxSZWplY3QgZGViaXQBABw8b3Blcl90eXBlPiguKj8pPC9vcGVyX3R5cGU+BwLYDALdAt4MAt8C4AEAFmphdmEvbGFuZy9TdHJpbmdCdWZmZXIHAtkMAuEC4gwC4wLkDALlAuYBABBqYXZhL2xhbmcvU3RyaW5nAQAXamF2YS9sYW5nL1N0cmluZ0J1aWxkZXIBAAs8b3Blcl90eXBlPgwC5wLoAQADIC0gAQAMPC9vcGVyX3R5cGU+DALpAWUMAuoC6wwC7ALtAQA9RnVuY3Rpb24vQVRNL0NhcmQvT3BlcmVhdGlvbkRldGFpbC9PcGVyZWF0aW9uRGV0YWlsZmlsdGVyY29kZQEAEGphdmEvbGFuZy9PYmplY3QBABdqYXZhL3V0aWwvcmVnZXgvUGF0dGVybgEAF2phdmEvdXRpbC9yZWdleC9NYXRjaGVyAQATamF2YS9sYW5nL0V4Y2VwdGlvbgEAA3B1dAEAOChMamF2YS9sYW5nL09iamVjdDtMamF2YS9sYW5nL09iamVjdDspTGphdmEvbGFuZy9PYmplY3Q7AQAHY29tcGlsZQEALShMamF2YS9sYW5nL1N0cmluZzspTGphdmEvdXRpbC9yZWdleC9QYXR0ZXJuOwEAB21hdGNoZXIBADMoTGphdmEvbGFuZy9DaGFyU2VxdWVuY2U7KUxqYXZhL3V0aWwvcmVnZXgvTWF0Y2hlcjsBAARmaW5kAQADKClaAQAFZ3JvdXABABUoSSlMamF2YS9sYW5nL1N0cmluZzsBAANnZXQBACYoTGphdmEvbGFuZy9PYmplY3Q7KUxqYXZhL2xhbmcvT2JqZWN0OwEABmFwcGVuZAEALShMamF2YS9sYW5nL1N0cmluZzspTGphdmEvbGFuZy9TdHJpbmdCdWlsZGVyOwEACHRvU3RyaW5nAQARYXBwZW5kUmVwbGFjZW1lbnQBAEUoTGphdmEvbGFuZy9TdHJpbmdCdWZmZXI7TGphdmEvbGFuZy9TdHJpbmc7KUxqYXZhL3V0aWwvcmVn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</byteCode>
+                </class>
+            </byteCode>
+        </config>
+        <pd:inputBindings>
+            <javaCodeActivityInput>
+                <xsl:if test="$remove-namespaces/javaCodeActivityOutput/OutputXML">
+                    <inputXML>
+                        <xsl:value-of select="$remove-namespaces/javaCodeActivityOutput/OutputXML"/>
+                    </inputXML>
+                </xsl:if>
+            </javaCodeActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Send HTTP Request</pd:from>
+        <pd:to>remove-namespaces</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render JSON</pd:from>
+        <pd:to>Assign-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Send HTTP Request</pd:from>
+        <pd:to>Java Code</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Java Code</pd:from>
+        <pd:to>Parse-XML-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse-XML-1</pd:from>
+        <pd:to>Render-JSON-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-JSON-1</pd:from>
+        <pd:to>Assign-1-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign-1-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Send HTTP Request</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>remove-namespaces</pd:from>
+        <pd:to>filter code</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>filter code</pd:from>
+        <pd:to>Parse XML</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>Render JSON</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

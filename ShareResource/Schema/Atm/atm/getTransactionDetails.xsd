@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/getTransactionDetails/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/getTransactionDetails/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="getTransactionDetailsRequest" type="agc:getTransactionDetailsRequestType"/>
+  <xsd:element name="getTransactionDetailsResponse" type="agc:getTransactionDetailsResponseType"/>
+  <xsd:complexType name="getTransactionDetailsRequestType">
+    <xsd:sequence>
+      <xsd:element name="utrnno" type="agg:utrnnoType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор транзакции в SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVFE transaction identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element default="false" minOccurs="0" name="reversal" type="agg:reversalType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор транзакции в SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVFE transaction identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getTransactionDetailsResponseType">
+    <xsd:sequence>
+      <xsd:element name="transaction" type="agc:transactionDataType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Параметры транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Transaction parameters.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="transactionDataType">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="ru">Параметры транзакции.</xsd:documentation>
+      <xsd:documentation xml:lang="en">Transaction parameters.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="boWriteOffDate" type="xsd:dateTime">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Дата и время списания в SVBO.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVBO write-off date/time.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="authorizationDate" type="xsd:dateTime">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Дата и время авторизации.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Authorization date/time.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="transactionType" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Тип транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Transaction type.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="operationDirection" type="agg:debitCreditIndicatorType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Направление транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Defines whether the transaction is debit or credit.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="amount" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Сумма операции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Transaction amount.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="currency" type="agg:currencyN3CodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Валюта операции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Transaction currency.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="amountInAccountCurrency" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Сумма операции в валюте счета.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Transaction amount in account currency.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="utrnno" type="agg:utrnnoType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор транзакции в SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVFE transaction identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="boUtrnno" type="agg:utrnnoType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор транзакции в SVBO.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVBO transaction identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="transactionDescription" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Описание транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Transaction description.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="feeDirection" type="agg:debitCreditIndicatorType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Направление комиссии.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Defines whether the fee is debit or credit.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="acquireFeeAmount" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Сумма эквайерской комиссии, расчитанная по операции в SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Acquirer fee amount calculated by SVFE transaction.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="feIssuerFeeAmount" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Сумма эмитентской комиссии, расчитанная по операции в SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Issuer fee amount calculated by SVFE transaction.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="boIssuerFeeAmount" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Сумма эмитентской комиссии, расчитанная по операции в SVBO.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Issuer fee amount calculated by SVBO transaction.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="mcc" type="agg:mccType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">MCC.</xsd:documentation>
+          <xsd:documentation xml:lang="en">MCC.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="merchantCountry" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Страна мерчанта.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Merchant country.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="merchantCity" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Город мерчанта.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Merchant city.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="merchantName" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Название мерчанта.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Merchant name.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="merchantId" type="agg:merchantIdType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор мерчанта.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Merchant identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="terminalAddress" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Адрес терминала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Terminal's address.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="posDataCode" type="agg:posDataCodeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">POS data code.</xsd:documentation>
+          <xsd:documentation xml:lang="en">POS data code.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="authorizationIdResponse" type="agg:authorizationIdResponseType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор авторизации.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Authorization identifier</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="reversalDate" type="agg:transactionDateType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Дата и время реверсала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Reversal transaction date/time.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="reversal" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Признак реверсала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Reversal transaction flag.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="reversalAllowed" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Признак возможности реверсала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Indicates if reversal allowed.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="requestAmount" type="agg:amountType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Запрошенная сумма для данной транзакции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Requested transaction amount for the given transaction.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="terminalId" type="agg:terminalIdentificationType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор терминала.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Terminal identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="payId" type="agg:string20">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор, назначенный поставщиком услуг.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Identifier assigned by a payment provider.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="internalResponseCode" type="agg:responseCodeInternalType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Внутренний код ответа SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVFE internal response code.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="internalResponseCodeDescription" type="agg:string255">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Описание внутреннего кода ответа SVFE.</xsd:documentation>
+          <xsd:documentation xml:lang="en">SVFE internal response code description.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="systemTraceAuditNumber" type="agg:systemTraceAuditNumberType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Номер записи аудита.</xsd:documentation>
+          <xsd:documentation xml:lang="en">System trace audit number.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="issuerInstitutionId" type="agg:institutionIdType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор эмитентского института.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Issuer institution identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="acquirerInstitutionId" type="agg:institutionIdType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Идентификатор эквайерского института.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Acquirer institution identifier.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="operationType" type="agg:operationTypeType">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="ru">Тип операции.</xsd:documentation>
+          <xsd:documentation xml:lang="en">Operation type.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

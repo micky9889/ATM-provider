@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="Envelope">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Body">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="issueCardResponse">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="overallStatus" type="xs:string"/>
+										<xs:element name="sendIssueApplicationStage">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="result">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="status" type="xs:string"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="backendData">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="application_id" type="xs:string"/>
+																<xs:element name="application_type" type="xs:string"/>
+																<xs:element name="application_flow_id" type="xs:string"/>
+																<xs:element name="application_status" type="xs:string"/>
+																<xs:element name="appl_prioritized" type="xs:string"/>
+																<xs:element name="operator_id" type="xs:string"/>
+																<xs:element name="institution_id" type="xs:string"/>
+																<xs:element name="agent_id" type="xs:string"/>
+																<xs:element name="agent_number" type="xs:string"/>
+																<xs:element name="customer_type" type="xs:string"/>
+																<xs:element name="customer">
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="command" type="xs:string"/>
+																			<xs:element name="customer_number" type="xs:string"/>
+																			<xs:element name="customer_category" type="xs:string"/>
+																			<xs:element name="customer_relation" type="xs:string"/>
+																			<xs:element name="resident" type="xs:string"/>
+																			<xs:element name="nationality" type="xs:string"/>
+																			<xs:element name="marital_status" type="xs:string"/>
+																			<xs:element name="contract">
+																				<xs:complexType>
+																					<xs:sequence>
+																						<xs:element name="command" type="xs:string"/>
+																						<xs:element name="contract_type" type="xs:string"/>
+																						<xs:element name="product_id" type="xs:string"/>
+																						<xs:element name="contract_number" type="xs:string"/>
+																						<xs:element name="start_date" type="xs:string"/>
+																						<xs:element name="card">
+																							<xs:complexType>
+																								<xs:sequence>
+																									<xs:element name="command" type="xs:string"/>
+																									<xs:element name="card_id" type="xs:string"/>
+																									<xs:element name="card_number" type="xs:string"/>
+																									<xs:element name="card_type" type="xs:string"/>
+																									<xs:element name="category" type="xs:string"/>
+																									<xs:element name="expiration_date" type="xs:string"/>
+																									<xs:element name="cardholder">
+																										<xs:complexType>
+																											<xs:sequence>
+																												<xs:element name="command" type="xs:string"/>
+																												<xs:element name="cardholder_number" type="xs:string"/>
+																												<xs:element name="cardholder_name" type="xs:string"/>
+																												<xs:element name="contact">
+																													<xs:complexType>
+																														<xs:sequence>
+																															<xs:element name="command" type="xs:string"/>
+																															<xs:element name="contact_type" type="xs:string"/>
+																															<xs:element name="preferred_lang" type="xs:string"/>
+																															<xs:element name="contact_data" maxOccurs="unbounded">
+																																<xs:complexType>
+																																	<xs:sequence>
+																																		<xs:element name="commun_method" type="xs:string"/>
+																																		<xs:element name="commun_address" type="xs:string"/>
+																																	</xs:sequence>
+																																	<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																																</xs:complexType>
+																															</xs:element>
+																														</xs:sequence>
+																														<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																													</xs:complexType>
+																												</xs:element>
+																											</xs:sequence>
+																											<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																										</xs:complexType>
+																									</xs:element>
+																								</xs:sequence>
+																								<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																							</xs:complexType>
+																						</xs:element>
+																						<xs:element name="service" maxOccurs="unbounded">
+																							<xs:complexType>
+																								<xs:sequence>
+																									<xs:element name="service_object">
+																										<xs:complexType>
+																											<xs:sequence>
+																												<xs:element name="start_date" type="xs:string"/>
+																											</xs:sequence>
+																											<xs:attribute name="ref_id" type="xs:unsignedLong" use="required"/>
+																											<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																										</xs:complexType>
+																									</xs:element>
+																								</xs:sequence>
+																								<xs:attribute name="value" type="xs:unsignedInt" use="required"/>
+																								<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																							</xs:complexType>
+																						</xs:element>
+																						<xs:element name="account">
+																							<xs:complexType>
+																								<xs:sequence>
+																									<xs:element name="command" type="xs:string"/>
+																									<xs:element name="account_number" type="xs:string"/>
+																									<xs:element name="currency" type="xs:string"/>
+																									<xs:element name="account_type" type="xs:string"/>
+																									<xs:element name="account_object">
+																										<xs:complexType>
+																											<xs:sequence>
+																												<xs:element name="account_link_flag" type="xs:string"/>
+																												<xs:element name="is_pos_default" type="xs:string"/>
+																												<xs:element name="is_atm_default" type="xs:string"/>
+																											</xs:sequence>
+																											<xs:attribute name="ref_id" type="xs:unsignedLong" use="required"/>
+																											<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																										</xs:complexType>
+																									</xs:element>
+																								</xs:sequence>
+																								<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																							</xs:complexType>
+																						</xs:element>
+																					</xs:sequence>
+																					<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																				</xs:complexType>
+																			</xs:element>
+																			<xs:element name="customer_status" type="xs:string"/>
+																			<xs:element name="person">
+																				<xs:complexType>
+																					<xs:sequence>
+																						<xs:element name="command" type="xs:string"/>
+																						<xs:element name="person_title" type="xs:string"/>
+																						<xs:element name="person_name">
+																							<xs:complexType>
+																								<xs:sequence>
+																									<xs:element name="surname" type="xs:string"/>
+																									<xs:element name="first_name" type="xs:string"/>
+																								</xs:sequence>
+																								<xs:attribute name="language" type="xs:string" use="required"/>
+																								<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																							</xs:complexType>
+																						</xs:element>
+																						<xs:element name="birthday" type="xs:string"/>
+																						<xs:element name="place_of_birth" type="xs:string"/>
+																						<xs:element name="gender" type="xs:string"/>
+																						<xs:element name="identity_card">
+																							<xs:complexType>
+																								<xs:sequence>
+																									<xs:element name="command" type="xs:string"/>
+																									<xs:element name="id_type" type="xs:string"/>
+																									<xs:element name="id_series" type="xs:string"/>
+																									<xs:element name="id_number" type="xs:string"/>
+																									<xs:element name="id_expire_date" type="xs:string"/>
+																								</xs:sequence>
+																								<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																							</xs:complexType>
+																						</xs:element>
+																					</xs:sequence>
+																					<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																				</xs:complexType>
+																			</xs:element>
+																			<xs:element name="contact">
+																				<xs:complexType>
+																					<xs:sequence>
+																						<xs:element name="command" type="xs:string"/>
+																						<xs:element name="contact_type" type="xs:string"/>
+																						<xs:element name="preferred_lang" type="xs:string"/>
+																						<xs:element name="contact_data">
+																							<xs:complexType>
+																								<xs:sequence>
+																									<xs:element name="commun_method" type="xs:string"/>
+																									<xs:element name="commun_address" type="xs:string"/>
+																								</xs:sequence>
+																								<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																							</xs:complexType>
+																						</xs:element>
+																					</xs:sequence>
+																					<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																				</xs:complexType>
+																			</xs:element>
+																			<xs:element name="address">
+																				<xs:complexType>
+																					<xs:sequence>
+																						<xs:element name="command" type="xs:string"/>
+																						<xs:element name="address_type" type="xs:string"/>
+																						<xs:element name="country" type="xs:string"/>
+																						<xs:element name="address_name">
+																							<xs:complexType>
+																								<xs:sequence>
+																									<xs:element name="region" type="xs:string"/>
+																									<xs:element name="city" type="xs:string"/>
+																									<xs:element name="street" type="xs:string"/>
+																								</xs:sequence>
+																								<xs:attribute name="language" type="xs:string" use="required"/>
+																								<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																							</xs:complexType>
+																						</xs:element>
+																						<xs:element name="house" type="xs:string"/>
+																						<xs:element name="postal_code" type="xs:string"/>
+																					</xs:sequence>
+																					<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																				</xs:complexType>
+																			</xs:element>
+																			<xs:element name="sec_word">
+																				<xs:complexType>
+																					<xs:sequence>
+																						<xs:element name="secret_question" type="xs:string"/>
+																						<xs:element name="secret_answer" type="xs:string"/>
+																					</xs:sequence>
+																					<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																				</xs:complexType>
+																			</xs:element>
+																		</xs:sequence>
+																		<xs:attribute name="id" type="xs:unsignedLong" use="required"/>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="unloadCardDataStage">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="result">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="status" type="xs:string"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="uploadCardDataStage">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="result">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="status" type="xs:string"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="generateCVC2Stage">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="result">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="status" type="xs:string"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

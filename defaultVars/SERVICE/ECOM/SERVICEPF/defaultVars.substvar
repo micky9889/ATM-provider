@@ -1,0 +1,29 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>LOCKECOM</name>
+			<value>ATM001_ED</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1740474413037</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>STATUSECOM</name>
+			<value>ATM001_E1</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1740474413050</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>UNLOCKECOM</name>
+			<value>ATM001_EE</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1740474413407</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/initCardlessCashout/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/initCardlessCashout/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="initCardlessCashoutRequest" type="agc:initCardlessCashoutRequestType"/>
+  <xsd:element name="initCardlessCashoutResponse" type="agg:financialTransactionResponseType"/>
+  <xsd:complexType name="initCardlessCashoutRequestType">
+    <xsd:complexContent>
+      <xsd:extension base="agg:financialTransactionRequestType"/>
+    </xsd:complexContent>
+  </xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:cle="http://bpc.ru/sv/SVXP/clearing"
+	 xmlns:agc="http://www.bpc.ru/apigate/command/clearingOperation/"
+	 targetNamespace="http://www.bpc.ru/apigate/command/clearingOperation/"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xsd:import namespace="http://bpc.ru/sv/SVXP/clearing" schemaLocation="clearing.xsd"/>
+	<xsd:element name="clearingOperationRequest" type="agc:clearingOperationRequestType"/>
+	<xsd:element name="clearingOperationResponse" type="agc:clearingOperationResponseType"/>
+	<xsd:complexType name="clearingOperationRequestType">
+		<xsd:sequence>
+			<xsd:element name="operation" type="cle:operation"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="clearingOperationResponseType">
+		<xsd:sequence>
+			<xsd:element name="operation" type="cle:operation_result"/>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

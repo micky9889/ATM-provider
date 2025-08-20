@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bpc.ru/apigate/command/changeCardStatus/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:agg="http://www.bpc.ru/apigate/general/" xmlns:agc="http://www.bpc.ru/apigate/command/changeCardStatus/">
+  <xsd:import namespace="http://www.bpc.ru/apigate/general/" schemaLocation="soap_1.xsd"/>
+  <xsd:element name="changeCardStatusRequest" type="agc:changeCardStatusRequestType"/>
+  <xsd:element name="changeCardStatusResponse" type="agg:transactionResponseType"/>
+  <xsd:complexType name="changeCardStatusRequestType">
+    <xsd:complexContent>
+      <xsd:extension base="agg:changeCardStatusRequestType"/>
+    </xsd:complexContent>
+  </xsd:complexType>
+</xsd:schema>
